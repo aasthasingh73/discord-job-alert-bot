@@ -54,7 +54,7 @@ def test_linkedin_longer_window_and_remote_query():
     query = build_query("software engineer", 3, 10, "India or remote", "both")
     params = build_param_sets(query, timedelta(hours=24))
     assert params[0]["f_TPR"] == "r86400"
-    assert any(p.get("f_WT") == "2" for p in params)
+    assert any(p["keywords"].endswith(" remote") for p in params)
     assert len({tuple(sorted(p.items())) for p in params}) == len(params)
 
 
@@ -321,24 +321,27 @@ def test_linkedin_all_blocked_raises():
 # --------------------------------------------------- work type: LinkedIn / Ashby / Lever
 
 
-def test_linkedin_work_type_filter_per_preset():
-    def wt(workplace, location="India"):
-        query = build_query("software engineer", 3, 10, location, workplace)
-        return [p.get("f_WT") for p in build_param_sets(query, timedelta(minutes=65))]
+def test_linkedin_requests_per_work_type_preset():
+    # LinkedIn's logged-out search ignores its work-type filter (checked live), so it is never sent.
+    def keywords(workplace):
+        query = build_query("software engineer", 3, 10, "India", workplace)
+        params = build_param_sets(query, timedelta(minutes=65))
+        assert all("f_WT" not in p for p in params)
+        return [p["keywords"] for p in params]
 
-    assert wt("hybrid") == ["3"]
-    assert wt("onsite") == ["1"]
-    assert wt("onsite+hybrid") == ["1,3"]
-    assert wt("remote") == ["2"]
-    assert wt("hybrid+remote") == ["3", "2"]
-    assert wt("any") == [None, "2"]  # no filter for the place search, plus remote-anywhere
+    assert keywords("hybrid") == ["software engineer"]
+    assert keywords("onsite") == ["software engineer"]
+    assert keywords("onsite+hybrid") == ["software engineer"]
+    assert keywords("remote") == ["software engineer remote"]
+    assert keywords("any") == ["software engineer", "software engineer remote"]
+    assert keywords("hybrid+remote") == ["software engineer", "software engineer remote"]
 
 
-def test_linkedin_single_work_type_marks_the_jobs():
+def test_linkedin_jobs_never_get_a_made_up_work_type():
     html = (FIXTURES / "linkedin_search.html").read_text(encoding="utf-8")
-    jobs = parse_search_html(html, NOW, "hybrid")
-    assert jobs and all(j.work_mode == "hybrid" for j in jobs)
-    assert all(j.work_mode is None for j in parse_search_html(html, NOW))
+    jobs = parse_search_html(html, NOW)
+    assert all(j.work_mode is None for j in jobs)
+    assert [j.remote for j in jobs] == [None, True, None]  # only the one saying "(Remote)"
 
 
 def test_ashby_and_lever_report_work_type():
