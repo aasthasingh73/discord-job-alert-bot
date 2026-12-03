@@ -66,3 +66,18 @@ def test_newest_first_and_undated_last():
     src = StubSource("a", [undated, older, newer])
     result = run(JobService([src]).collect(QUERY, timedelta(hours=1), now=NOW))
     assert [j.job_id for j in result.jobs] == ["new", "old", "u"]
+
+
+def test_search_can_leave_out_undated_sources():
+    class Undated(StubSource):
+        undated = True
+
+    dated = StubSource("dated", [job("dated", "1", company="Fresh Co")])
+    undated = Undated("undated", [make_job(source="undated", job_id="9", company="Old Co", posted_at=None)])
+    service = JobService([dated, undated])
+
+    only_dated, _ = run(service.search(QUERY, timedelta(hours=1), include_undated=False))
+    assert [j.company for j in only_dated] == ["Fresh Co"] and undated.fetches == 0
+
+    both, _ = run(service.search(QUERY, timedelta(hours=1), include_undated=True))
+    assert sorted(j.company for j in both) == ["Fresh Co", "Old Co"]

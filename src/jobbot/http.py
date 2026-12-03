@@ -66,7 +66,10 @@ class HttpClient:
         headers: dict[str, str] | None = None,
         delay: float | None = None,
         retries: int = 2,
+        block_retries: int = 0,
     ) -> bytes:
+        """`block_retries`: how many times to retry a 403/429 (with a growing pause) before
+        treating the site as blocking us. Some sites answer a share of requests with 429 at random."""
         host = urlsplit(url).netloc
         wait_after = self.min_delay if delay is None else delay
         async with self._locks[host]:
@@ -74,15 +77,23 @@ class HttpClient:
             if now < self._blocked_until[host]:
                 raise BlockedError(url, 429, f"{host} is cooling down after being blocked")
             last_error: Exception | None = None
-            for attempt in range(retries + 1):
+            attempt = 0
+            blocked_count = 0
+            while attempt <= retries:
                 pause = self._next_ok[host] - time.monotonic()
                 if pause > 0:
                     await asyncio.sleep(pause)
                 try:
                     return await self._request(url, params, headers)
                 except BlockedError:
-                    self._blocked_until[host] = time.monotonic() + BLOCK_COOLDOWN_SECONDS
-                    raise
+                    if blocked_count >= block_retries:
+                        self._blocked_until[host] = time.monotonic() + BLOCK_COOLDOWN_SECONDS
+                        raise
+                    blocked_count += 1
+                    backoff = 6.0 * blocked_count
+                    log.info("%s answered 429/403, retrying in %.0fs (%d/%d)", host, backoff, blocked_count, block_retries)
+                    await asyncio.sleep(backoff)
+                    continue
                 except (aiohttp.ClientError, asyncio.TimeoutError, HttpError) as exc:
                     last_error = exc
                     if isinstance(exc, HttpError) and exc.status and exc.status < 500:
@@ -91,6 +102,7 @@ class HttpClient:
                     await asyncio.sleep(1.5 * (attempt + 1))
                 finally:
                     self._next_ok[host] = time.monotonic() + wait_after
+                attempt += 1
             raise HttpError(url, None, f"giving up: {last_error}")
 
     async def _request(

@@ -7,7 +7,7 @@ from datetime import datetime, timedelta
 
 from bs4 import BeautifulSoup
 
-from ..http import HttpClient
+from ..http import BlockedError, HttpClient
 from ..models import BOTH, ONSITE, REMOTE, Job, SearchQuery
 from ..util import clean, parse_relative_time, utcnow
 from .base import JobSource
@@ -97,8 +97,18 @@ class LinkedInSource(JobSource):
     async def fetch(self, query: SearchQuery, window: timedelta) -> list[Job]:
         jobs: dict[str, Job] = {}
         now = utcnow()
+        blocked: BlockedError | None = None
         for params in build_param_sets(query, window):
-            html = await self.http.get_text(SEARCH_URL, params=params)
+            try:
+                # LinkedIn answers a share of guest requests with a random 429, so retry before giving up.
+                html = await self.http.get_text(SEARCH_URL, params=params, block_retries=3)
+            except BlockedError as exc:
+                blocked = exc
+                break
             for job in parse_search_html(html, now):
                 jobs.setdefault(job.job_id, job)
+        if blocked and not jobs:
+            raise blocked
+        if blocked:
+            log.warning("linkedin: blocked part-way, using %d jobs from earlier requests", len(jobs))
         return list(jobs.values())

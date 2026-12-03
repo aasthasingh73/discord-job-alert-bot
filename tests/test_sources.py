@@ -277,3 +277,42 @@ def test_lever_parse():
     assert job.company == "Meesho" and job.remote is False
     assert (job.yoe_min, job.yoe_max) == (3.0, None)
     assert job.posted_at.year == 2026
+
+
+# ------------------------------------------------- LinkedIn random 429s / partial results
+
+
+def test_linkedin_keeps_partial_results_when_blocked_part_way():
+    from jobbot.http import BlockedError
+    from jobbot.sources.linkedin import LinkedInSource
+
+    html = (FIXTURES / "linkedin_search.html").read_text(encoding="utf-8")
+
+    class FakeHttp:
+        calls = 0
+
+        async def get_text(self, url, **kwargs):
+            FakeHttp.calls += 1
+            assert kwargs.get("block_retries", 0) >= 1  # LinkedIn must ask for retries
+            if FakeHttp.calls > 1:
+                raise BlockedError(url, 429, "HTTP 429")
+            return html
+
+    query = build_query("software engineer", 3, 10, "India or remote", "both")
+    jobs = run(LinkedInSource(FakeHttp()).fetch(query, timedelta(hours=1)))
+    assert len(jobs) == 3 and FakeHttp.calls == 2  # stopped at the block, kept the first page
+
+
+def test_linkedin_all_blocked_raises():
+    import pytest
+
+    from jobbot.http import BlockedError
+    from jobbot.sources.linkedin import LinkedInSource
+
+    class FakeHttp:
+        async def get_text(self, url, **kwargs):
+            raise BlockedError(url, 429, "HTTP 429")
+
+    query = build_query("software engineer", 3, 10, "India", "onsite")
+    with pytest.raises(BlockedError):
+        run(LinkedInSource(FakeHttp()).fetch(query, timedelta(hours=1)))

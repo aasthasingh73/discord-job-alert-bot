@@ -182,7 +182,7 @@ INDIA_STATES = [
 INDIA_ALIASES = frozenset(["india", "bharat", *INDIA_CITIES, *INDIA_STATES])
 
 _CITY_GROUPS = [
-    {"bangalore", "bengaluru"},
+    {"bangalore", "bengaluru", "blr"},
     {"gurgaon", "gurugram"},
     {"mumbai", "bombay", "navi mumbai", "thane"},
     {"chennai", "madras"},

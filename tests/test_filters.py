@@ -178,3 +178,9 @@ def test_recency_window():
     assert not matches(old, QUERY, now=NOW, window=window)
     assert matches(undated, QUERY, now=NOW, window=window)
     assert matches(old, QUERY, now=NOW, window=timedelta(hours=6))
+
+
+def test_blr_is_bangalore():
+    query = build_query("software engineer", 3, 5, "blr", "onsite")
+    assert location_matches(make_job(location="Bengaluru, Karnataka"), query)
+    assert not location_matches(make_job(location="Pune"), query)

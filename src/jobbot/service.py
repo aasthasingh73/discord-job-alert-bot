@@ -106,10 +106,13 @@ class JobService:
         windows: dict[str, timedelta] | timedelta,
         *,
         now: datetime | None = None,
+        include_undated: bool = True,
     ) -> CollectResult:
         now = now or utcnow()
         result = CollectResult()
-        active = [s for s in self.sources if s.supports(query)]
+        active = [
+            s for s in self.sources if s.supports(query) and (include_undated or not s.undated)
+        ]
 
         def window_for(source: JobSource) -> timedelta:
             return windows if isinstance(windows, timedelta) else windows.get(source.name, timedelta(hours=1, minutes=5))
@@ -176,9 +179,13 @@ class JobService:
         since: timedelta,
         *,
         enrich_budget: int = 8,
+        include_undated: bool = True,
     ) -> tuple[list[Job], dict[str, SourceError]]:
-        """One-off search for /jobs. Does not touch the database."""
+        """One-off search for /jobs. Does not touch the database.
+
+        With include_undated=False, sources that publish no posting date (Instahyre) are skipped,
+        so every result was really posted inside the window."""
         now = utcnow()
-        collected = await self.collect(query, since, now=now)
+        collected = await self.collect(query, since, now=now, include_undated=include_undated)
         enriched = await self.enrich(collected.jobs, query, budget=enrich_budget, now=now)
         return enriched.accepted, collected.errors

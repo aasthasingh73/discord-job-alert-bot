@@ -216,6 +216,7 @@ def register_commands(bot: "JobBot") -> None:
         location="e.g. 'India', 'Bangalore' or 'India or remote'",
         workplace="onsite, remote, or both",
         private="Only show the results to you",
+        include_undated="Also list Instahyre's current matches (it shows no posting date, so they may be older)",
     )
     @app_commands.checks.cooldown(1, 30.0, key=lambda i: (i.guild_id, i.user.id))
     async def jobs(
@@ -227,6 +228,7 @@ def register_commands(bot: "JobBot") -> None:
         location: app_commands.Range[str, 2, 100] = "India",
         workplace: Workplace = "both",
         private: bool = False,
+        include_undated: bool = False,
     ) -> None:
         delta = parse_since(since)
         if delta is None or delta < MIN_SINCE or delta > MAX_SINCE:
@@ -259,7 +261,9 @@ def register_commands(bot: "JobBot") -> None:
         errors: dict[str, str] = {}
         async with bot.search_slots:
             for query in queries:
-                jobs_found, source_errors = await bot.service.search(query, delta)
+                jobs_found, source_errors = await bot.service.search(
+                    query, delta, include_undated=include_undated
+                )
                 for job in jobs_found:
                     found.setdefault(job.uid, job)
                 for name, err in source_errors.items():
@@ -267,19 +271,22 @@ def register_commands(bot: "JobBot") -> None:
         results = sort_jobs(list(found.values()))
         now = utcnow()
 
-        notes: list[str] = []
-        if any(j.posted_at is None for j in results):
-            notes.append(
-                "Instahyre does not show posting dates, so its results are the best current matches, "
-                "not necessarily posted within that window."
-            )
+        searched = " | ".join(q.describe() for q in queries)
+        notes: list[str] = [f"Searched: `{searched[:300]}`"]
+        if include_undated:
+            if any(j.posted_at is None for j in results):
+                notes.append(
+                    "Instahyre does not show posting dates, so its results are the best current matches, "
+                    "not necessarily posted within that window."
+                )
+        else:
+            notes.append("Instahyre is left out (no posting dates). Add `include_undated:True` to include it.")
         if errors:
             notes.append("Unavailable right now: " + ", ".join(sorted(errors)) + ".")
 
         if not results:
-            summary = " | ".join(q.describe() for q in queries)
             await interaction.followup.send(
-                f"No jobs found in the last {label} for `{summary[:300]}`." + ("\n" + "\n".join(notes) if notes else ""),
+                f"No jobs found in the last {label}.\n" + "\n".join(notes),
                 ephemeral=private,
             )
             return
