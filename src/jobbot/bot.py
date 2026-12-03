@@ -55,6 +55,11 @@ class JobBot(discord.Client):
     async def on_ready(self) -> None:
         log.info("logged in as %s (%s servers)", self.user, len(self.guilds))
 
+    async def on_interaction(self, interaction: discord.Interaction) -> None:
+        data = interaction.data or {}
+        if interaction.type is discord.InteractionType.application_command:
+            log.info("command /%s received (guild %s)", data.get("name", "?"), interaction.guild_id)
+
     async def _before_poll(self) -> None:
         await self.wait_until_ready()
         # Give a fresh start a moment to settle; also keeps a crash loop from hammering the sites.
