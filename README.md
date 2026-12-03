@@ -24,9 +24,11 @@ feeds.
 | We Work Remotely | Public RSS | yes |
 | Ashby, Greenhouse, Lever | Company career boards listed in [`companies.json`](companies.json) | yes |
 
-Ashby, Greenhouse and Lever are not search engines: each company publishes its own openings. The
-bot follows the companies in `companies.json` (edit it freely; a slug is the last part of the
-company's board URL, e.g. `jobs.ashbyhq.com/<slug>`). Unknown slugs are skipped and logged.
+Ashby, Greenhouse and Lever are not search engines: each company publishes its own openings. There
+is no public “list every company” API, so the bot follows a **curated** list in `companies.json`
+(about 130 boards chosen for India or global-remote software hiring). Edit it freely; a slug is the
+last part of the company's board URL, e.g. `jobs.ashbyhq.com/<slug>`. Unknown slugs are skipped and
+logged. Polling thousands of boards would take hours, so the list is not exhaustive.
 
 Good to know:
 
