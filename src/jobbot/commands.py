@@ -21,7 +21,7 @@ log = logging.getLogger(__name__)
 
 MAX_WATCHES_PER_CHANNEL = 10
 MAX_WATCHES_PER_GUILD = 50
-MAX_RESULTS_SHOWN = 2 * EMBEDS_PER_MESSAGE
+MAX_RESULTS_SHOWN = 10 * EMBEDS_PER_MESSAGE  # 100 jobs, sent as 10 messages
 MIN_SINCE = timedelta(minutes=10)
 MAX_SINCE = timedelta(days=7)
 

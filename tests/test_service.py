@@ -72,7 +72,11 @@ def test_search_can_leave_out_undated_sources():
     class Undated(StubSource):
         undated = True
 
-    dated = StubSource("dated", [job("dated", "1", company="Fresh Co")])
+    from jobbot.util import utcnow
+
+    # search() uses the real clock, so the fresh job must be dated relative to it.
+    fresh = make_job(source="dated", job_id="1", company="Fresh Co", posted_at=utcnow() - timedelta(minutes=20))
+    dated = StubSource("dated", [fresh])
     undated = Undated("undated", [make_job(source="undated", job_id="9", company="Old Co", posted_at=None)])
     service = JobService([dated, undated])
 
