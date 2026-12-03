@@ -9,7 +9,7 @@ from typing import Any
 
 from ..filters import is_india
 from ..http import HttpClient, HttpError
-from ..models import BOTH, ONSITE, REMOTE, Job, SearchQuery
+from ..models import HYBRID, ONSITE, REMOTE, Job, SearchQuery
 from ..util import clean
 from .base import JobSource
 
@@ -96,9 +96,10 @@ class InstahyreSource(JobSource):
         requests = 0
         city = city_for_instahyre(query)
         locations: list[str | None]
-        if query.workplace == REMOTE:
+        wants_place = ONSITE in query.workplaces or HYBRID in query.workplaces
+        if not wants_place:
             locations = ["Work From Home"]
-        elif query.workplace == ONSITE:
+        elif REMOTE not in query.workplaces:
             locations = [city]
         else:
             locations = [city] if city else [None]

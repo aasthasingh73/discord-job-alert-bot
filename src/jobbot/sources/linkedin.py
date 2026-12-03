@@ -8,7 +8,7 @@ from datetime import datetime, timedelta
 from bs4 import BeautifulSoup
 
 from ..http import BlockedError, HttpClient
-from ..models import BOTH, ONSITE, REMOTE, Job, SearchQuery
+from ..models import HYBRID, ONSITE, REMOTE, Job, SearchQuery
 from ..util import clean, parse_relative_time, utcnow
 from .base import JobSource
 
@@ -19,8 +19,15 @@ INDIA_GEO_ID = "102713980"
 MAX_REQUESTS_PER_FETCH = 4
 
 
-def parse_search_html(html: str, now: datetime) -> list[Job]:
-    """Parse the HTML fragment returned by LinkedIn's logged-out search."""
+# LinkedIn's work-type filter: 1 on-site, 2 remote, 3 hybrid (comma separated for several).
+_WT_CODES = {ONSITE: "1", REMOTE: "2", HYBRID: "3"}
+_SINGLE_WT_MODE = {code: mode for mode, code in _WT_CODES.items()}
+
+
+def parse_search_html(html: str, now: datetime, work_mode: str | None = None) -> list[Job]:
+    """Parse the HTML fragment returned by LinkedIn's logged-out search.
+
+    `work_mode` is set when the search was filtered to a single work type, so every card has it."""
     soup = BeautifulSoup(html, "html.parser")
     jobs: list[Job] = []
     seen: set[str] = set()
@@ -53,7 +60,8 @@ def parse_search_html(html: str, now: datetime) -> list[Job]:
                 location=location,
                 url=f"https://www.linkedin.com/jobs/view/{job_id}",
                 posted_at=posted,
-                remote=True if "remote" in low else None,
+                remote=True if "remote" in low or work_mode == REMOTE else None,
+                work_mode=work_mode,
             )
         )
     return jobs
@@ -64,16 +72,21 @@ def build_param_sets(query: SearchQuery, window: timedelta) -> list[dict[str, st
     seconds = max(3600, int(math.ceil(window.total_seconds() / 300.0) * 300))
     base = {"f_TPR": f"r{seconds}", "start": "0"}
     sets: list[dict[str, str]] = []
+    modes = set(query.workplaces)
+    in_place = [m for m in (ONSITE, HYBRID) if m in modes]
     for role in query.roles:
-        if query.workplace in (ONSITE, BOTH):
+        if in_place:
             for place in query.locations:
                 params = {**base, "keywords": role}
+                if len(modes) < 3:
+                    # A subset of work types: let LinkedIn do the filtering.
+                    params["f_WT"] = ",".join(_WT_CODES[m] for m in in_place)
                 if place.lower() in {"india", "bharat"}:
                     params.update(location="India", geoId=INDIA_GEO_ID)
                 else:
                     params["location"] = place
                 sets.append(params)
-        if query.workplace in (REMOTE, BOTH):
+        if REMOTE in modes:
             place = query.locations[0]
             params = {**base, "keywords": role, "f_WT": "2", "location": place}
             if place.lower() in {"india", "bharat"}:
@@ -105,7 +118,7 @@ class LinkedInSource(JobSource):
             except BlockedError as exc:
                 blocked = exc
                 break
-            for job in parse_search_html(html, now):
+            for job in parse_search_html(html, now, _SINGLE_WT_MODE.get(params.get("f_WT", ""))):
                 jobs.setdefault(job.job_id, job)
         if blocked and not jobs:
             raise blocked

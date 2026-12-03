@@ -6,7 +6,16 @@ import re
 from datetime import datetime, timedelta
 from functools import lru_cache
 
-from .models import BOTH, MAX_LOCATIONS, MAX_ROLES, ONSITE, REMOTE, Job, SearchQuery
+from .models import (
+    ALL_MODES,
+    HYBRID,
+    MAX_LOCATIONS,
+    MAX_ROLES,
+    ONSITE,
+    REMOTE,
+    Job,
+    SearchQuery,
+)
 
 # --------------------------------------------------------------------------- roles
 
@@ -238,22 +247,30 @@ def build_query(
     role: str, yoe_min: float, yoe_max: float, location: str, workplace: str
 ) -> SearchQuery:
     places, remote_word = parse_locations(location)
-    workplace = (workplace or BOTH).lower()
-    if workplace not in (ONSITE, REMOTE, BOTH):
-        workplace = BOTH
+    modes = set(parse_workplaces(workplace))
     if remote_word:
+        modes.add(REMOTE)  # "India or remote" always includes remote jobs
         if not places:
-            workplace = REMOTE  # "remote" on its own
-        elif workplace == ONSITE:
-            workplace = BOTH  # "India or remote" overrides an on-site setting
+            modes = {REMOTE}  # "remote" on its own
     low, high = sorted((max(0.0, float(yoe_min)), max(0.0, float(yoe_max))))
     return SearchQuery(
         roles=split_roles(role),
         yoe_min=low,
         yoe_max=high,
         locations=tuple(places) if places else ("India",),
-        workplace=workplace,
+        workplaces=tuple(m for m in ALL_MODES if m in modes),
     )
+
+
+_MODE_RE = re.compile(r"on-?site|hybrid|remote")
+
+
+def parse_workplaces(text: str | None) -> tuple[str, ...]:
+    """'hybrid+remote' -> ('hybrid', 'remote'). Empty, 'any' or the old 'both' -> all three."""
+    found = {ONSITE if m.startswith("on") else m for m in _MODE_RE.findall((text or "").lower())}
+    if not found:
+        return ALL_MODES
+    return tuple(m for m in ALL_MODES if m in found)
 
 
 @lru_cache(maxsize=256)
@@ -293,15 +310,31 @@ def _remote_region_ok(location_text: str, locations: tuple[str, ...]) -> bool:
     return bool(_WORLDWIDE_RE.search(residual))
 
 
+_HYBRID_RE = re.compile(r"\bhybrid\b")
+
+
+def job_mode(job: Job) -> str | None:
+    """'remote', 'hybrid' or 'onsite' when the listing says so, else None (unknown)."""
+    if job.work_mode in ALL_MODES:
+        return job.work_mode
+    if looks_remote(job):
+        return REMOTE
+    if _HYBRID_RE.search(f"{job.title} {job.location}".lower()):
+        return HYBRID
+    return None
+
+
 def location_matches(job: Job, query: SearchQuery) -> bool:
-    low = job.location.lower()
-    in_place = bool(_alias_regex(query.locations).search(low))
-    remote = looks_remote(job)
-    if query.workplace == REMOTE:
-        return remote and _remote_region_ok(job.location, query.locations)
-    if query.workplace == ONSITE:
-        return in_place and not remote
-    return in_place or (remote and _remote_region_ok(job.location, query.locations))
+    modes = query.workplaces
+    mode = job_mode(job)
+    if mode == REMOTE:
+        return REMOTE in modes and _remote_region_ok(job.location, query.locations)
+    if not _alias_regex(query.locations).search(job.location.lower()):
+        return False
+    if mode is None:
+        # Nothing says how the job is worked, so it fits an on-site or a hybrid search.
+        return ONSITE in modes or HYBRID in modes
+    return mode in modes
 
 
 # --------------------------------------------------------------------------- overall

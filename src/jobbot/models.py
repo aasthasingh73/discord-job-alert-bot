@@ -4,9 +4,15 @@ from dataclasses import dataclass, field
 from datetime import datetime
 
 ONSITE = "onsite"
+HYBRID = "hybrid"
 REMOTE = "remote"
-BOTH = "both"
-WORKPLACES = (ONSITE, REMOTE, BOTH)
+ALL_MODES = (ONSITE, HYBRID, REMOTE)
+ANY = "any"
+BOTH = "both"  # old name for "any", still accepted for watches saved earlier
+# What the /watch add and /jobs dropdown offers.
+WORKPLACE_PRESETS = (
+    ANY, ONSITE, HYBRID, REMOTE, "onsite+hybrid", "hybrid+remote", "onsite+remote",
+)
 
 MAX_ROLES = 5
 MAX_LOCATIONS = 4
@@ -28,6 +34,7 @@ class Job:
     yoe_min: float | None = None  # None = unknown
     yoe_max: float | None = None  # None with yoe_min set = open ended ("5+ years")
     needs_detail: bool = False  # experience can only be read from a second request
+    work_mode: str | None = None  # "onsite", "hybrid" or "remote" when the site says; None = unknown
 
     @property
     def uid(self) -> str:
@@ -46,7 +53,7 @@ class SearchQuery:
     yoe_min: float = 0
     yoe_max: float = 50
     locations: tuple[str, ...] = ("India",)
-    workplace: str = BOTH
+    workplaces: tuple[str, ...] = ALL_MODES  # any subset of onsite / hybrid / remote
 
     @property
     def cache_key(self) -> str:
@@ -55,7 +62,7 @@ class SearchQuery:
                 ",".join(self.roles),
                 f"{self.yoe_min:g}-{self.yoe_max:g}",
                 ",".join(self.locations),
-                self.workplace,
+                "+".join(self.workplaces),
             )
         ).casefold()
 
@@ -66,10 +73,12 @@ class SearchQuery:
             else f"{self.yoe_min:g}-{self.yoe_max:g} yrs"
         )
         where = " / ".join(self.locations)
-        if self.workplace == REMOTE:
+        modes = [m for m in ALL_MODES if m in self.workplaces]
+        if modes == [REMOTE]:
             where = f"remote ({where})"
-        elif self.workplace == BOTH:
-            where = f"{where} or remote"
+        else:
+            kinds = modes[0] if len(modes) == 1 else ", ".join(modes[:-1]) + f" or {modes[-1]}"
+            where = f"{where}: {kinds}"
         return f"{', '.join(self.roles)} | {yoe} | {where}"
 
 

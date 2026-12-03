@@ -25,7 +25,9 @@ MAX_RESULTS_SHOWN = 2 * EMBEDS_PER_MESSAGE
 MIN_SINCE = timedelta(minutes=10)
 MAX_SINCE = timedelta(days=7)
 
-Workplace = Literal["onsite", "remote", "both"]
+# The dropdown for the work type. "any" means onsite, hybrid or remote.
+Workplace = Literal["any", "onsite", "hybrid", "remote", "onsite+hybrid", "hybrid+remote", "onsite+remote"]
+WORKPLACE_HELP = "Work type: any (default), onsite, hybrid, remote, or a mix like onsite+hybrid"
 
 WATCH_PERMISSION_TEXT = "You need the **Manage Channels** permission to change a channel's job alerts."
 
@@ -55,7 +57,7 @@ class WatchGroup(app_commands.Group):
         yoe_min="Minimum years of experience",
         yoe_max="Maximum years of experience",
         location="Where, e.g. 'India', 'Bangalore, Hyderabad' or 'India or remote'",
-        workplace="onsite, remote, or both (default: both = the location or remote)",
+        workplace=WORKPLACE_HELP,
         notify_role="Optional Discord role to ping when new jobs are posted",
     )
     @app_commands.checks.has_permissions(manage_channels=True)
@@ -66,7 +68,7 @@ class WatchGroup(app_commands.Group):
         yoe_min: app_commands.Range[int, 0, 40] = 0,
         yoe_max: app_commands.Range[int, 0, 50] = 50,
         location: app_commands.Range[str, 2, 100] = "India",
-        workplace: Workplace = "both",
+        workplace: Workplace = "any",
         notify_role: Optional[discord.Role] = None,
     ) -> None:
         await interaction.response.defer(ephemeral=False)
@@ -214,7 +216,7 @@ def register_commands(bot: "JobBot") -> None:
         yoe_min="Minimum years of experience",
         yoe_max="Maximum years of experience",
         location="e.g. 'India', 'Bangalore' or 'India or remote'",
-        workplace="onsite, remote, or both",
+        workplace=WORKPLACE_HELP,
         private="Only show the results to you",
         include_undated="Also list Instahyre's current matches (it shows no posting date, so they may be older)",
     )
@@ -226,7 +228,7 @@ def register_commands(bot: "JobBot") -> None:
         yoe_min: app_commands.Range[int, 0, 40] = 0,
         yoe_max: app_commands.Range[int, 0, 50] = 50,
         location: app_commands.Range[str, 2, 100] = "India",
-        workplace: Workplace = "both",
+        workplace: Workplace = "any",
         private: bool = False,
         include_undated: bool = False,
     ) -> None:

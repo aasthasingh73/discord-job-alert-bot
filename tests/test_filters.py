@@ -118,7 +118,7 @@ def test_parse_locations_india_or_remote():
 
 def test_build_query_remote_only():
     q = build_query("software engineer", 3, 10, "remote", "both")
-    assert q.workplace == "remote"
+    assert q.workplaces == ("remote",)
     assert q.locations == ("India",)
 
 
@@ -184,3 +184,73 @@ def test_blr_is_bangalore():
     query = build_query("software engineer", 3, 5, "blr", "onsite")
     assert location_matches(make_job(location="Bengaluru, Karnataka"), query)
     assert not location_matches(make_job(location="Pune"), query)
+
+
+# ------------------------------------------------------------- onsite / hybrid / remote
+
+
+def _q(workplace, location="India"):
+    return build_query("x", 0, 50, location, workplace)
+
+
+def test_workplace_presets_parse():
+    from jobbot.filters import parse_workplaces
+
+    assert parse_workplaces("any") == ("onsite", "hybrid", "remote")
+    assert parse_workplaces("both") == ("onsite", "hybrid", "remote")  # saved by older versions
+    assert parse_workplaces("") == ("onsite", "hybrid", "remote")
+    assert parse_workplaces("hybrid+remote") == ("hybrid", "remote")
+    assert parse_workplaces("onsite+hybrid") == ("onsite", "hybrid")
+    assert parse_workplaces("on-site") == ("onsite",)
+
+
+def test_hybrid_only():
+    q = _q("hybrid")
+    assert location_matches(make_job(location="Pune, India", work_mode="hybrid"), q)
+    assert location_matches(make_job(title="Backend Engineer (Hybrid)", location="Pune, India"), q)
+    assert not location_matches(make_job(location="Pune, India", work_mode="onsite"), q)
+    assert not location_matches(make_job(location="Anywhere", remote=True), q)
+    assert not location_matches(make_job(location="London, UK", work_mode="hybrid"), q)
+
+
+def test_onsite_only_excludes_hybrid_but_keeps_unknown():
+    q = _q("onsite")
+    assert location_matches(make_job(location="Pune, India", work_mode="onsite"), q)
+    assert not location_matches(make_job(location="Pune, India", work_mode="hybrid"), q)
+    assert location_matches(make_job(location="Pune, India"), q)  # nothing says how it is worked
+
+
+def test_unknown_mode_fits_hybrid_search_too():
+    assert location_matches(make_job(location="Pune, India"), _q("hybrid"))
+    assert not location_matches(make_job(location="Pune, India"), _q("remote"))
+
+
+def test_any_accepts_every_mode():
+    q = _q("any")
+    for mode in ("onsite", "hybrid", "remote"):
+        assert location_matches(make_job(location="Pune, India", work_mode=mode), q)
+    assert location_matches(make_job(location="Worldwide", remote=True), q)
+    assert not location_matches(make_job(location="London, UK", work_mode="onsite"), q)
+
+
+def test_mixed_presets():
+    q = _q("onsite+hybrid")
+    assert location_matches(make_job(location="Pune, India", work_mode="hybrid"), q)
+    assert not location_matches(make_job(location="Worldwide", remote=True), q)
+    q = _q("hybrid+remote")
+    assert location_matches(make_job(location="Worldwide", remote=True), q)
+    assert not location_matches(make_job(location="Pune, India", work_mode="onsite"), q)
+
+
+def test_remote_in_location_text_adds_remote():
+    q = _q("hybrid", "India or remote")
+    assert q.workplaces == ("hybrid", "remote")
+    assert location_matches(make_job(location="Worldwide", remote=True), q)
+    assert _q("onsite", "remote").workplaces == ("remote",)  # "remote" alone means remote only
+    assert _q("any", "remote").workplaces == ("remote",)
+
+
+def test_describe_mentions_work_types():
+    assert "onsite, hybrid or remote" in _q("any").describe()
+    assert _q("remote").describe().endswith("remote (India)")
+    assert _q("hybrid").describe().endswith("India: hybrid")

@@ -41,6 +41,12 @@ def _pretty(slug: str) -> str:
     return slug.replace("-", " ").replace("_", " ").title()
 
 
+def _mode(value: Any) -> str | None:
+    """Ashby/Lever workplaceType ('Remote', 'Hybrid', 'OnSite', 'on-site'...) -> remote/hybrid/onsite."""
+    low = str(value or "").lower().replace("-", "").replace("_", "").replace(" ", "")
+    return {"remote": "remote", "hybrid": "hybrid", "onsite": "onsite"}.get(low)
+
+
 def _exp(text: str) -> tuple[float | None, float | None]:
     found = parse_experience(text)
     return (found[0], found[1]) if found else (None, None)
@@ -74,7 +80,8 @@ def parse_ashby(slug: str, payload: dict[str, Any]) -> list[Job]:
                 location="; ".join(p for p in dict.fromkeys(places) if p),
                 url=url,
                 posted_at=parse_datetime(item.get("publishedAt")),
-                remote=str(item.get("workplaceType") or "").lower() == "remote",
+                remote=_mode(item.get("workplaceType")) == "remote",
+                work_mode=_mode(item.get("workplaceType")),
                 yoe_min=low,
                 yoe_max=high,
             )
@@ -131,7 +138,7 @@ def parse_lever(slug: str, payload: list[dict[str, Any]]) -> list[Job]:
             places.append(clean(item["country"]))
         lists_text = " ".join(strip_html(entry.get("content")) for entry in item.get("lists") or [])
         low, high = _exp(f"{item.get('descriptionPlain') or ''} {lists_text}")
-        workplace = str(item.get("workplaceType") or "").lower()
+        workplace = _mode(item.get("workplaceType"))
         jobs.append(
             Job(
                 source="lever",
@@ -143,6 +150,7 @@ def parse_lever(slug: str, payload: list[dict[str, Any]]) -> list[Job]:
                 url=url,
                 posted_at=parse_datetime(item.get("createdAt")),
                 remote=workplace == "remote",
+                work_mode=workplace,
                 yoe_min=low,
                 yoe_max=high,
             )

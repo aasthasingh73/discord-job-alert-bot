@@ -5,7 +5,7 @@ from typing import Iterator, Sequence
 
 import discord
 
-from .filters import job_experience
+from .filters import job_experience, job_mode
 from .models import Job, SearchQuery
 from .util import truncate
 
@@ -34,6 +34,9 @@ def experience_text(job: Job) -> str | None:
     return f"{job.yoe_min:g}-{job.yoe_max:g} yrs"
 
 
+_MODE_LABELS = {"remote": "Remote", "hybrid": "Hybrid", "onsite": "On-site"}
+
+
 def job_embed(job: Job) -> discord.Embed:
     lines = []
     head = f"**{truncate(job.company, 80)}**" if job.company else ""
@@ -43,8 +46,9 @@ def job_embed(job: Job) -> discord.Embed:
     exp = experience_text(job)
     if exp:
         facts.append(exp)
-    if job.remote:
-        facts.append("Remote")
+    badge = _MODE_LABELS.get(job_mode(job) or "")
+    if badge:
+        facts.append(badge)
     if job.posted_at:
         facts.append(f"<t:{int(job.posted_at.timestamp())}:R>")
     else:

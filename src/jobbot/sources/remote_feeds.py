@@ -10,7 +10,7 @@ from typing import Any
 
 from ..filters import is_india, parse_experience
 from ..http import HttpClient
-from ..models import BOTH, REMOTE, Job, SearchQuery
+from ..models import REMOTE, Job, SearchQuery
 from ..util import clean, parse_datetime, strip_html
 from .base import FeedSource, JobSource
 
@@ -18,7 +18,7 @@ log = logging.getLogger(__name__)
 
 
 def _wants_remote(query: SearchQuery) -> bool:
-    return query.workplace in (REMOTE, BOTH)
+    return REMOTE in query.workplaces
 
 
 # ------------------------------------------------------------------------- Remote OK

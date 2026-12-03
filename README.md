@@ -60,7 +60,10 @@ Good to know:
   3-10, a 2-5 or 8-12 year job matches, 0-1 or 12-15 does not).
 - `location`: `India`, `Bangalore, Hyderabad`, or `India or remote`. Typing `remote` on its own
   means remote jobs open to India.
-- `workplace`: `both` (default: the location **or** remote), `onsite`, or `remote`.
+- `workplace`: a dropdown. `any` (default) means onsite, hybrid **or** remote. The others are
+  `onsite`, `hybrid`, `remote`, `onsite+hybrid`, `hybrid+remote` and `onsite+remote`. Putting
+  `remote` in the location (`India or remote`) always adds remote jobs. A job whose work type the
+  site does not state still shows up for onsite and hybrid searches.
 - `notify_role`: a Discord role to ping with each hourly post (the role must be mentionable, or
   the bot needs **Mention Everyone**).
 
