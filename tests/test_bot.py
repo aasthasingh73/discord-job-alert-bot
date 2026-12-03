@@ -1,0 +1,47 @@
+from conftest import make_job, run
+from jobbot.bot import JobBot
+from jobbot.config import Settings
+from jobbot.formatting import chunk_embeds, job_embed
+from jobbot.http import HttpClient
+from jobbot.service import JobService
+from jobbot.store import MemoryBackend, Store
+
+
+def make_bot():
+    store = Store(MemoryBackend())
+    run(store.start())
+    settings = Settings(discord_token="x", enabled_sources=[])
+    return JobBot(settings, store, JobService([]), HttpClient())
+
+
+def test_commands_are_registered():
+    bot = make_bot()
+
+    async def check():
+        names = {c.name for c in bot.tree.get_commands()}
+        assert names == {"watch", "jobs", "botstatus"}
+        watch = next(c for c in bot.tree.get_commands() if c.name == "watch")
+        assert {c.name for c in watch.commands} == {"add", "list", "remove", "pause", "resume"}
+        add = next(c for c in watch.commands if c.name == "add")
+        params = {p.name for p in add.parameters}
+        assert {"role", "yoe_min", "yoe_max", "location", "workplace", "notify_role"} <= params
+        jobs = next(c for c in bot.tree.get_commands() if c.name == "jobs")
+        assert {"since", "role", "yoe_min", "yoe_max", "location", "workplace"} <= {
+            p.name for p in jobs.parameters
+        }
+        await bot.web.close()
+
+    run(check())
+
+
+def test_embed_contains_the_essentials():
+    job = make_job(title="Backend Engineer", company="Zeta", location="Bengaluru", yoe_min=3, yoe_max=5)
+    embed = job_embed(job)
+    assert embed.title == "Backend Engineer" and embed.url == job.url
+    assert "Zeta" in embed.description and "3-5 yrs" in embed.description
+    assert embed.footer.text == "via Test"
+
+
+def test_embeds_are_sent_ten_at_a_time():
+    embeds = [job_embed(make_job(job_id=str(i))) for i in range(23)]
+    assert [len(g) for g in chunk_embeds(embeds)] == [10, 10, 3]

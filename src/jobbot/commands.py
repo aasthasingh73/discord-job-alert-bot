@@ -1,0 +1,327 @@
+"""Slash commands: /watch (configure a channel), /jobs (search now), /botstatus."""
+
+import logging
+from datetime import timedelta
+from typing import TYPE_CHECKING, Literal, Optional
+
+import discord
+from discord import app_commands
+
+from .filters import build_query
+from .formatting import EMBEDS_PER_MESSAGE, chunk_embeds, job_embed
+from .models import Job
+from .service import sort_jobs
+from .store import DatabaseError
+from .util import format_age, parse_since, utcnow
+
+if TYPE_CHECKING:
+    from .bot import JobBot
+
+log = logging.getLogger(__name__)
+
+MAX_WATCHES_PER_CHANNEL = 10
+MAX_WATCHES_PER_GUILD = 50
+MAX_RESULTS_SHOWN = 2 * EMBEDS_PER_MESSAGE
+MIN_SINCE = timedelta(minutes=10)
+MAX_SINCE = timedelta(days=7)
+
+Workplace = Literal["onsite", "remote", "both"]
+
+WATCH_PERMISSION_TEXT = "You need the **Manage Channels** permission to change a channel's job alerts."
+
+
+async def _db_guard(interaction: discord.Interaction, exc: Exception) -> None:
+    log.error("database error in command: %s", exc)
+    message = "The database is not reachable right now. Please try again in a few minutes."
+    if interaction.response.is_done():
+        await interaction.followup.send(message, ephemeral=True)
+    else:
+        await interaction.response.send_message(message, ephemeral=True)
+
+
+class WatchGroup(app_commands.Group):
+    def __init__(self, bot: "JobBot") -> None:
+        super().__init__(
+            name="watch",
+            description="Set up hourly job alerts for this channel",
+            guild_only=True,
+            default_permissions=discord.Permissions(manage_channels=True),
+        )
+        self.bot = bot
+
+    @app_commands.command(name="add", description="Post new matching jobs in this channel every hour")
+    @app_commands.describe(
+        role="Job title(s), e.g. 'software engineer' or 'backend engineer, sde' (comma separated)",
+        yoe_min="Minimum years of experience",
+        yoe_max="Maximum years of experience",
+        location="Where, e.g. 'India', 'Bangalore, Hyderabad' or 'India or remote'",
+        workplace="onsite, remote, or both (default: both = the location or remote)",
+        notify_role="Optional Discord role to ping when new jobs are posted",
+    )
+    @app_commands.checks.has_permissions(manage_channels=True)
+    async def add(
+        self,
+        interaction: discord.Interaction,
+        role: app_commands.Range[str, 2, 200],
+        yoe_min: app_commands.Range[int, 0, 40] = 0,
+        yoe_max: app_commands.Range[int, 0, 50] = 50,
+        location: app_commands.Range[str, 2, 100] = "India",
+        workplace: Workplace = "both",
+        notify_role: Optional[discord.Role] = None,
+    ) -> None:
+        await interaction.response.defer(ephemeral=False)
+        store = self.bot.store
+        if yoe_min > yoe_max:
+            await interaction.followup.send(
+                f"`yoe_min` ({yoe_min}) cannot be greater than `yoe_max` ({yoe_max}).", ephemeral=True
+            )
+            return
+        query = build_query(role, yoe_min, yoe_max, location, workplace)
+        if not query.roles:
+            await interaction.followup.send("Please give at least one job title.", ephemeral=True)
+            return
+        if store.watch_count(channel_id=interaction.channel_id) >= MAX_WATCHES_PER_CHANNEL:
+            await interaction.followup.send(
+                f"This channel already has {MAX_WATCHES_PER_CHANNEL} watches. Remove one with `/watch remove`.",
+                ephemeral=True,
+            )
+            return
+        if store.watch_count(guild_id=interaction.guild_id) >= MAX_WATCHES_PER_GUILD:
+            await interaction.followup.send(
+                f"This server already has {MAX_WATCHES_PER_GUILD} watches.", ephemeral=True
+            )
+            return
+
+        channel = interaction.channel
+        me = interaction.guild.me if interaction.guild else None
+        warnings: list[str] = []
+        if channel is not None and me is not None:
+            perms = channel.permissions_for(me)
+            if not (perms.send_messages and perms.embed_links):
+                await interaction.followup.send(
+                    "I need the **Send Messages** and **Embed Links** permissions in this channel "
+                    "before I can post jobs here.",
+                    ephemeral=True,
+                )
+                return
+            if notify_role and not (notify_role.mentionable or perms.mention_everyone):
+                warnings.append(
+                    f"{notify_role.mention} is not mentionable and I do not have **Mention Everyone**, "
+                    "so it will not be pinged. Make the role mentionable to fix this."
+                )
+        try:
+            watch = await store.add_watch(
+                guild_id=interaction.guild_id,
+                channel_id=interaction.channel_id,
+                role=role.strip(),
+                yoe_min=yoe_min,
+                yoe_max=yoe_max,
+                location=location.strip(),
+                workplace=workplace,
+                notify_role_id=notify_role.id if notify_role else None,
+                created_by=interaction.user.id,
+            )
+        except DatabaseError as exc:
+            await _db_guard(interaction, exc)
+            return
+        text = (
+            f"Watch **#{watch.id}** saved: `{watch.query.describe()}`.\n"
+            "New jobs from the last hour are posted here every hour. "
+            "Use `/jobs` to look back further."
+        )
+        if warnings:
+            text += "\n" + "\n".join(warnings)
+        await interaction.followup.send(text, allowed_mentions=discord.AllowedMentions.none())
+
+    @app_commands.command(name="list", description="Show the job alerts set up in this channel")
+    async def list_watches(self, interaction: discord.Interaction) -> None:
+        watches = self.bot.store.watches_for_channel(interaction.channel_id)
+        if not watches:
+            await interaction.response.send_message(
+                "No job alerts here yet. Add one with `/watch add`.", ephemeral=True
+            )
+            return
+        lines = []
+        for w in watches:
+            state = "active" if w.enabled else "paused"
+            ping = f" · pings <@&{w.notify_role_id}>" if w.notify_role_id else ""
+            lines.append(f"**#{w.id}** `{w.query.describe()}` · {state}{ping}")
+        await interaction.response.send_message(
+            "\n".join(lines), ephemeral=True, allowed_mentions=discord.AllowedMentions.none()
+        )
+
+    async def _change(
+        self, interaction: discord.Interaction, watch_id: int, action: str
+    ) -> None:
+        store = self.bot.store
+        watch = store.get_watch(watch_id)
+        if watch is None or watch.guild_id != interaction.guild_id:
+            await interaction.response.send_message(f"No watch #{watch_id} in this server.", ephemeral=True)
+            return
+        await interaction.response.defer(ephemeral=True)
+        try:
+            if action == "remove":
+                await store.remove_watch(watch_id)
+                text = f"Watch #{watch_id} removed."
+            elif action == "pause":
+                await store.set_enabled(watch_id, False)
+                text = f"Watch #{watch_id} paused."
+            else:
+                await store.set_enabled(watch_id, True)
+                text = f"Watch #{watch_id} resumed."
+        except DatabaseError as exc:
+            await _db_guard(interaction, exc)
+            return
+        await interaction.followup.send(text, ephemeral=True)
+
+    @app_commands.command(name="remove", description="Delete a job alert")
+    @app_commands.describe(watch_id="The number shown by /watch list")
+    @app_commands.checks.has_permissions(manage_channels=True)
+    async def remove(self, interaction: discord.Interaction, watch_id: int) -> None:
+        await self._change(interaction, watch_id, "remove")
+
+    @app_commands.command(name="pause", description="Stop posting for a job alert without deleting it")
+    @app_commands.describe(watch_id="The number shown by /watch list")
+    @app_commands.checks.has_permissions(manage_channels=True)
+    async def pause(self, interaction: discord.Interaction, watch_id: int) -> None:
+        await self._change(interaction, watch_id, "pause")
+
+    @app_commands.command(name="resume", description="Start posting again for a paused job alert")
+    @app_commands.describe(watch_id="The number shown by /watch list")
+    @app_commands.checks.has_permissions(manage_channels=True)
+    async def resume(self, interaction: discord.Interaction, watch_id: int) -> None:
+        await self._change(interaction, watch_id, "resume")
+
+
+def _since_label(delta: timedelta) -> str:
+    minutes = int(delta.total_seconds() // 60)
+    if minutes % 1440 == 0:
+        return f"{minutes // 1440}d"
+    if minutes % 60 == 0:
+        return f"{minutes // 60}h"
+    return f"{minutes}m"
+
+
+def register_commands(bot: "JobBot") -> None:
+    tree = bot.tree
+    tree.add_command(WatchGroup(bot))
+
+    @tree.command(name="jobs", description="Search for jobs now, e.g. what you missed while away")
+    @app_commands.guild_only()
+    @app_commands.describe(
+        since="How far back to look: 1h, 6h, 24h, 3d, 7d (default 24h)",
+        role="Job title(s). Leave empty to use this channel's watches",
+        yoe_min="Minimum years of experience",
+        yoe_max="Maximum years of experience",
+        location="e.g. 'India', 'Bangalore' or 'India or remote'",
+        workplace="onsite, remote, or both",
+        private="Only show the results to you",
+    )
+    @app_commands.checks.cooldown(1, 30.0, key=lambda i: (i.guild_id, i.user.id))
+    async def jobs(
+        interaction: discord.Interaction,
+        since: str = "24h",
+        role: Optional[app_commands.Range[str, 2, 200]] = None,
+        yoe_min: app_commands.Range[int, 0, 40] = 0,
+        yoe_max: app_commands.Range[int, 0, 50] = 50,
+        location: app_commands.Range[str, 2, 100] = "India",
+        workplace: Workplace = "both",
+        private: bool = False,
+    ) -> None:
+        delta = parse_since(since)
+        if delta is None or delta < MIN_SINCE or delta > MAX_SINCE:
+            await interaction.response.send_message(
+                "`since` must look like `30m`, `1h`, `6h`, `24h` or `3d`, between 10 minutes and 7 days.",
+                ephemeral=True,
+            )
+            return
+        if yoe_min > yoe_max:
+            await interaction.response.send_message(
+                "`yoe_min` cannot be greater than `yoe_max`.", ephemeral=True
+            )
+            return
+
+        if role:
+            queries = [build_query(role, yoe_min, yoe_max, location, workplace)]
+        else:
+            watches = bot.store.watches_for_channel(interaction.channel_id)
+            queries = [w.query for w in watches if w.enabled] or [w.query for w in watches]
+            if not queries:
+                await interaction.response.send_message(
+                    "This channel has no watches. Pass a `role`, or set one up with `/watch add`.",
+                    ephemeral=True,
+                )
+                return
+        await interaction.response.defer(ephemeral=private, thinking=True)
+
+        label = _since_label(delta)
+        found: dict[str, Job] = {}
+        errors: dict[str, str] = {}
+        async with bot.search_slots:
+            for query in queries:
+                jobs_found, source_errors = await bot.service.search(query, delta)
+                for job in jobs_found:
+                    found.setdefault(job.uid, job)
+                for name, err in source_errors.items():
+                    errors[name] = str(err)
+        results = sort_jobs(list(found.values()))
+        now = utcnow()
+
+        notes: list[str] = []
+        if any(j.posted_at is None for j in results):
+            notes.append(
+                "Instahyre does not show posting dates, so its results are the best current matches, "
+                "not necessarily posted within that window."
+            )
+        if errors:
+            notes.append("Unavailable right now: " + ", ".join(sorted(errors)) + ".")
+
+        if not results:
+            summary = " | ".join(q.describe() for q in queries)
+            await interaction.followup.send(
+                f"No jobs found in the last {label} for `{summary[:300]}`." + ("\n" + "\n".join(notes) if notes else ""),
+                ephemeral=private,
+            )
+            return
+
+        shown = results[:MAX_RESULTS_SHOWN]
+        hidden = len(results) - len(shown)
+        header = f"**{len(results)} job{'s' if len(results) != 1 else ''}** in the last {label}"
+        newest = next((j.posted_at for j in shown if j.posted_at), None)
+        if newest:
+            header += f" (newest {format_age(newest, now)})"
+        if hidden:
+            header += f"\nShowing the newest {len(shown)}. Narrow the search to see the rest."
+        if notes:
+            header += "\n" + "\n".join(notes)
+
+        embeds = [job_embed(j) for j in shown]
+        for index, group in enumerate(chunk_embeds(embeds)):
+            await interaction.followup.send(
+                content=header if index == 0 else None,
+                embeds=group,
+                ephemeral=private,
+                allowed_mentions=discord.AllowedMentions.none(),
+            )
+
+    @tree.command(name="botstatus", description="Show source health and database usage")
+    @app_commands.guild_only()
+    @app_commands.default_permissions(manage_guild=True)
+    @app_commands.checks.has_permissions(manage_guild=True)
+    async def botstatus(interaction: discord.Interaction) -> None:
+        now = utcnow()
+        lines = []
+        for source in bot.service.sources:
+            status = bot.store.status(source.name)
+            if status.last_ok_at:
+                text = f"ok {format_age(status.last_ok_at, now)}"
+            else:
+                text = "not run yet"
+            if status.consecutive_failures:
+                text += f" · {status.consecutive_failures} failed run(s): {status.last_error or 'error'}"
+            lines.append(f"**{source.label}**: {text}")
+        lines.append(
+            f"\nWatches: {len(bot.store.enabled_watches())} active of {len(bot.store.all_watches())}"
+            f" · database statements this session: {bot.store.ops}"
+        )
+        await interaction.response.send_message("\n".join(lines)[:1900], ephemeral=True)

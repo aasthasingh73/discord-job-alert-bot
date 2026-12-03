@@ -1,0 +1,15 @@
+[project]
+name = "jobbot"
+version = "1.0.0"
+description = "Discord bot that posts fresh job listings from public sources into configured channels"
+requires-python = ">=3.11"
+dependencies = [
+    "discord.py>=2.4,<3",
+    "aiohttp>=3.9,<4",
+    "asyncpg>=0.29,<1",
+    "beautifulsoup4>=4.12,<5",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

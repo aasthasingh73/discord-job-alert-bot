@@ -1,0 +1,104 @@
+from __future__ import annotations
+
+import logging
+import math
+import re
+from datetime import datetime, timedelta
+
+from bs4 import BeautifulSoup
+
+from ..http import HttpClient
+from ..models import BOTH, ONSITE, REMOTE, Job, SearchQuery
+from ..util import clean, parse_relative_time, utcnow
+from .base import JobSource
+
+log = logging.getLogger(__name__)
+
+SEARCH_URL = "https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search"
+INDIA_GEO_ID = "102713980"
+MAX_REQUESTS_PER_FETCH = 4
+
+
+def parse_search_html(html: str, now: datetime) -> list[Job]:
+    """Parse the HTML fragment returned by LinkedIn's logged-out search."""
+    soup = BeautifulSoup(html, "html.parser")
+    jobs: list[Job] = []
+    seen: set[str] = set()
+    for card in soup.select("div.base-search-card, div.job-search-card"):
+        urn = card.get("data-entity-urn", "")
+        match = re.search(r"(\d+)$", urn)
+        if not match:
+            continue
+        job_id = match.group(1)
+        if job_id in seen:
+            continue
+        seen.add(job_id)
+        title_el = card.select_one(".base-search-card__title")
+        company_el = card.select_one(".base-search-card__subtitle")
+        location_el = card.select_one(".job-search-card__location")
+        time_el = card.select_one("time")
+        title = clean(title_el.get_text()) if title_el else ""
+        if not title:
+            continue
+        location = clean(location_el.get_text()) if location_el else ""
+        posted = parse_relative_time(clean(time_el.get_text()) if time_el else "", now)
+        low = f"{title} {location}".lower()
+        jobs.append(
+            Job(
+                source="linkedin",
+                source_label="LinkedIn",
+                job_id=job_id,
+                title=title,
+                company=clean(company_el.get_text()) if company_el else "",
+                location=location,
+                url=f"https://www.linkedin.com/jobs/view/{job_id}",
+                posted_at=posted,
+                remote=True if "remote" in low else None,
+            )
+        )
+    return jobs
+
+
+def build_param_sets(query: SearchQuery, window: timedelta) -> list[dict[str, str]]:
+    """One request per (role, place). The hour window goes to LinkedIn as f_TPR=r<seconds>."""
+    seconds = max(3600, int(math.ceil(window.total_seconds() / 300.0) * 300))
+    base = {"f_TPR": f"r{seconds}", "start": "0"}
+    sets: list[dict[str, str]] = []
+    for role in query.roles:
+        if query.workplace in (ONSITE, BOTH):
+            for place in query.locations:
+                params = {**base, "keywords": role}
+                if place.lower() in {"india", "bharat"}:
+                    params.update(location="India", geoId=INDIA_GEO_ID)
+                else:
+                    params["location"] = place
+                sets.append(params)
+        if query.workplace in (REMOTE, BOTH):
+            place = query.locations[0]
+            params = {**base, "keywords": role, "f_WT": "2", "location": place}
+            if place.lower() in {"india", "bharat"}:
+                params["geoId"] = INDIA_GEO_ID
+            sets.append(params)
+    # Remove duplicates while keeping order, then cap the request count.
+    unique: list[dict[str, str]] = []
+    for params in sets:
+        if params not in unique:
+            unique.append(params)
+    return unique[:MAX_REQUESTS_PER_FETCH]
+
+
+class LinkedInSource(JobSource):
+    name = "linkedin"
+    label = "LinkedIn"
+
+    def __init__(self, http: HttpClient) -> None:
+        self.http = http
+
+    async def fetch(self, query: SearchQuery, window: timedelta) -> list[Job]:
+        jobs: dict[str, Job] = {}
+        now = utcnow()
+        for params in build_param_sets(query, window):
+            html = await self.http.get_text(SEARCH_URL, params=params)
+            for job in parse_search_html(html, now):
+                jobs.setdefault(job.job_id, job)
+        return list(jobs.values())
