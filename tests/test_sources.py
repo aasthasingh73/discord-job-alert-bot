@@ -12,7 +12,12 @@ from jobbot.sources.instahyre import (
     parse_search_json,
     years_to_query,
 )
-from jobbot.sources.linkedin import build_param_sets, parse_search_html
+from jobbot.sources.linkedin import (
+    LinkedInSource,
+    build_param_sets,
+    parse_detail_html,
+    parse_search_html,
+)
 from jobbot.sources.remote_feeds import (
     parse_himalayas,
     parse_jobicy,
@@ -39,6 +44,7 @@ def test_linkedin_card_parsing():
     assert jobs[1].posted_at == NOW - timedelta(hours=3)
     assert jobs[1].remote is True  # "(Remote)" in the title
     assert jobs[2].posted_at is None
+    assert all(j.needs_detail and j.yoe_min is None for j in jobs)
 
 
 def test_linkedin_last_hour_window_uses_f_tpr():
@@ -357,3 +363,57 @@ def test_ashby_and_lever_report_work_type():
          "workplaceType": "hybrid"},
     ])
     assert lever[0].work_mode == "hybrid" and lever[0].remote is False
+
+
+def test_linkedin_detail_html_reads_years():
+    html = (FIXTURES / "linkedin_detail.html").read_text(encoding="utf-8")
+    assert parse_detail_html(html) == (5.0, None)
+    assert parse_detail_html("<div>No numbers here</div>") is None
+
+
+def test_linkedin_enrich_fills_years_from_detail_page():
+    from jobbot.http import BlockedError
+
+    detail = (FIXTURES / "linkedin_detail.html").read_text(encoding="utf-8")
+    job = make_job(source="linkedin", job_id="4497641426", needs_detail=True, yoe_min=None)
+
+    class FakeHttp:
+        async def get_text(self, url, **kwargs):
+            assert "jobPosting/4497641426" in url
+            assert kwargs.get("block_retries", 0) >= 1
+            return detail
+
+    enriched = run(LinkedInSource(FakeHttp()).enrich(job))
+    assert enriched.needs_detail is False
+    assert (enriched.yoe_min, enriched.yoe_max) == (5.0, None)
+
+
+def test_linkedin_enrich_keeps_job_when_blocked():
+    from jobbot.http import BlockedError
+
+    job = make_job(source="linkedin", job_id="1", needs_detail=True, yoe_min=None)
+
+    class FakeHttp:
+        async def get_text(self, url, **kwargs):
+            raise BlockedError(url, 429, "HTTP 429")
+
+    enriched = run(LinkedInSource(FakeHttp()).enrich(job))
+    assert enriched.needs_detail is False and enriched.yoe_min is None
+
+
+def test_greenhouse_reads_years_from_title():
+    payload = {
+        "jobs": [
+            {
+                "id": 9,
+                "title": "Backend Engineer (3-5 yrs)",
+                "absolute_url": "https://boards.greenhouse.io/x/jobs/9",
+                "location": {"name": "Bengaluru"},
+                "first_published": "2026-12-03T10:00:00.000Z",
+                "content": "<p>Join us.</p>",
+                "company_name": "Acme",
+            }
+        ]
+    }
+    job = parse_greenhouse("acme", payload)[0]
+    assert (job.yoe_min, job.yoe_max) == (3.0, 5.0)

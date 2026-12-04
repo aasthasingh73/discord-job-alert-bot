@@ -3,11 +3,13 @@ from __future__ import annotations
 import logging
 import math
 import re
+from dataclasses import replace
 from datetime import datetime, timedelta
 
 from bs4 import BeautifulSoup
 
-from ..http import BlockedError, HttpClient
+from ..filters import parse_experience
+from ..http import BlockedError, HttpClient, HttpError
 from ..models import HYBRID, ONSITE, REMOTE, Job, SearchQuery
 from ..util import clean, parse_relative_time, utcnow
 from .base import JobSource
@@ -15,9 +17,9 @@ from .base import JobSource
 log = logging.getLogger(__name__)
 
 SEARCH_URL = "https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search"
+DETAIL_URL = "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/{job_id}"
 INDIA_GEO_ID = "102713980"
 MAX_REQUESTS_PER_FETCH = 4
-
 
 
 def parse_search_html(html: str, now: datetime) -> list[Job]:
@@ -25,7 +27,8 @@ def parse_search_html(html: str, now: datetime) -> list[Job]:
 
     The cards do not say whether a job is on-site, hybrid or remote (and the logged-out search
     ignores LinkedIn's work-type filter, checked against the live site), so only the title and
-    location text is used to tell."""
+    location text is used to tell. Years of experience, when present, are usually only on the
+    detail page — those cards are marked needs_detail so enrich() can fetch them."""
     soup = BeautifulSoup(html, "html.parser")
     jobs: list[Job] = []
     seen: set[str] = set()
@@ -48,6 +51,7 @@ def parse_search_html(html: str, now: datetime) -> list[Job]:
         location = clean(location_el.get_text()) if location_el else ""
         posted = parse_relative_time(clean(time_el.get_text()) if time_el else "", now)
         low = f"{title} {location}".lower()
+        exp = parse_experience(title)
         jobs.append(
             Job(
                 source="linkedin",
@@ -59,9 +63,24 @@ def parse_search_html(html: str, now: datetime) -> list[Job]:
                 url=f"https://www.linkedin.com/jobs/view/{job_id}",
                 posted_at=posted,
                 remote=True if "remote" in low else None,
+                yoe_min=exp[0] if exp else None,
+                yoe_max=exp[1] if exp else None,
+                needs_detail=exp is None,
             )
         )
     return jobs
+
+
+def parse_detail_html(html: str) -> tuple[float, float | None] | None:
+    """Years of experience from a guest jobPosting fragment, or None if the listing does not say."""
+    soup = BeautifulSoup(html, "html.parser")
+    parts: list[str] = []
+    desc = soup.select_one("div.show-more-less-html__markup")
+    if desc:
+        parts.append(desc.get_text(" ", strip=True))
+    for row in soup.select("li.description__job-criteria-item, span.description__job-criteria-text"):
+        parts.append(row.get_text(" ", strip=True))
+    return parse_experience(" ".join(parts))
 
 
 def build_param_sets(query: SearchQuery, window: timedelta) -> list[dict[str, str]]:
@@ -101,6 +120,7 @@ def build_param_sets(query: SearchQuery, window: timedelta) -> list[dict[str, st
 class LinkedInSource(JobSource):
     name = "linkedin"
     label = "LinkedIn"
+    needs_enrich = True
 
     def __init__(self, http: HttpClient) -> None:
         self.http = http
@@ -123,3 +143,22 @@ class LinkedInSource(JobSource):
         if blocked:
             log.warning("linkedin: blocked part-way, using %d jobs from earlier requests", len(jobs))
         return list(jobs.values())
+
+    async def enrich(self, job: Job) -> Job | None:
+        """Fetch the guest detail page and fill years when the listing states them.
+
+        Always clears needs_detail. On 429/empty HTML the job is returned unchanged so the alert
+        still posts — just without an experience line."""
+        if not job.needs_detail:
+            return job
+        try:
+            html = await self.http.get_text(
+                DETAIL_URL.format(job_id=job.job_id), block_retries=2
+            )
+        except (BlockedError, HttpError) as exc:
+            log.info("linkedin: could not enrich %s (%s); posting without years", job.job_id, exc)
+            return replace(job, needs_detail=False)
+        exp = parse_detail_html(html)
+        if exp is None:
+            return replace(job, needs_detail=False)
+        return replace(job, yoe_min=exp[0], yoe_max=exp[1], needs_detail=False)

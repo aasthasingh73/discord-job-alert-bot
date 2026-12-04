@@ -153,18 +153,28 @@ class JobService:
                 continue
             source = self._by_name.get(job.source)
             if source is None or stop or used >= budget:
-                out.deferred.append(job)
+                # Still post; the card will simply have no experience line.
+                if matches(job, query, now=now):
+                    out.accepted.append(job)
+                else:
+                    out.rejected.append(job)
                 continue
             used += 1
             try:
                 enriched = await source.enrich(job)
             except BlockedError:
                 stop = True
-                out.deferred.append(job)
+                if matches(job, query, now=now):
+                    out.accepted.append(job)
+                else:
+                    out.rejected.append(job)
                 continue
             except (HttpError, ValueError, KeyError, TypeError, AttributeError) as exc:
                 log.warning("could not enrich %s: %s", job.uid, exc)
-                out.deferred.append(job)
+                if matches(job, query, now=now):
+                    out.accepted.append(job)
+                else:
+                    out.rejected.append(job)
                 continue
             if enriched is None or enriched.needs_detail or not matches(enriched, query, now=now):
                 out.rejected.append(job)

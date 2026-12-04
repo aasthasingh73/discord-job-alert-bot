@@ -33,7 +33,7 @@ def parse_remoteok(payload: list[dict[str, Any]]) -> list[Job]:
         title = clean(item.get("position"))
         if not job_id or not title:
             continue
-        exp = parse_experience(strip_html(item.get("description")))
+        exp = parse_experience(f"{title} {strip_html(item.get('description'))}")
         jobs.append(
             Job(
                 source="remoteok",
@@ -84,7 +84,7 @@ def parse_jobicy(payload: dict[str, Any]) -> list[Job]:
         title = clean(item.get("jobTitle"))
         if not job_id or not title:
             continue
-        exp = parse_experience(strip_html(item.get("jobDescription")))
+        exp = parse_experience(f"{title} {strip_html(item.get('jobDescription'))}")
         if exp is None:
             level = _JOBICY_LEVELS.get(str(item.get("jobLevel") or "").strip().lower())
             exp = level
@@ -149,7 +149,7 @@ def parse_wwr(xml_text: str) -> list[Job]:
         company, _, title = raw_title.partition(": ")
         if not title:
             company, title = "", raw_title
-        exp = parse_experience(strip_html(item.findtext("description")))
+        exp = parse_experience(f"{title} {strip_html(item.findtext('description'))}")
         jobs.append(
             Job(
                 source="weworkremotely",
@@ -238,7 +238,7 @@ def parse_himalayas(payload: dict[str, Any]) -> list[Job]:
         if not guid or not title:
             continue
         levels = [_HIMALAYAS_SENIORITY[s.lower()] for s in item.get("seniority") or [] if s.lower() in _HIMALAYAS_SENIORITY]
-        exp = parse_experience(strip_html(item.get("description")))
+        exp = parse_experience(f"{title} {strip_html(item.get('description'))}")
         if exp is None and levels:
             low = min(l[0] for l in levels)
             highs = [l[1] for l in levels]

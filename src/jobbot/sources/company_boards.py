@@ -69,7 +69,8 @@ def parse_ashby(slug: str, payload: dict[str, Any]) -> list[Job]:
         postal = (item.get("address") or {}).get("postalAddress") or {}
         if postal.get("addressCountry"):
             places.append(clean(postal["addressCountry"]))
-        low, high = _exp(item.get("descriptionPlain") or strip_html(item.get("descriptionHtml")))
+        body = item.get("descriptionPlain") or strip_html(item.get("descriptionHtml"))
+        low, high = _exp(f"{title} {body}")
         jobs.append(
             Job(
                 source="ashby",
@@ -102,7 +103,7 @@ def parse_greenhouse(slug: str, payload: dict[str, Any]) -> list[Job]:
         places = [clean((item.get("location") or {}).get("name"))]
         places += [clean(o.get("location") or o.get("name")) for o in item.get("offices") or []]
         location = "; ".join(p for p in dict.fromkeys(places) if p)
-        low, high = _exp(strip_html(item.get("content")))
+        low, high = _exp(f"{title} {strip_html(item.get('content'))}")
         jobs.append(
             Job(
                 source="greenhouse",
@@ -137,7 +138,7 @@ def parse_lever(slug: str, payload: list[dict[str, Any]]) -> list[Job]:
         if item.get("country"):
             places.append(clean(item["country"]))
         lists_text = " ".join(strip_html(entry.get("content")) for entry in item.get("lists") or [])
-        low, high = _exp(f"{item.get('descriptionPlain') or ''} {lists_text}")
+        low, high = _exp(f"{title} {item.get('descriptionPlain') or ''} {lists_text}")
         workplace = _mode(item.get("workplaceType"))
         jobs.append(
             Job(

@@ -94,14 +94,25 @@ def role_matches(role: str, title: str) -> bool:
 
 # ----------------------------------------------------------------------- experience
 
-_YRS = r"(?:years?|yrs?)"
+# years / yrs / yoe / workex — listing text only, not title seniority words.
+_YRS = r"(?:years?|yrs?|yoe|workex)\b"
 _EXP_PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(rf"(\d{{1,2}})\s*(?:-|–|—|to)\s*(\d{{1,2}})\s*\+?\s*{_YRS}"), "range"),
+    (re.compile(rf"experience\s+of\s+(\d{{1,2}})\s*(?:-|–|—|to)\s*(\d{{1,2}})\s*{_YRS}"), "range"),
     (re.compile(rf"(\d{{1,2}})\s*\+\s*{_YRS}"), "open"),
-    (re.compile(rf"(?:minimum|min\.?|at least|atleast|over|more than)\s*(?:of\s*)?(\d{{1,2}})\s*{_YRS}"), "open"),
+    (re.compile(rf"experience\s+of\s+(\d{{1,2}})\s*\+?\s*{_YRS}"), "open"),
     (
         re.compile(
-            rf"(\d{{1,2}})\s*{_YRS}(?:['’]s?)?\s*(?:of\s+)?(?:[a-z\-]+\s+){{0,3}}?experience"
+            rf"(?:minimum|min\.?|at least|atleast|over|more than|requires?|required|requiring)"
+            rf"\s*(?:a\s+)?(?:minimum\s+of\s+|of\s+)?(\d{{1,2}})\s*\+?\s*{_YRS}"
+        ),
+        "open",
+    ),
+    (re.compile(rf"(\d{{1,2}})\s*\+?\s*{_YRS}\s*(?:is\s+)?required"), "open"),
+    (
+        re.compile(
+            rf"(\d{{1,2}})\s*{_YRS}(?:['’]s?)?\s*(?:of\s+)?(?:[a-z\-]+\s+){{0,3}}?"
+            rf"(?:experience|exp\.?\b)"
         ),
         "open",
     ),
