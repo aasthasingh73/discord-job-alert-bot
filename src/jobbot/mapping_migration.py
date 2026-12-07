@@ -75,7 +75,8 @@ def plan_mappings(records, manifest, removed=(), bootstrap_candidates=()):
             continue
         changes.append(dict(public, board=asdict(desired), company_enabled=by_id[company_id].enabled,
                             preserves_disabled_board=bool(old and not old.enabled and not initial_candidate),
-                            activates_unverified_bootstrap_candidate=initial_candidate))
+                            activates_unverified_bootstrap_candidate=initial_candidate,
+                            set_initial_cadence=not any(b.enabled and b.verification_status=='verified' for b in by_id[company_id].boards)))
     return changes, skipped
 
 
@@ -98,6 +99,29 @@ def plan_aliases(records,manifest,removed=()):
     return changes,skipped
 
 
+def untouched_bootstrap_candidates(bootstrap,current,audits):
+    def boards(rows):
+        result={}
+        for company in rows or []:
+            for raw in company.get('boards',[]):
+                board=asdict(CareerBoard(**raw))
+                if board['verified_at']:board['verified_at']=datetime.fromisoformat(board['verified_at'].replace('Z','+00:00')).isoformat()
+                result[(company['company_id'],board['source'],board['board_id'].casefold())]=board
+        return result
+    initial=boards(bootstrap);present=boards(current)
+    candidates={key for key,b in initial.items() if b['verification_status']=='pending' and not b['enabled'] and present.get(key)==b}
+    for audit in audits:
+        if audit.get('operation')=='bootstrap':continue
+        if audit.get('operation') in {'set_board','remove_board','import'}:
+            # These full-snapshot audit operations cannot prove which board an
+            # unchanged explicit disable targeted. Preserve every such choice.
+            return set()
+        data=json.loads(audit['changes']) if isinstance(audit['changes'],str) else audit['changes']
+        before,after=boards(data.get('before')),boards(data.get('after'))
+        candidates-={key for key in candidates if before.get(key)!=after.get(key)}
+    return candidates
+
+
 async def migrate_mappings(conn, manifest, *, apply=False, expected_revision=None):
     async with conn.transaction(readonly=not apply):
         state = await conn.fetchrow('SELECT initialized,revision FROM jobbot_registry_state WHERE singleton=TRUE'+
@@ -111,16 +135,14 @@ async def migrate_mappings(conn, manifest, *, apply=False, expected_revision=Non
         records = json.loads(row['records']) if isinstance(row['records'], str) else row['records']
         bootstrap=row.get('bootstrap_records') or []
         if isinstance(bootstrap,str):bootstrap=json.loads(bootstrap)
-        # Revision one is the untouched bootstrap, not an administrative pause.
-        # After any registry operation, existing disabled candidates stay disabled.
-        candidates={(c['company_id'],b['source'],b['board_id'].casefold())
-            for c in bootstrap for b in c.get('boards',[]) if b.get('verification_status')=='pending' and not b.get('enabled')}
-        if revision!=1:candidates=set()
+        audits=await conn.fetch('SELECT operation,changes FROM jobbot_registry_audit ORDER BY revision')
+        candidates=untouched_bootstrap_candidates(bootstrap,records,audits)
         removed = {(r['company_id'], r['source'], r['board_key']) for r in await conn.fetch(REMOVED)}
         changes, skipped = plan_mappings(records, manifest, removed,candidates)
         removed_aliases=set()
         if manifest.get('aliases'):
-            for audit in await conn.fetch("SELECT changes FROM jobbot_registry_audit WHERE operation<>'bootstrap'"):
+            for audit in audits:
+                if audit['operation']=='bootstrap':continue
                 data=json.loads(audit['changes']) if isinstance(audit['changes'],str) else audit['changes']
                 def keys(rows):
                     return {(c['company_id'],normalize_company(a['name'])) for c in rows or [] for a in c.get('aliases',[])}
@@ -145,8 +167,8 @@ async def migrate_mappings(conn, manifest, *, apply=False, expected_revision=Non
                 b['careers_url'], b['verification_status'], b['evidence'], b['verified_at'], b['enabled'],
                 change['activates_unverified_bootstrap_candidate'])
             await conn.execute('''UPDATE jobbot_target_companies SET metadata=metadata||$2::jsonb
-                WHERE company_id=$1 AND NOT (metadata ? 'official_poll_interval_minutes')''',
-                change['company_id'],json.dumps({'official_poll_interval_minutes':180}))
+                WHERE company_id=$1 AND (NOT (metadata ? 'official_poll_interval_minutes') OR $3)''',
+                change['company_id'],json.dumps({'official_poll_interval_minutes':180}),change['set_initial_cadence'])
         for alias in alias_changes:
             await conn.execute('''INSERT INTO jobbot_company_aliases
                 (normalized_name,company_id,name,canonical,evidence,verified_at)

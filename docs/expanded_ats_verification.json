@@ -1,0 +1,1026 @@
+[
+  {
+    "company": "Adyen",
+    "company_id": "4db5e7f4-ac25-5e89-99c7-cf248bff65b6",
+    "source": "greenhouse",
+    "lead": "adyen",
+    "enabled": false,
+    "board_id": "adyen",
+    "ownership": {
+      "source": "greenhouse",
+      "board_id": "adyen",
+      "kind": "supplied_lead"
+    },
+    "api_check": {
+      "url": "https://boards-api.greenhouse.io/v1/boards/adyen/jobs?content=false",
+      "status": 200,
+      "checked_at": "2026-12-07T21:10:56.260620+00:00",
+      "content_type": "application/json",
+      "bytes": 143631,
+      "outcome": "success",
+      "sha256": "9852727ee632b9ffec48de8c4e791ffe4ce6beae836240366a72db966f147ae6",
+      "trail": [
+        {
+          "url": "https://boards-api.greenhouse.io/v1/boards/adyen/jobs?content=false",
+          "status": 200,
+          "checked_at": "2026-12-07T21:10:56.260620+00:00",
+          "content_type": "application/json",
+          "bytes": 143631,
+          "outcome": "success",
+          "sha256": "9852727ee632b9ffec48de8c4e791ffe4ce6beae836240366a72db966f147ae6"
+        }
+      ]
+    },
+    "blocker": "Ownership unverified"
+  },
+  {
+    "company_id": "7c6b2a6b-b5aa-56c4-b96a-680fec91fba0",
+    "company": "Airbnb",
+    "source": "greenhouse",
+    "lead": "airbnb",
+    "status": "already_verified",
+    "verified_boards": [
+      {
+        "source": "greenhouse",
+        "board_id": "airbnb",
+        "careers_url": "https://careers.airbnb.com/positions/8365363/",
+        "verification_status": "verified",
+        "evidence": "Official published reference https://boards.greenhouse.io/embed/job_board/js?for=airbnb at https://careers.airbnb.com/positions/8365363/. Complete documented Greenhouse feed verified (191 postings); see docs/phase2_board_verification.json.",
+        "verified_at": "2026-12-07T18:59:44.004664+00:00",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "company_id": "3f447b90-1a37-5cd7-bc0d-b3c02bdab3de",
+    "company": "Apollo.io",
+    "source": "ashby",
+    "lead": "apollo",
+    "status": "already_verified",
+    "verified_boards": [
+      {
+        "source": "ashby",
+        "board_id": "apollo",
+        "careers_url": "https://www.apollo.io/careers",
+        "verification_status": "verified",
+        "evidence": "Official ownership: https://jobs.ashbyhq.com/apollo/fb4f9f5f-7bcc-4cc6-bbbd-ae966ab47535; published at https://www.apollo.io/careers; origin https://www.apollo.io/careers. Public endpoint and application verified at 2026-12-07T13:12:17.637558+00:00.",
+        "verified_at": "2026-12-07T13:12:17.637558+00:00",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "company": "Binance",
+    "company_id": "d50bde84-dc2d-5418-a2eb-8dc268829aa5",
+    "source": "lever",
+    "lead": "binance",
+    "enabled": false,
+    "blocker": "Official ownership route restricted/unavailable; no bypass attempted"
+  },
+  {
+    "company": "BitGo",
+    "company_id": "1926c68e-6769-59e7-9055-5b446cf1898e",
+    "source": "greenhouse",
+    "lead": "bitgo",
+    "enabled": false,
+    "blocker": "Official ownership route restricted/unavailable; no bypass attempted"
+  },
+  {
+    "company": "CRED",
+    "company_id": "cd00e5e5-62f2-5ce9-9b34-d68582c41825",
+    "source": "lever",
+    "lead": "cred",
+    "enabled": false,
+    "board_id": "cred",
+    "ownership": {
+      "source": "lever",
+      "board_id": "cred",
+      "kind": "supplied_lead"
+    },
+    "api_check": {
+      "url": "https://api.lever.co/v0/postings/cred?mode=json&limit=100&skip=0",
+      "status": 200,
+      "checked_at": "2026-12-07T21:11:00.038892+00:00",
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 79298,
+      "outcome": "success",
+      "sha256": "7d771cacccf63556d6ba9bc876cb769dd36f5fc124706937933e28832fa089e1",
+      "trail": [
+        {
+          "url": "https://api.lever.co/v0/postings/cred?mode=json&limit=100&skip=0",
+          "status": 200,
+          "checked_at": "2026-12-07T21:11:00.038892+00:00",
+          "content_type": "application/json; charset=utf-8",
+          "bytes": 79298,
+          "outcome": "success",
+          "sha256": "7d771cacccf63556d6ba9bc876cb769dd36f5fc124706937933e28832fa089e1"
+        }
+      ]
+    },
+    "blocker": "Ownership unverified"
+  },
+  {
+    "company": "ClickHouse",
+    "company_id": "1743a7bc-4b4c-51c9-8222-da1e47360461",
+    "source": "ashby",
+    "lead": "clickhouse",
+    "enabled": false,
+    "blocker": "Official ownership route restricted/unavailable; no bypass attempted"
+  },
+  {
+    "company": "Cloudflare",
+    "company_id": "b4135bb9-61cb-5f89-8a84-8939a490111b",
+    "source": "greenhouse",
+    "lead": "cloudflare",
+    "enabled": false,
+    "board_id": "cloudflare",
+    "ownership": {
+      "source": "greenhouse",
+      "board_id": "cloudflare",
+      "kind": "supplied_lead"
+    },
+    "api_check": {
+      "url": "https://boards-api.greenhouse.io/v1/boards/cloudflare/jobs?content=false",
+      "status": 200,
+      "checked_at": "2026-12-07T21:11:01.739772+00:00",
+      "content_type": "application/json",
+      "bytes": 493615,
+      "outcome": "success",
+      "sha256": "4e8acea498702c8faeccbfbc6f2c30af639a65987fc260462fe7cf2a06509cd4",
+      "trail": [
+        {
+          "url": "https://boards-api.greenhouse.io/v1/boards/cloudflare/jobs?content=false",
+          "status": 200,
+          "checked_at": "2026-12-07T21:11:01.739772+00:00",
+          "content_type": "application/json",
+          "bytes": 493615,
+          "outcome": "success",
+          "sha256": "4e8acea498702c8faeccbfbc6f2c30af639a65987fc260462fe7cf2a06509cd4"
+        }
+      ]
+    },
+    "blocker": "Ownership unverified"
+  },
+  {
+    "company_id": "39172418-1932-50a2-909c-8bfa6bf8d40f",
+    "company": "Coinbase",
+    "source": "greenhouse",
+    "lead": "coinbase",
+    "status": "already_verified",
+    "verified_boards": [
+      {
+        "source": "greenhouse",
+        "board_id": "coinbase",
+        "careers_url": "https://www.coinbase.com/en-in/careers/positions",
+        "verification_status": "verified",
+        "evidence": "Official ownership: Published PUBLIC_GREENHOUSE_BOARD_ID=coinbase; published at https://www.coinbase.com/en-in/careers/positions; origin https://www.coinbase.com/careers/positions. Public endpoint and application verified at 2026-12-07T13:12:39.599469+00:00.",
+        "verified_at": "2026-12-07T13:12:39.599469+00:00",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "company": "Databricks",
+    "company_id": "ede889ec-6e48-500a-9da9-875adfb68925",
+    "source": "greenhouse",
+    "lead": "databricks",
+    "enabled": false,
+    "board_id": "databricks",
+    "ownership": {
+      "source": "greenhouse",
+      "board_id": "databricks",
+      "kind": "supplied_lead"
+    },
+    "api_check": {
+      "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs?content=false",
+      "status": 200,
+      "checked_at": "2026-12-07T21:11:05.803256+00:00",
+      "content_type": "application/json",
+      "bytes": 721786,
+      "outcome": "success",
+      "sha256": "66bdb1f8f57e45db6ab683aea1c6b6358630f77ce68e669469e099cccf982a71",
+      "trail": [
+        {
+          "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs?content=false",
+          "status": 200,
+          "checked_at": "2026-12-07T21:11:05.803256+00:00",
+          "content_type": "application/json",
+          "bytes": 721786,
+          "outcome": "success",
+          "sha256": "66bdb1f8f57e45db6ab683aea1c6b6358630f77ce68e669469e099cccf982a71"
+        }
+      ]
+    },
+    "blocker": "Complete public catalogue not validated within bounded free-host budget"
+  },
+  {
+    "company": "Datadog",
+    "company_id": "3e31be20-ea0a-5037-bbd0-f203a41688ac",
+    "source": "greenhouse",
+    "lead": "datadog",
+    "enabled": false,
+    "board_id": "datadog",
+    "ownership": {
+      "source": "greenhouse",
+      "board_id": "datadog",
+      "kind": "supplied_lead"
+    },
+    "api_check": {
+      "url": "https://boards-api.greenhouse.io/v1/boards/datadog/jobs?content=false",
+      "status": 200,
+      "checked_at": "2026-12-07T21:11:07.339009+00:00",
+      "content_type": "application/json",
+      "bytes": 534872,
+      "outcome": "success",
+      "sha256": "fa131d7bdad14bc93119c690ebf647d35e5a7a0cda2922424f0f42eee561a889",
+      "trail": [
+        {
+          "url": "https://boards-api.greenhouse.io/v1/boards/datadog/jobs?content=false",
+          "status": 200,
+          "checked_at": "2026-12-07T21:11:07.339009+00:00",
+          "content_type": "application/json",
+          "bytes": 534872,
+          "outcome": "success",
+          "sha256": "fa131d7bdad14bc93119c690ebf647d35e5a7a0cda2922424f0f42eee561a889"
+        }
+      ]
+    },
+    "owned_posting_check": {
+      "url": "https://careers.datadoghq.com/detail/7194969/?gh_jid=7194969",
+      "status": 200,
+      "checked_at": "2026-12-07T21:11:10.424214+00:00",
+      "content_type": "text/html",
+      "bytes": 169378,
+      "outcome": "success",
+      "sha256": "80ba4284f3d161f4a518fcca9b1bb0f039250306d66b4745fe7db12cd5689151",
+      "trail": [
+        {
+          "url": "https://careers.datadoghq.com/detail/7194969/?gh_jid=7194969",
+          "status": 200,
+          "checked_at": "2026-12-07T21:11:10.424214+00:00",
+          "content_type": "text/html",
+          "bytes": 169378,
+          "outcome": "success",
+          "sha256": "80ba4284f3d161f4a518fcca9b1bb0f039250306d66b4745fe7db12cd5689151"
+        }
+      ]
+    },
+    "blocker": "Complete public catalogue not validated within bounded free-host budget"
+  },
+  {
+    "company_id": "493997b3-0893-5f9e-ab70-300d10e59584",
+    "company": "Druva",
+    "source": "greenhouse",
+    "lead": "druva",
+    "status": "already_verified",
+    "verified_boards": [
+      {
+        "source": "greenhouse",
+        "board_id": "druva",
+        "careers_url": "https://www.druva.com/why-druva/explore/careers",
+        "verification_status": "verified",
+        "evidence": "Official ownership: https://boards-api.greenhouse.io/v1/boards/druva/jobs; published at https://www.druva.com/why-druva/explore/careers; origin https://www.druva.com/company/careers. Public endpoint and application verified at 2026-12-07T13:13:07.143225+00:00.",
+        "verified_at": "2026-12-07T13:13:07.143225+00:00",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "company": "Elastic",
+    "company_id": "f7422a96-6f87-591c-b6cd-d0db37d148b0",
+    "source": "greenhouse",
+    "lead": "elastic",
+    "enabled": false,
+    "board_id": "elastic",
+    "ownership": {
+      "source": "greenhouse",
+      "board_id": "elastic",
+      "kind": "supplied_lead"
+    },
+    "api_check": {
+      "url": "https://boards-api.greenhouse.io/v1/boards/elastic/jobs?content=false",
+      "status": 200,
+      "checked_at": "2026-12-07T21:11:13.892329+00:00",
+      "content_type": "application/json",
+      "bytes": 440704,
+      "outcome": "success",
+      "sha256": "bb4952858ee4c64ebcbfee173356a775671e1baf6fec5f1c3c032b7075d4bb9d",
+      "trail": [
+        {
+          "url": "https://boards-api.greenhouse.io/v1/boards/elastic/jobs?content=false",
+          "status": 200,
+          "checked_at": "2026-12-07T21:11:13.892329+00:00",
+          "content_type": "application/json",
+          "bytes": 440704,
+          "outcome": "success",
+          "sha256": "bb4952858ee4c64ebcbfee173356a775671e1baf6fec5f1c3c032b7075d4bb9d"
+        }
+      ]
+    },
+    "owned_posting_check": {
+      "url": "https://jobs.elastic.co/jobs/sales/belgium/account-executive-public-sector/7768040?gh_jid=7768040",
+      "status": 200,
+      "checked_at": "2026-12-07T21:11:18.790191+00:00",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 120566,
+      "outcome": "success",
+      "sha256": "88b2b54ebe565e9246ccffdbe0c0476ca05db11254e7ed79ae142ed8994166eb",
+      "trail": [
+        {
+          "url": "https://jobs.elastic.co/jobs?gh_jid=7768040&gh_jid=7768040",
+          "status": 301,
+          "checked_at": "2026-12-07T21:11:17.314991+00:00",
+          "content_type": "text/html; charset=UTF-8",
+          "outcome": "redirect",
+          "redirect": "https://jobs.elastic.co/jobs/sales/belgium/account-executive-public-sector/7768040?gh_jid=7768040"
+        },
+        {
+          "url": "https://jobs.elastic.co/jobs/sales/belgium/account-executive-public-sector/7768040?gh_jid=7768040",
+          "status": 200,
+          "checked_at": "2026-12-07T21:11:18.790191+00:00",
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 120566,
+          "outcome": "success",
+          "sha256": "88b2b54ebe565e9246ccffdbe0c0476ca05db11254e7ed79ae142ed8994166eb"
+        }
+      ]
+    },
+    "blocker": "Complete public catalogue not validated within bounded free-host budget"
+  },
+  {
+    "company": "Figma",
+    "company_id": "d24f10c3-ca49-501a-bd54-1b40e3990d00",
+    "source": "greenhouse",
+    "lead": "figma",
+    "enabled": true,
+    "board_id": "figma",
+    "ownership": {
+      "source": "greenhouse",
+      "board_id": "figma",
+      "evidence_page": "https://job-boards.greenhouse.io/figma/jobs/6276865004?gh_jid=6276865004",
+      "evidence": "https://boards.greenhouse.io/figma/jobs/6276865004",
+      "kind": "official_link"
+    },
+    "api_check": {
+      "url": "https://boards-api.greenhouse.io/v1/boards/figma/jobs?content=false",
+      "status": 200,
+      "checked_at": "2026-12-07T21:11:22.186919+00:00",
+      "content_type": "application/json",
+      "bytes": 84145,
+      "outcome": "success",
+      "sha256": "e22d28d9cafd6d8958d8b2f09fb045abc46f96050931923d48f94aaefce15699",
+      "trail": [
+        {
+          "url": "https://boards-api.greenhouse.io/v1/boards/figma/jobs?content=false",
+          "status": 200,
+          "checked_at": "2026-12-07T21:11:22.186919+00:00",
+          "content_type": "application/json",
+          "bytes": 84145,
+          "outcome": "success",
+          "sha256": "e22d28d9cafd6d8958d8b2f09fb045abc46f96050931923d48f94aaefce15699"
+        }
+      ]
+    },
+    "full_check": {
+      "url": "https://boards-api.greenhouse.io/v1/boards/figma/jobs?content=true",
+      "status": 200,
+      "checked_at": "2026-12-07T21:11:23.559289+00:00",
+      "content_type": "application/json",
+      "bytes": 1556370,
+      "outcome": "success",
+      "sha256": "9fd5efe92b474e9218e1a763de0b8afbe2c848c184da59c78b8c6e9f5401365f",
+      "trail": [
+        {
+          "url": "https://boards-api.greenhouse.io/v1/boards/figma/jobs?content=true",
+          "status": 200,
+          "checked_at": "2026-12-07T21:11:23.559289+00:00",
+          "content_type": "application/json",
+          "bytes": 1556370,
+          "outcome": "success",
+          "sha256": "9fd5efe92b474e9218e1a763de0b8afbe2c848c184da59c78b8c6e9f5401365f"
+        }
+      ]
+    },
+    "jobs": 133,
+    "company_labels": [
+      "Figma"
+    ],
+    "verified_at": "2026-12-07T21:11:22.186919+00:00"
+  },
+  {
+    "company": "Fireblocks",
+    "company_id": "7b28ffae-c87b-52fd-b269-9737d7060c8d",
+    "source": "greenhouse",
+    "lead": "fireblocks",
+    "enabled": true,
+    "board_id": "fireblocks",
+    "ownership": {
+      "source": "greenhouse",
+      "board_id": "fireblocks",
+      "evidence_page": "https://www.fireblocks.com/careers/positions/4699994006",
+      "evidence": "https://boards.greenhouse.io/embed/job_board/js?for=fireblocks",
+      "kind": "official_link"
+    },
+    "api_check": {
+      "url": "https://boards-api.greenhouse.io/v1/boards/fireblocks/jobs?content=false",
+      "status": 200,
+      "checked_at": "2026-12-07T21:11:25.331090+00:00",
+      "content_type": "application/json",
+      "bytes": 21647,
+      "outcome": "success",
+      "sha256": "4709064755edf89cee501fdcb961e82cca514e1838c87dbb27cc137213b51300",
+      "trail": [
+        {
+          "url": "https://boards-api.greenhouse.io/v1/boards/fireblocks/jobs?content=false",
+          "status": 200,
+          "checked_at": "2026-12-07T21:11:25.331090+00:00",
+          "content_type": "application/json",
+          "bytes": 21647,
+          "outcome": "success",
+          "sha256": "4709064755edf89cee501fdcb961e82cca514e1838c87dbb27cc137213b51300"
+        }
+      ]
+    },
+    "full_check": {
+      "url": "https://boards-api.greenhouse.io/v1/boards/fireblocks/jobs?content=true",
+      "status": 200,
+      "checked_at": "2026-12-07T21:11:26.695137+00:00",
+      "content_type": "application/json",
+      "bytes": 298226,
+      "outcome": "success",
+      "sha256": "3a69a3244968bab11ccfc9529928702520d420f42fc38b3ecdaddee80f5091e7",
+      "trail": [
+        {
+          "url": "https://boards-api.greenhouse.io/v1/boards/fireblocks/jobs?content=true",
+          "status": 200,
+          "checked_at": "2026-12-07T21:11:26.695137+00:00",
+          "content_type": "application/json",
+          "bytes": 298226,
+          "outcome": "success",
+          "sha256": "3a69a3244968bab11ccfc9529928702520d420f42fc38b3ecdaddee80f5091e7"
+        }
+      ]
+    },
+    "jobs": 36,
+    "company_labels": [
+      "Fireblocks"
+    ],
+    "verified_at": "2026-12-07T21:11:25.331090+00:00"
+  },
+  {
+    "company_id": "1fbb6070-e2b1-5dce-8b52-030f5d3d369c",
+    "company": "Fivetran",
+    "source": "greenhouse",
+    "lead": "fivetran",
+    "status": "already_verified",
+    "verified_boards": [
+      {
+        "source": "greenhouse",
+        "board_id": "fivetran",
+        "careers_url": "https://www.fivetran.com/careers",
+        "verification_status": "verified",
+        "evidence": "Official published ownership evidence: https://my.greenhouse.io/users/sign_in?job_board=fivetran; page https://www.fivetran.com/careers; HTTP 200, SHA256 0e88da418024961e1ebd076e671fc76794cd47927a3bdc1dd523fd86ec563902.",
+        "verified_at": "2026-12-07T09:15:42.288283+00:00",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "company": "GitLab",
+    "company_id": "8beaa7f5-4bd1-514a-af47-ca6c92bb6373",
+    "source": "greenhouse",
+    "lead": "gitlab",
+    "enabled": false,
+    "blocker": "Official ownership route restricted/unavailable; no bypass attempted"
+  },
+  {
+    "company_id": "f0572c57-3877-54a2-bb18-7bc2041f3367",
+    "company": "Groww",
+    "source": "greenhouse",
+    "lead": "groww",
+    "status": "already_verified",
+    "verified_boards": [
+      {
+        "source": "greenhouse",
+        "board_id": "groww",
+        "careers_url": "https://groww.in/careers",
+        "verification_status": "verified",
+        "evidence": "Official ownership: https://job-boards.eu.greenhouse.io/groww; published at https://groww.in/careers; origin https://groww.in/careers. Public endpoint and application verified at 2026-12-07T13:15:51.368736+00:00.",
+        "verified_at": "2026-12-07T13:15:51.368736+00:00",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "company": "Meesho",
+    "company_id": "45a71f59-97b5-5242-a251-ab9a53651b39",
+    "source": "lever",
+    "lead": "meesho",
+    "enabled": false,
+    "blocker": "Official ownership route restricted/unavailable; no bypass attempted"
+  },
+  {
+    "company": "MongoDB",
+    "company_id": "2d4b776b-11bb-5925-b4ee-90023ab3d106",
+    "source": "greenhouse",
+    "lead": "mongodb",
+    "enabled": false,
+    "board_id": "mongodb",
+    "ownership": {
+      "source": "greenhouse",
+      "board_id": "mongodb",
+      "kind": "supplied_lead"
+    },
+    "api_check": {
+      "url": "https://boards-api.greenhouse.io/v1/boards/mongodb/jobs?content=false",
+      "status": 200,
+      "checked_at": "2026-12-07T21:11:38.469427+00:00",
+      "content_type": "application/json",
+      "bytes": 923264,
+      "outcome": "success",
+      "sha256": "5ff6c4313c19344dd60cc4bc5013165801b4ff89babb28e050c17b944bd24dc5",
+      "trail": [
+        {
+          "url": "https://boards-api.greenhouse.io/v1/boards/mongodb/jobs?content=false",
+          "status": 200,
+          "checked_at": "2026-12-07T21:11:38.469427+00:00",
+          "content_type": "application/json",
+          "bytes": 923264,
+          "outcome": "success",
+          "sha256": "5ff6c4313c19344dd60cc4bc5013165801b4ff89babb28e050c17b944bd24dc5"
+        }
+      ]
+    },
+    "owned_posting_check": {
+      "url": "https://www.mongodb.com/careers/jobs/8346138",
+      "status": 200,
+      "checked_at": "2026-12-07T21:11:43.178944+00:00",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 73453,
+      "outcome": "success",
+      "sha256": "d4fc527d97ca137d591d17ca37b4c45c4a30262b34d597bdbe0983817b773b0c",
+      "trail": [
+        {
+          "url": "https://www.mongodb.com/careers/job/?gh_jid=8346138",
+          "status": 302,
+          "checked_at": "2026-12-07T21:11:39.805577+00:00",
+          "content_type": "text/plain; charset=utf-8",
+          "outcome": "redirect",
+          "redirect": "https://www.mongodb.com/careers/job?gh_jid=8346138"
+        },
+        {
+          "url": "https://www.mongodb.com/careers/job?gh_jid=8346138",
+          "status": 302,
+          "checked_at": "2026-12-07T21:11:41.648106+00:00",
+          "content_type": "text/plain; charset=utf-8",
+          "outcome": "redirect",
+          "redirect": "https://www.mongodb.com/careers/jobs/8346138"
+        },
+        {
+          "url": "https://www.mongodb.com/careers/jobs/8346138",
+          "status": 200,
+          "checked_at": "2026-12-07T21:11:43.178944+00:00",
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 73453,
+          "outcome": "success",
+          "sha256": "d4fc527d97ca137d591d17ca37b4c45c4a30262b34d597bdbe0983817b773b0c"
+        }
+      ]
+    },
+    "blocker": "Complete public catalogue not validated within bounded free-host budget"
+  },
+  {
+    "company": "Plaid",
+    "company_id": "6de4c528-f60e-5a64-9b53-536f498a28b1",
+    "source": "greenhouse",
+    "lead": "plaid",
+    "enabled": false,
+    "board_id": "plaid",
+    "ownership": {
+      "source": "greenhouse",
+      "board_id": "plaid",
+      "kind": "supplied_lead"
+    },
+    "api_check": {
+      "url": "https://boards-api.greenhouse.io/v1/boards/plaid/jobs?content=false",
+      "status": 404,
+      "checked_at": "2026-12-07T21:11:47.874081+00:00",
+      "content_type": "application/json",
+      "outcome": "endpoint_unavailable",
+      "trail": [
+        {
+          "url": "https://boards-api.greenhouse.io/v1/boards/plaid/jobs?content=false",
+          "status": 404,
+          "checked_at": "2026-12-07T21:11:47.874081+00:00",
+          "content_type": "application/json",
+          "outcome": "endpoint_unavailable"
+        }
+      ]
+    },
+    "blocker": "Ownership unverified"
+  },
+  {
+    "company": "Robinhood",
+    "company_id": "25589780-2ae3-5bdd-97c6-8036eaeb0b22",
+    "source": "greenhouse",
+    "lead": "robinhood",
+    "enabled": true,
+    "board_id": "robinhood",
+    "ownership": {
+      "source": "greenhouse",
+      "board_id": "robinhood",
+      "evidence_page": "https://careers.robinhood.com/",
+      "evidence": "https://api.greenhouse.io/v1/boards/robinhood/offices",
+      "kind": "published_public_api_reference"
+    },
+    "api_check": {
+      "url": "https://boards-api.greenhouse.io/v1/boards/robinhood/jobs?content=false",
+      "status": 200,
+      "checked_at": "2026-12-07T21:11:55.296471+00:00",
+      "content_type": "application/json",
+      "bytes": 131849,
+      "outcome": "success",
+      "sha256": "bdbefd6ac38b1dcec38f999e72f69ce293b883070e2d8d33f40a3befff8a7d7e",
+      "trail": [
+        {
+          "url": "https://boards-api.greenhouse.io/v1/boards/robinhood/jobs?content=false",
+          "status": 200,
+          "checked_at": "2026-12-07T21:11:55.296471+00:00",
+          "content_type": "application/json",
+          "bytes": 131849,
+          "outcome": "success",
+          "sha256": "bdbefd6ac38b1dcec38f999e72f69ce293b883070e2d8d33f40a3befff8a7d7e"
+        }
+      ]
+    },
+    "full_check": {
+      "url": "https://boards-api.greenhouse.io/v1/boards/robinhood/jobs?content=true",
+      "status": 200,
+      "checked_at": "2026-12-07T21:11:56.635131+00:00",
+      "content_type": "application/json",
+      "bytes": 2309321,
+      "outcome": "success",
+      "sha256": "4ba9628e71a39af8539a32e4e2d432b395c263553ccaba215c4ec4922a49af87",
+      "trail": [
+        {
+          "url": "https://boards-api.greenhouse.io/v1/boards/robinhood/jobs?content=true",
+          "status": 200,
+          "checked_at": "2026-12-07T21:11:56.635131+00:00",
+          "content_type": "application/json",
+          "bytes": 2309321,
+          "outcome": "success",
+          "sha256": "4ba9628e71a39af8539a32e4e2d432b395c263553ccaba215c4ec4922a49af87"
+        }
+      ]
+    },
+    "jobs": 177,
+    "company_labels": [
+      "Robinhood"
+    ],
+    "verified_at": "2026-12-07T21:11:55.296471+00:00"
+  },
+  {
+    "company": "Rubrik",
+    "company_id": "815fa000-d82b-538b-b4b6-0c32909017be",
+    "source": "greenhouse",
+    "lead": "rubrik",
+    "enabled": false,
+    "blocker": "Official ownership route restricted/unavailable; no bypass attempted"
+  },
+  {
+    "company_id": "507cc701-960e-57ca-a39c-6fcd21642508",
+    "company": "Sarvam AI",
+    "source": "ashby",
+    "lead": "sarvam",
+    "status": "already_verified",
+    "verified_boards": [
+      {
+        "source": "ashby",
+        "board_id": "sarvam",
+        "careers_url": "https://www.sarvam.ai/careers",
+        "verification_status": "verified",
+        "evidence": "Official ownership: https://jobs.ashbyhq.com/sarvam/a0ccec8b-c0da-4394-b29c-f4a98c4e514d/application; published at https://www.sarvam.ai/careers; origin https://www.sarvam.ai/careers. Public endpoint and application verified at 2026-12-07T13:11:55.963594+00:00.",
+        "verified_at": "2026-12-07T13:11:55.963594+00:00",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "company": "Stripe",
+    "company_id": "be596357-81f3-59b8-9a23-937f7e09fc20",
+    "source": "greenhouse",
+    "lead": "stripe",
+    "enabled": false,
+    "board_id": "stripe",
+    "ownership": {
+      "source": "greenhouse",
+      "board_id": "stripe",
+      "kind": "supplied_lead"
+    },
+    "api_check": {
+      "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=false",
+      "status": 200,
+      "checked_at": "2026-12-07T21:12:01.812677+00:00",
+      "content_type": "application/json",
+      "bytes": 465193,
+      "outcome": "success",
+      "sha256": "b3e6d433904d46ff7f9247acff490839a2f51f7eda70e63f5cb7a8dd77457a3f",
+      "trail": [
+        {
+          "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=false",
+          "status": 200,
+          "checked_at": "2026-12-07T21:12:01.812677+00:00",
+          "content_type": "application/json",
+          "bytes": 465193,
+          "outcome": "success",
+          "sha256": "b3e6d433904d46ff7f9247acff490839a2f51f7eda70e63f5cb7a8dd77457a3f"
+        }
+      ]
+    },
+    "owned_posting_check": {
+      "url": "https://stripe.com/careers/search?gh_jid=8138044",
+      "status": 200,
+      "checked_at": "2026-12-07T21:12:05.593411+00:00",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 381959,
+      "outcome": "success",
+      "sha256": "74e4d57ff5982646ed315b75a65cb0d222c3766c1be143535de879d7d5bb15ac",
+      "trail": [
+        {
+          "url": "https://stripe.com/jobs/search?gh_jid=8138044",
+          "status": 307,
+          "checked_at": "2026-12-07T21:12:03.131494+00:00",
+          "content_type": "text/html; charset=utf-8",
+          "outcome": "redirect",
+          "redirect": "https://stripe.com/careers/search/redirect?gh_jid=8138044"
+        },
+        {
+          "url": "https://stripe.com/careers/search/redirect?gh_jid=8138044",
+          "status": 307,
+          "checked_at": "2026-12-07T21:12:04.454985+00:00",
+          "content_type": "text/html; charset=utf-8",
+          "outcome": "redirect",
+          "redirect": "https://stripe.com/careers/search?gh_jid=8138044"
+        },
+        {
+          "url": "https://stripe.com/careers/search?gh_jid=8138044",
+          "status": 200,
+          "checked_at": "2026-12-07T21:12:05.593411+00:00",
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 381959,
+          "outcome": "success",
+          "sha256": "74e4d57ff5982646ed315b75a65cb0d222c3766c1be143535de879d7d5bb15ac"
+        }
+      ]
+    },
+    "blocker": "Ownership unverified"
+  },
+  {
+    "company_id": "470d9ae4-4ae7-559e-96c1-2d76595afd99",
+    "company": "Supabase",
+    "source": "ashby",
+    "lead": "supabase",
+    "status": "already_verified",
+    "verified_boards": [
+      {
+        "source": "ashby",
+        "board_id": "supabase",
+        "careers_url": "https://supabase.com/careers",
+        "verification_status": "verified",
+        "evidence": "Official ownership: https://jobs.ashbyhq.com/supabase/1dfafad5-e177-4d31-bc94-e8b6d0a7a046/application; published at https://supabase.com/careers; origin https://supabase.com/careers. Public endpoint and application verified at 2026-12-07T13:12:15.029830+00:00.",
+        "verified_at": "2026-12-07T13:12:15.029830+00:00",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "company": "Twilio",
+    "company_id": "5b7bf49b-0d12-55f0-b55a-461a73726e6b",
+    "source": "greenhouse",
+    "lead": "twilio",
+    "enabled": false,
+    "blocker": "Official ownership route restricted/unavailable; no bypass attempted"
+  },
+  {
+    "company_id": "63b3ce26-c722-55e2-ade5-82f06fc2171a",
+    "company": "Zapier",
+    "source": "ashby",
+    "lead": "zapier",
+    "status": "already_verified",
+    "verified_boards": [
+      {
+        "source": "ashby",
+        "board_id": "zapier",
+        "careers_url": "https://zapier.com/jobs",
+        "verification_status": "verified",
+        "evidence": "Official ownership: https://jobs.ashbyhq.com/zapier/b942f43e-6684-47f5-8caf-36af4cbfa7e8; published at https://zapier.com/jobs; origin https://zapier.com/jobs. Public endpoint and application verified at 2026-12-07T13:12:08.409745+00:00.",
+        "verified_at": "2026-12-07T13:12:08.409745+00:00",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "company": "Zeta",
+    "company_id": "2ddc8676-2968-5cd8-aa3e-97f5700fc44d",
+    "source": "lever",
+    "lead": "zeta",
+    "enabled": true,
+    "board_id": "zeta",
+    "ownership": {
+      "source": "lever",
+      "board_id": "zeta",
+      "evidence_page": "https://www.zeta.tech/us/wp-content/themes/beta_zeta/js/us-careers.js",
+      "evidence": "https://api.lever.co/v0/postings/zeta?group=team&mode=json",
+      "kind": "published_public_api_reference"
+    },
+    "api_check": {
+      "url": "https://api.lever.co/v0/postings/zeta?mode=json&limit=100&skip=0",
+      "status": 200,
+      "checked_at": "2026-12-07T21:12:08.323422+00:00",
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 1137057,
+      "outcome": "success",
+      "sha256": "a4b1c71ee6a1fe30719f92fe5cc1b7e16dc3e0774b0223a4b341cd143ff60ad3",
+      "trail": [
+        {
+          "url": "https://api.lever.co/v0/postings/zeta?mode=json&limit=100&skip=0",
+          "status": 200,
+          "checked_at": "2026-12-07T21:12:08.323422+00:00",
+          "content_type": "application/json; charset=utf-8",
+          "bytes": 1137057,
+          "outcome": "success",
+          "sha256": "a4b1c71ee6a1fe30719f92fe5cc1b7e16dc3e0774b0223a4b341cd143ff60ad3"
+        }
+      ]
+    },
+    "jobs": 37,
+    "company_labels": [],
+    "verified_at": "2026-12-07T21:12:08.323422+00:00"
+  },
+  {
+    "company": "PostHog",
+    "company_id": "399d4806-99bd-5659-bf89-c7cc5509d57f",
+    "source": "ashby",
+    "lead": "posthog",
+    "board_id": "posthog",
+    "api_check": {
+      "url": "https://api.ashbyhq.com/posting-api/job-board/posthog",
+      "status": 200,
+      "checked_at": "2026-12-07T21:14:03.038507+00:00",
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 213904,
+      "outcome": "success",
+      "sha256": "cc11d656c6dd6c9506fa39c25f550474d921ac1fcd53628985b14a8d55de9fcf"
+    },
+    "enabled": false,
+    "api_documentation": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+    "blocker": "Ownership or complete documented API response unverified"
+  },
+  {
+    "company": "Railway",
+    "company_id": "5ad4709a-1e61-5a87-8c24-7537531b46f4",
+    "source": "ashby",
+    "lead": "railway",
+    "board_id": "railway",
+    "api_check": {
+      "url": "https://api.ashbyhq.com/posting-api/job-board/railway",
+      "status": 200,
+      "checked_at": "2026-12-07T21:14:04.439762+00:00",
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 137877,
+      "outcome": "success",
+      "sha256": "12a2ffba10aabdc3c1e9ea2cf1a20b9d7a3baed2cdcac1e33fb2e4ed9f9f4a86"
+    },
+    "enabled": false,
+    "api_documentation": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+    "blocker": "Ownership or complete documented API response unverified"
+  },
+  {
+    "company": "Render",
+    "company_id": "c7107c60-987c-5621-aecf-7599bdfd59d5",
+    "source": "ashby",
+    "lead": "render",
+    "board_id": "render",
+    "api_check": {
+      "url": "https://api.ashbyhq.com/posting-api/job-board/render",
+      "status": 200,
+      "checked_at": "2026-12-07T21:14:05.514418+00:00",
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 791267,
+      "outcome": "success",
+      "sha256": "fcac2939c7d1ddf7aabee3d8d584b7f0b6a150a6060e2a0e425d3ae44ee736d2"
+    },
+    "enabled": true,
+    "api_documentation": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+    "ownership": {
+      "source": "ashby",
+      "board_id": "render",
+      "evidence_page": "https://render.com/careers",
+      "evidence": "https://jobs.ashbyhq.com/render/daf35ac8-551d-48ec-95f4-e692bdb73892/application",
+      "kind": "official_link"
+    },
+    "jobs": 40,
+    "company_labels": [],
+    "verified_at": "2026-12-07T21:14:05.514418+00:00"
+  },
+  {
+    "company": "Snowflake",
+    "company_id": "f5283dd4-8723-59ff-beab-3562203850f5",
+    "source": "ashby",
+    "lead": "snowflake",
+    "board_id": "snowflake",
+    "api_check": {
+      "url": "https://api.ashbyhq.com/posting-api/job-board/snowflake",
+      "status": 200,
+      "checked_at": "2026-12-07T21:14:06.672967+00:00",
+      "content_type": "application/json; charset=utf-8",
+      "outcome": "body_budget_exceeded"
+    },
+    "enabled": false,
+    "api_documentation": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+    "blocker": "Ownership or complete documented API response unverified"
+  },
+  {
+    "company": "Temporal",
+    "company_id": "dfb91b8a-a655-5bed-bcfa-d340236d1fcc",
+    "source": "ashby",
+    "lead": "temporal",
+    "board_id": "temporal",
+    "api_check": {
+      "url": "https://api.ashbyhq.com/posting-api/job-board/temporal",
+      "status": 200,
+      "checked_at": "2026-12-07T21:14:08.113046+00:00",
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 1116842,
+      "outcome": "success",
+      "sha256": "cb91c7d708abad71de9b042caafd24bd00fa089613652816e4c527578efb9ed2"
+    },
+    "enabled": true,
+    "api_documentation": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+    "ownership": {
+      "source": "ashby",
+      "board_id": "temporal",
+      "evidence_page": "https://temporal.io/careers/d8ce9e41-bd0f-498f-b81b-20d6dcc2d9e1",
+      "evidence": "https://jobs.ashbyhq.com/temporal/d8ce9e41-bd0f-498f-b81b-20d6dcc2d9e1/application",
+      "kind": "official_link"
+    },
+    "jobs": 98,
+    "company_labels": [],
+    "verified_at": "2026-12-07T21:14:08.113046+00:00"
+  },
+  {
+    "company": "WorkOS",
+    "company_id": "066f3e7d-2c94-5c98-a4b3-548f4fcda78e",
+    "source": "ashby",
+    "lead": "workos",
+    "board_id": "workos",
+    "api_check": {
+      "url": "https://api.ashbyhq.com/posting-api/job-board/workos",
+      "status": 200,
+      "checked_at": "2026-12-07T21:14:09.499807+00:00",
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 376772,
+      "outcome": "success",
+      "sha256": "d36b7a935cbc69857328ca070ce786fbd6ab1a95f3618d2d408747bbb80b9218"
+    },
+    "enabled": true,
+    "api_documentation": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+    "ownership": {
+      "source": "ashby",
+      "board_id": "workos",
+      "evidence_page": "https://workos.com/careers",
+      "evidence": "https://jobs.ashbyhq.com/workos/6b10b885-395d-458f-9739-ff04f7a0d15e",
+      "kind": "official_link"
+    },
+    "jobs": 26,
+    "company_labels": [],
+    "verified_at": "2026-12-07T21:14:09.499807+00:00"
+  },
+  {
+    "company": "Plaid",
+    "company_id": "6de4c528-f60e-5a64-9b53-536f498a28b1",
+    "source": "ashby",
+    "lead": "plaid",
+    "board_id": "plaid",
+    "ownership": {
+      "source": "ashby",
+      "board_id": "plaid",
+      "evidence_page": "https://plaid.com/careers/openings/legal/commercial-counsel/",
+      "evidence": "https://jobs.ashbyhq.com/plaid/7c712529-b9dd-4208-8030-46d7cac383a6/application",
+      "kind": "official_link"
+    },
+    "api_check": {
+      "url": "https://api.ashbyhq.com/posting-api/job-board/plaid",
+      "status": 200,
+      "checked_at": "2026-12-07T21:41:14.963380+00:00",
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 1960633,
+      "outcome": "success",
+      "sha256": "9278c449a697de9d309aa11e010c728e1a457120ee18bea513ad5f11e967c65e"
+    },
+    "enabled": true,
+    "jobs": 141,
+    "company_labels": [],
+    "verified_at": "2026-12-07T21:41:14.963380+00:00"
+  }
+]

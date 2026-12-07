@@ -7,9 +7,11 @@ from dataclasses import replace
 from datetime import datetime, timedelta
 import re
 import unicodedata
+from functools import lru_cache
 
 from .experience import ExperienceEvidence, extract_experience
 from .models import Job, JobLocation, MatchClassification as Match, SearchQuery, TargetRegion as Region
+from .compensation import assess_compensation,RANK as COMPENSATION_RANK
 
 
 def normalized(text):
@@ -25,8 +27,13 @@ _ROLE_EXCLUSIONS = r'\b(?:intern(?:ship)?|new.grad(?:uate)?|graduate (?:program|
 
 
 def role_suitability(job: Job):
-    title = normalized(job.title)
-    text = normalized(job.description)
+    return _role_suitability(job.title,job.description)
+
+
+@lru_cache(maxsize=4096)
+def _role_suitability(raw_title,description):
+    title = normalized(raw_title)
+    text = normalized(description)
     mts = _has(r'\b(?:member of (?:the )?technical staff|mts)\b', title)
     if _has(_ROLE_EXCLUSIONS, title) or (not mts and _has(r'\bstaff\b', title)):
         return None, False, 'Mandatory title exclusion.'
@@ -62,9 +69,13 @@ def role_suitability(job: Job):
 
 
 def published_experience(job: Job):
-    evidence = extract_experience(job.title + '\n' + job.description,
-                                  required=job.required_qualifications, preferred=job.preferred_qualifications)
-    low, high = job.yoe_min, job.yoe_max
+    return _published_experience(job.title,job.description,job.required_qualifications,
+                                 job.preferred_qualifications,job.yoe_min,job.yoe_max)
+
+
+@lru_cache(maxsize=4096)
+def _published_experience(title,description,required,preferred,low,high):
+    evidence = extract_experience(title + '\n' + description,required=required,preferred=preferred)
     # Adapter fields are explicit numeric source requirements; seniority labels never fill them.
     if low is not None or high is not None:
         if low is not None and (low < 0 or high is not None and high < low):
@@ -225,6 +236,7 @@ def query_location_matches(job, query):
 
 
 def evaluate_job(job: Job, query: SearchQuery | None = None, *, now: datetime | None = None, window: timedelta | None = None) -> Job:
+    job=assess_compensation(job)
     category, uncertain_role, role_reason = role_suitability(job)
     experience = published_experience(job)
     classification, experience_reason = classify_experience(experience)
@@ -259,7 +271,7 @@ def ranking_key(job):
     priorities = {'Tier 1':0,'Tier 2':1,'Watch':2,'Opportunistic':3,'Secondary':4}
     role_rank = 1 if job.role_needs_review else 0
     bangalore = Region.INDIA in job.target_regions and _has(r'\b(?:bengaluru|bangalore|blr)\b', job.location + ' ' + ' '.join(l.name for l in job.structured_locations))
-    return (role_rank, classes.get(job.match_classification,3), priorities.get(job.company_priority_category,5),
+    return (role_rank, classes.get(job.match_classification,3),COMPENSATION_RANK.get(job.compensation_preference,3), priorities.get(job.company_priority_category,5),
             0 if bangalore else 1, job.posted_at is None,
             -job.posted_at.timestamp() if job.posted_at else 0,
             normalized(job.company), normalized(job.title), normalized(job.location), job.source, job.job_id)

@@ -98,7 +98,7 @@ async def demonstrate(write=False):
         confirm=MockInteraction();await result.messages[-1]['view'].confirm.callback(confirm)
         record('7b authorized import confirmation',confirm);assert r.lookup('Imported Demonstration Employer')
         exported=await command('export');record('8 sanitized export',exported)
-        data=exported.messages[-1]['file'].fp.getvalue();assert len(parse_import(data,r))==97
+        data=exported.messages[-1]['file'].fp.getvalue();assert len(parse_import(data,r))==len(r.list_companies())
         result=MockInteraction(channel=10);await bot.tree.get_command('jobs').callback(result,region='India')
         record('9 jobs region India',result)
         assert all('INDIA' in e.description and 'REMOTE_INDIA' not in e.description for m in result.messages for e in m.get('embeds',[]))

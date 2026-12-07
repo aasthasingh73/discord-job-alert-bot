@@ -1,0 +1,2396 @@
+[
+  {
+    "company_id": "4db5e7f4-ac25-5e89-99c7-cf248bff65b6",
+    "company": "Adyen",
+    "source": "greenhouse",
+    "lead": "adyen",
+    "candidate_url": "https://careers.adyen.com/vacancies",
+    "pages": [
+      {
+        "url": "https://careers.adyen.com/vacancies",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:03.815559+00:00",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 134037,
+        "outcome": "success",
+        "sha256": "26809080db56eb4be3aae8b5d23a3972153c214d29b379fdc1fa247b0f478def",
+        "trail": [
+          {
+            "url": "https://careers.adyen.com/vacancies",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:03.815559+00:00",
+            "content_type": "text/html;charset=utf-8",
+            "bytes": 134037,
+            "outcome": "success",
+            "sha256": "26809080db56eb4be3aae8b5d23a3972153c214d29b379fdc1fa247b0f478def"
+          }
+        ]
+      },
+      {
+        "url": "https://careers.adyen.com/",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:04.985798+00:00",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 205709,
+        "outcome": "success",
+        "sha256": "c933448347cf96214e8cf8218d31eef1e32a8feb6b4a4db2a11b38fc928a0163",
+        "trail": [
+          {
+            "url": "https://careers.adyen.com/",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:04.985798+00:00",
+            "content_type": "text/html; charset=UTF-8",
+            "bytes": 205709,
+            "outcome": "success",
+            "sha256": "c933448347cf96214e8cf8218d31eef1e32a8feb6b4a4db2a11b38fc928a0163"
+          }
+        ]
+      },
+      {
+        "url": "https://careers.adyen.com/faqs",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:06.953486+00:00",
+        "content_type": "text/html;charset=utf-8",
+        "bytes": 169731,
+        "outcome": "success",
+        "sha256": "2ed1b6838549d42ddf6cc58df7ea98e73d5f642ce132bc6bb125b9891e95efc3",
+        "trail": [
+          {
+            "url": "https://careers.adyen.com/faqs",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:06.953486+00:00",
+            "content_type": "text/html;charset=utf-8",
+            "bytes": 169731,
+            "outcome": "success",
+            "sha256": "2ed1b6838549d42ddf6cc58df7ea98e73d5f642ce132bc6bb125b9891e95efc3"
+          }
+        ]
+      }
+    ],
+    "board_candidates": [],
+    "career_links": [
+      "https://careers.adyen.com/",
+      "https://careers.adyen.com/locations",
+      "https://careers.adyen.com/vacancies",
+      "https://careers.adyen.com/faqs",
+      "https://careers.adyen.com/career-types/commercial",
+      "https://careers.adyen.com/career-types/tech",
+      "https://careers.adyen.com/career-types/product",
+      "https://careers.adyen.com/career-types/operational",
+      "https://www.talon.one/jobs",
+      "https://www.withorb.com/careers",
+      "https://careers.adyen.com/formula",
+      "https://careers.adyen.com/locations/amsterdam",
+      "https://careers.adyen.com/locations/berlin",
+      "https://careers.adyen.com/locations/brussels",
+      "https://careers.adyen.com/locations/london",
+      "https://careers.adyen.com/locations/madrid",
+      "https://careers.adyen.com/locations/manchester",
+      "https://careers.adyen.com/locations/milan",
+      "https://careers.adyen.com/locations/munich",
+      "https://careers.adyen.com/locations/paris",
+      "https://careers.adyen.com/locations/prague",
+      "https://careers.adyen.com/locations/stockholm",
+      "https://careers.adyen.com/locations/warsaw",
+      "https://careers.adyen.com/locations/bengaluru",
+      "https://careers.adyen.com/locations/hong-kong",
+      "https://careers.adyen.com/locations/kuala-lumpur",
+      "https://careers.adyen.com/locations/mumbai",
+      "https://careers.adyen.com/locations/shanghai",
+      "https://careers.adyen.com/locations/singapore",
+      "https://careers.adyen.com/locations/sydney",
+      "https://careers.adyen.com/locations/tokyo",
+      "https://careers.adyen.com/locations/chicago",
+      "https://careers.adyen.com/locations/new-york",
+      "https://careers.adyen.com/locations/san-francisco",
+      "https://careers.adyen.com/locations/toronto",
+      "https://careers.adyen.com/locations/sao-paulo",
+      "https://careers.adyen.com/locations/mexico-city",
+      "https://careers.adyen.com/locations/sao-jose-dos-campos",
+      "https://careers.adyen.com/locations/dubai",
+      "https://careers.adyen.com/vacancies?locale=en"
+    ],
+    "status": "ownership_researched"
+  },
+  {
+    "company_id": "7c6b2a6b-b5aa-56c4-b96a-680fec91fba0",
+    "company": "Airbnb",
+    "source": "greenhouse",
+    "lead": "airbnb",
+    "status": "already_verified",
+    "verified_boards": [
+      {
+        "source": "greenhouse",
+        "board_id": "airbnb",
+        "careers_url": "https://careers.airbnb.com/positions/8365363/",
+        "verification_status": "verified",
+        "evidence": "Official published reference https://boards.greenhouse.io/embed/job_board/js?for=airbnb at https://careers.airbnb.com/positions/8365363/. Complete documented Greenhouse feed verified (191 postings); see docs/phase2_board_verification.json.",
+        "verified_at": "2026-12-07T18:59:44.004664+00:00",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "company_id": "3f447b90-1a37-5cd7-bc0d-b3c02bdab3de",
+    "company": "Apollo.io",
+    "source": "ashby",
+    "lead": "apollo",
+    "status": "already_verified",
+    "verified_boards": [
+      {
+        "source": "ashby",
+        "board_id": "apollo",
+        "careers_url": "https://www.apollo.io/careers",
+        "verification_status": "verified",
+        "evidence": "Official ownership: https://jobs.ashbyhq.com/apollo/fb4f9f5f-7bcc-4cc6-bbbd-ae966ab47535; published at https://www.apollo.io/careers; origin https://www.apollo.io/careers. Public endpoint and application verified at 2026-12-07T13:12:17.637558+00:00.",
+        "verified_at": "2026-12-07T13:12:17.637558+00:00",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "company_id": "d50bde84-dc2d-5418-a2eb-8dc268829aa5",
+    "company": "Binance",
+    "source": "lever",
+    "lead": "binance",
+    "candidate_url": "https://www.binance.com/en/careers/job-openings",
+    "pages": [
+      {
+        "url": "https://www.binance.com/en/careers/job-openings",
+        "status": 202,
+        "checked_at": "2026-12-07T21:00:38.054665+00:00",
+        "content_type": "text/html; charset=UTF-8",
+        "outcome": "endpoint_unavailable",
+        "trail": [
+          {
+            "url": "https://www.binance.com/en/careers/job-openings",
+            "status": 202,
+            "checked_at": "2026-12-07T21:00:38.054665+00:00",
+            "content_type": "text/html; charset=UTF-8",
+            "outcome": "endpoint_unavailable"
+          }
+        ]
+      }
+    ],
+    "board_candidates": [],
+    "career_links": [],
+    "status": "ownership_researched"
+  },
+  {
+    "company_id": "1926c68e-6769-59e7-9055-5b446cf1898e",
+    "company": "BitGo",
+    "source": "greenhouse",
+    "lead": "bitgo",
+    "candidate_url": "https://www.bitgo.com/company/careers",
+    "pages": [
+      {
+        "url": "https://www.bitgo.com/company/careers",
+        "outcome": "robots_restricted_or_unavailable",
+        "robots_url": "https://www.bitgo.com/robots.txt",
+        "robots_status": null,
+        "trail": [
+          {
+            "url": "https://www.bitgo.com/company/careers",
+            "outcome": "robots_restricted_or_unavailable",
+            "robots_url": "https://www.bitgo.com/robots.txt",
+            "robots_status": null
+          }
+        ]
+      }
+    ],
+    "board_candidates": [],
+    "career_links": [],
+    "status": "ownership_researched"
+  },
+  {
+    "company_id": "cd00e5e5-62f2-5ce9-9b34-d68582c41825",
+    "company": "CRED",
+    "source": "lever",
+    "lead": "cred",
+    "candidate_url": "https://careers.cred.club/",
+    "pages": [
+      {
+        "url": "https://careers.cred.club/",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:40.313851+00:00",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 25731,
+        "outcome": "success",
+        "sha256": "95443c51b810446b474fa67c918a99c89b2f94d0b2686efef1bc5aea63e5e52c",
+        "trail": [
+          {
+            "url": "https://careers.cred.club/",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:40.313851+00:00",
+            "content_type": "text/html; charset=utf-8",
+            "bytes": 25731,
+            "outcome": "success",
+            "sha256": "95443c51b810446b474fa67c918a99c89b2f94d0b2686efef1bc5aea63e5e52c"
+          }
+        ]
+      }
+    ],
+    "board_candidates": [],
+    "career_links": [],
+    "status": "ownership_researched"
+  },
+  {
+    "company_id": "1743a7bc-4b4c-51c9-8222-da1e47360461",
+    "company": "ClickHouse",
+    "source": "ashby",
+    "lead": "clickhouse",
+    "candidate_url": "https://clickhouse.com/company/careers",
+    "pages": [
+      {
+        "url": "https://clickhouse.com/company/careers",
+        "outcome": "robots_restricted_or_unavailable",
+        "robots_url": "https://clickhouse.com/robots.txt",
+        "robots_status": null,
+        "trail": [
+          {
+            "url": "https://clickhouse.com/company/careers",
+            "outcome": "robots_restricted_or_unavailable",
+            "robots_url": "https://clickhouse.com/robots.txt",
+            "robots_status": null
+          }
+        ]
+      }
+    ],
+    "board_candidates": [],
+    "career_links": [],
+    "status": "ownership_researched"
+  },
+  {
+    "company_id": "b4135bb9-61cb-5f89-8a84-8939a490111b",
+    "company": "Cloudflare",
+    "source": "greenhouse",
+    "lead": "cloudflare",
+    "candidate_url": "https://www.cloudflare.com/careers/jobs/",
+    "pages": [
+      {
+        "url": "https://www.cloudflare.com/careers/jobs/",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:08.783926+00:00",
+        "content_type": "text/html",
+        "bytes": 188619,
+        "outcome": "success",
+        "sha256": "d1d09b3604bd0f0af3e354454bc9d8c65e5e46a31f0107af267a34a8e3b7c57f",
+        "trail": [
+          {
+            "url": "https://www.cloudflare.com/careers/jobs/",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:08.783926+00:00",
+            "content_type": "text/html",
+            "bytes": 188619,
+            "outcome": "success",
+            "sha256": "d1d09b3604bd0f0af3e354454bc9d8c65e5e46a31f0107af267a34a8e3b7c57f"
+          }
+        ]
+      },
+      {
+        "url": "https://www.cloudflare.com/es-es/careers/jobs/",
+        "status": 500,
+        "checked_at": "2026-12-07T21:00:10.433311+00:00",
+        "content_type": "text/plain; charset=UTF-8",
+        "outcome": "endpoint_unavailable",
+        "trail": [
+          {
+            "url": "https://www.cloudflare.com/es-es/careers/jobs/",
+            "status": 500,
+            "checked_at": "2026-12-07T21:00:10.433311+00:00",
+            "content_type": "text/plain; charset=UTF-8",
+            "outcome": "endpoint_unavailable"
+          }
+        ]
+      },
+      {
+        "url": "https://www.cloudflare.com/fr-fr/careers/jobs/",
+        "status": 500,
+        "checked_at": "2026-12-07T21:00:12.665387+00:00",
+        "content_type": "text/plain; charset=UTF-8",
+        "outcome": "endpoint_unavailable",
+        "trail": [
+          {
+            "url": "https://www.cloudflare.com/fr-fr/careers/jobs/",
+            "status": 500,
+            "checked_at": "2026-12-07T21:00:12.665387+00:00",
+            "content_type": "text/plain; charset=UTF-8",
+            "outcome": "endpoint_unavailable"
+          }
+        ]
+      }
+    ],
+    "board_candidates": [],
+    "career_links": [
+      "https://www.cloudflare.com/careers/jobs/",
+      "https://www.cloudflare.com/es-es/careers/jobs/",
+      "https://www.cloudflare.com/fr-fr/careers/jobs/",
+      "https://www.cloudflare.com/de-de/careers/jobs/",
+      "https://www.cloudflare.com/it-it/careers/jobs/",
+      "https://www.cloudflare.com/pt-br/careers/jobs/",
+      "https://www.cloudflare.com/zh-cn/careers/jobs/",
+      "https://www.cloudflare.com/ja-jp/careers/jobs/",
+      "https://www.cloudflare.com/ko-kr/careers/jobs/",
+      "https://www.cloudflare.com/zh-tw/careers/jobs/",
+      "https://www.cloudflare.com/careers/"
+    ],
+    "status": "ownership_researched"
+  },
+  {
+    "company_id": "39172418-1932-50a2-909c-8bfa6bf8d40f",
+    "company": "Coinbase",
+    "source": "greenhouse",
+    "lead": "coinbase",
+    "status": "already_verified",
+    "verified_boards": [
+      {
+        "source": "greenhouse",
+        "board_id": "coinbase",
+        "careers_url": "https://www.coinbase.com/en-in/careers/positions",
+        "verification_status": "verified",
+        "evidence": "Official ownership: Published PUBLIC_GREENHOUSE_BOARD_ID=coinbase; published at https://www.coinbase.com/en-in/careers/positions; origin https://www.coinbase.com/careers/positions. Public endpoint and application verified at 2026-12-07T13:12:39.599469+00:00.",
+        "verified_at": "2026-12-07T13:12:39.599469+00:00",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "company_id": "ede889ec-6e48-500a-9da9-875adfb68925",
+    "company": "Databricks",
+    "source": "greenhouse",
+    "lead": "databricks",
+    "candidate_url": "https://www.databricks.com/company/careers/open-positions",
+    "pages": [
+      {
+        "url": "https://www.databricks.com/company/careers/open-positions",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:09.432759+00:00",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 1305081,
+        "outcome": "success",
+        "sha256": "cf3b9b2211526fd6defdcde2172e607e471db6e5d3249b7f849f9d065ba35e20",
+        "trail": [
+          {
+            "url": "https://www.databricks.com/company/careers/open-positions",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:09.432759+00:00",
+            "content_type": "text/html; charset=utf-8",
+            "bytes": 1305081,
+            "outcome": "success",
+            "sha256": "cf3b9b2211526fd6defdcde2172e607e471db6e5d3249b7f849f9d065ba35e20"
+          }
+        ]
+      },
+      {
+        "url": "https://www.databricks.com/company/careers",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:10.777472+00:00",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 838650,
+        "outcome": "success",
+        "sha256": "4075931caa7602f4823f09809775a2222249c373d45c87708dbca4014b809d47",
+        "trail": [
+          {
+            "url": "https://www.databricks.com/company/careers",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:10.777472+00:00",
+            "content_type": "text/html; charset=utf-8",
+            "bytes": 838650,
+            "outcome": "success",
+            "sha256": "4075931caa7602f4823f09809775a2222249c373d45c87708dbca4014b809d47"
+          }
+        ]
+      },
+      {
+        "url": "https://www.databricks.com/company/careers/culture",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:11.953994+00:00",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 785359,
+        "outcome": "success",
+        "sha256": "f4ed23b9f5eb7a1fa01f95f4096ad21dc7859c67a68fe00fa2f855ff635d5db6",
+        "trail": [
+          {
+            "url": "https://www.databricks.com/company/careers/culture",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:11.953994+00:00",
+            "content_type": "text/html; charset=utf-8",
+            "bytes": 785359,
+            "outcome": "success",
+            "sha256": "f4ed23b9f5eb7a1fa01f95f4096ad21dc7859c67a68fe00fa2f855ff635d5db6"
+          }
+        ]
+      },
+      {
+        "url": "https://www.databricks.com/careers-assets/app-f9331e8ae2d66f031aab.js",
+        "status": 200,
+        "checked_at": "2026-12-07T21:07:28.023901+00:00",
+        "content_type": "application/javascript; charset=utf-8",
+        "bytes": 280330,
+        "outcome": "success",
+        "sha256": "b1a7a7885921bbc452cd5d5d43f60906eeb126072ce63739e3e320c4a6d79a50",
+        "trail": [
+          {
+            "url": "https://www.databricks.com/careers-assets/app-f9331e8ae2d66f031aab.js",
+            "status": 200,
+            "checked_at": "2026-12-07T21:07:28.023901+00:00",
+            "content_type": "application/javascript; charset=utf-8",
+            "bytes": 280330,
+            "outcome": "success",
+            "sha256": "b1a7a7885921bbc452cd5d5d43f60906eeb126072ce63739e3e320c4a6d79a50"
+          }
+        ]
+      }
+    ],
+    "board_candidates": [],
+    "career_links": [
+      "https://www.databricks.com/company/careers/open-positions",
+      "https://www.databricks.com/company/careers",
+      "https://www.databricks.com/company/careers/culture",
+      "https://www.databricks.com/company/careers/benefits",
+      "https://www.databricks.com/company/careers/engineering-at-databricks",
+      "https://www.databricks.com/company/careers/go-to-market",
+      "https://www.databricks.com/company/careers/interview-prep",
+      "https://www.databricks.com/company/careers/university-recruiting",
+      "https://www.databricks.com/company/careers/recruitment-fraud",
+      "https://www.databricks.com/company/careers/hq-management/executive-assistant-8701067002",
+      "https://www.databricks.com/company/careers/business-strategy-and-ops/director-strategic-partnerships-7795026002",
+      "https://www.databricks.com/company/careers/product/sr-technology-partner-director-product-partnerships-8922572002",
+      "https://www.databricks.com/company/careers/product/sr-technology-partner-director-security--observability-isv-partnerships-8936511002",
+      "https://www.databricks.com/company/careers/product/staff-partner-engineer-azure--8508943002",
+      "https://www.databricks.com/company/careers/product/technical-business-development-manager-startup--vc-ecosystem-8885667002",
+      "https://www.databricks.com/company/careers/education--training/customer-enablement-architect-8593373002",
+      "https://www.databricks.com/company/careers/education--training/customer-enablement-architect-capability-engineering--ai-adoption-8792853002",
+      "https://www.databricks.com/company/careers/field-engineering---enablement/field-capability-manager-8931269002",
+      "https://www.databricks.com/company/careers/support/incident-manager-8407869002",
+      "https://www.databricks.com/company/careers/customer-success-operations-/scale-solution-engineer-8779018002",
+      "https://www.databricks.com/company/careers/education--training/senior-customer-enablement-ai-programs-manager-8194599002",
+      "https://www.databricks.com/company/careers/support/senior-designated-support-engineer-8740680002",
+      "https://www.databricks.com/company/careers/support/senior-ml--ai-technical-solutions-engineer--7845325002",
+      "https://www.databricks.com/company/careers/support/senior-manager---technical-solutions-big-data---ai-8407895002",
+      "https://www.databricks.com/company/careers/education--training/senior-manager-capability-engineering--customer-training-emea-8964095002",
+      "https://www.databricks.com/company/careers/education--training/senior-manager-capability-engineering--customer-training-emea-8964093002",
+      "https://www.databricks.com/company/careers/education--training/senior-manager-capability-engineering--customer-training-emea-8964086002",
+      "https://www.databricks.com/company/careers/education--training/senior-manager-capability-engineering--customer-training-emea-8963388002",
+      "https://www.databricks.com/company/careers/support/senior-manager-global-premier-support-8422798002",
+      "https://www.databricks.com/company/careers/support/senior-production-engineer---realtime-products-8407875002",
+      "https://www.databricks.com/company/careers/customer-success-operations-/senior-scale-solution-engineer-korean-speaking-english-required-8779026002",
+      "https://www.databricks.com/company/careers/support/senior-technical-solutions-engineer-platform-7845320002",
+      "https://www.databricks.com/company/careers/support/sr-platform-monitoring-engineer-8407913002",
+      "https://www.databricks.com/company/careers/support/-sr-designated-support-engineer-8817828002",
+      "https://www.databricks.com/company/careers/support/sr-designated-support-engineer-8125173002",
+      "https://www.databricks.com/company/careers/support/sr-designated-support-engineer---spark-8907735002",
+      "https://www.databricks.com/company/careers/support/sr-designated-support-engineer---spark-8661520002",
+      "https://www.databricks.com/company/careers/education--training/sr-staff-global-customer-enablement-partnership-lead-8780673002",
+      "https://www.databricks.com/company/careers/support/sr-technical-solutions-engineer---platform-support-8337391002",
+      "https://www.databricks.com/company/careers/support/staff-backline-engineer--ml-ai-7872746002"
+    ],
+    "status": "ownership_researched"
+  },
+  {
+    "company_id": "3e31be20-ea0a-5037-bbd0-f203a41688ac",
+    "company": "Datadog",
+    "source": "greenhouse",
+    "lead": "datadog",
+    "candidate_url": "https://careers.datadoghq.com/",
+    "pages": [
+      {
+        "url": "https://careers.datadoghq.com/",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:15.290587+00:00",
+        "content_type": "text/html",
+        "bytes": 189562,
+        "outcome": "success",
+        "sha256": "52919986ef30b7945c70c83d4216dc7761579931bc05607275c788ffb970967a",
+        "trail": [
+          {
+            "url": "https://careers.datadoghq.com/",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:15.290587+00:00",
+            "content_type": "text/html",
+            "bytes": 189562,
+            "outcome": "success",
+            "sha256": "52919986ef30b7945c70c83d4216dc7761579931bc05607275c788ffb970967a"
+          }
+        ]
+      },
+      {
+        "url": "https://careers.datadoghq.com/apac/",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:16.683962+00:00",
+        "content_type": "text/html",
+        "bytes": 169466,
+        "outcome": "success",
+        "sha256": "5f46022533a8e4e1e4a46f49179deb7171ccc63ed1db7ca0c02e7db8b8ae36d8",
+        "trail": [
+          {
+            "url": "https://careers.datadoghq.com/apac/",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:16.683962+00:00",
+            "content_type": "text/html",
+            "bytes": 169466,
+            "outcome": "success",
+            "sha256": "5f46022533a8e4e1e4a46f49179deb7171ccc63ed1db7ca0c02e7db8b8ae36d8"
+          }
+        ]
+      },
+      {
+        "url": "https://careers.datadoghq.com/emea/",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:18.116001+00:00",
+        "content_type": "text/html",
+        "bytes": 169890,
+        "outcome": "success",
+        "sha256": "5c122cbe8bbcf6766327d13721e57f91219f6e669982a7e8ccdf5cd5ca04aa81",
+        "trail": [
+          {
+            "url": "https://careers.datadoghq.com/emea/",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:18.116001+00:00",
+            "content_type": "text/html",
+            "bytes": 169890,
+            "outcome": "success",
+            "sha256": "5c122cbe8bbcf6766327d13721e57f91219f6e669982a7e8ccdf5cd5ca04aa81"
+          }
+        ]
+      }
+    ],
+    "board_candidates": [],
+    "career_links": [
+      "https://careers.datadoghq.com/",
+      "https://careers.datadoghq.com/benefits/",
+      "https://careers.datadoghq.com/candidate-experience/",
+      "https://careers.datadoghq.com/inclusion/",
+      "https://careers.datadoghq.com/learning-and-development/",
+      "https://careers.datadoghq.com/engineering/",
+      "https://careers.datadoghq.com/general-and-administrative/",
+      "https://careers.datadoghq.com/marketing/",
+      "https://careers.datadoghq.com/product-design/",
+      "https://careers.datadoghq.com/product-management/",
+      "https://careers.datadoghq.com/sales/",
+      "https://careers.datadoghq.com/technical-solutions/",
+      "https://careers.datadoghq.com/early-careers/",
+      "https://careers.datadoghq.com/americas/",
+      "https://careers.datadoghq.com/apac/",
+      "https://careers.datadoghq.com/emea/",
+      "https://careers.datadoghq.com/remote/",
+      "https://careers.datadoghq.com/all-jobs",
+      "https://careers.datadoghq.com/candidate-experience",
+      "https://careers.datadoghq.com/inclusion",
+      "https://careers.datadoghq.com/remote",
+      "https://careers.datadoghq.com/benefits",
+      "https://careers.datadoghq.com/early-careers",
+      "https://careers.datadoghq.com/singapore/",
+      "https://careers.datadoghq.com/sydney/",
+      "https://careers.datadoghq.com/amsterdam/",
+      "https://careers.datadoghq.com/dublin/",
+      "https://careers.datadoghq.com/lisbon/",
+      "https://careers.datadoghq.com/madrid/",
+      "https://careers.datadoghq.com/paris/"
+    ],
+    "status": "ownership_researched"
+  },
+  {
+    "company_id": "493997b3-0893-5f9e-ab70-300d10e59584",
+    "company": "Druva",
+    "source": "greenhouse",
+    "lead": "druva",
+    "status": "already_verified",
+    "verified_boards": [
+      {
+        "source": "greenhouse",
+        "board_id": "druva",
+        "careers_url": "https://www.druva.com/why-druva/explore/careers",
+        "verification_status": "verified",
+        "evidence": "Official ownership: https://boards-api.greenhouse.io/v1/boards/druva/jobs; published at https://www.druva.com/why-druva/explore/careers; origin https://www.druva.com/company/careers. Public endpoint and application verified at 2026-12-07T13:13:07.143225+00:00.",
+        "verified_at": "2026-12-07T13:13:07.143225+00:00",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "company_id": "f7422a96-6f87-591c-b6cd-d0db37d148b0",
+    "company": "Elastic",
+    "source": "greenhouse",
+    "lead": "elastic",
+    "candidate_url": "https://www.elastic.co/about/careers",
+    "pages": [
+      {
+        "url": "https://www.elastic.co/careers",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:17.515215+00:00",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 572155,
+        "outcome": "success",
+        "sha256": "36352b9a0a1713085dfd3e8410d25bac31b7de470574743c557037826ba821e4",
+        "trail": [
+          {
+            "url": "https://www.elastic.co/about/careers",
+            "status": 301,
+            "checked_at": "2026-12-07T21:00:16.237087+00:00",
+            "content_type": "text/plain",
+            "outcome": "redirect",
+            "redirect": "https://www.elastic.co/careers"
+          },
+          {
+            "url": "https://www.elastic.co/careers",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:17.515215+00:00",
+            "content_type": "text/html; charset=utf-8",
+            "bytes": 572155,
+            "outcome": "success",
+            "sha256": "36352b9a0a1713085dfd3e8410d25bac31b7de470574743c557037826ba821e4"
+          }
+        ]
+      },
+      {
+        "url": "https://jobs.elastic.co/",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:21.089704+00:00",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 54582,
+        "outcome": "success",
+        "sha256": "9b72a58fe9b69addc0c57ba71f4a394275117a5aa137bb57dc6bbe68fb011625",
+        "trail": [
+          {
+            "url": "https://jobs.elastic.co/",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:21.089704+00:00",
+            "content_type": "text/html; charset=UTF-8",
+            "bytes": 54582,
+            "outcome": "success",
+            "sha256": "9b72a58fe9b69addc0c57ba71f4a394275117a5aa137bb57dc6bbe68fb011625"
+          }
+        ]
+      },
+      {
+        "url": "https://www.elastic.co/careers",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:22.683614+00:00",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 572155,
+        "outcome": "success",
+        "sha256": "36352b9a0a1713085dfd3e8410d25bac31b7de470574743c557037826ba821e4",
+        "trail": [
+          {
+            "url": "https://www.elastic.co/careers",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:22.683614+00:00",
+            "content_type": "text/html; charset=utf-8",
+            "bytes": 572155,
+            "outcome": "success",
+            "sha256": "36352b9a0a1713085dfd3e8410d25bac31b7de470574743c557037826ba821e4"
+          }
+        ]
+      },
+      {
+        "url": "https://jobs.elastic.co/build/assets/app-D-kebh6Q.js",
+        "status": 200,
+        "checked_at": "2026-12-07T21:07:28.980452+00:00",
+        "content_type": "application/javascript",
+        "bytes": 25631,
+        "outcome": "success",
+        "sha256": "5865f64ca9a655f87026c2a2fb2122c2017f53feb04460b09cf4dd5c0fe5af89",
+        "trail": [
+          {
+            "url": "https://jobs.elastic.co/build/assets/app-D-kebh6Q.js",
+            "status": 200,
+            "checked_at": "2026-12-07T21:07:28.980452+00:00",
+            "content_type": "application/javascript",
+            "bytes": 25631,
+            "outcome": "success",
+            "sha256": "5865f64ca9a655f87026c2a2fb2122c2017f53feb04460b09cf4dd5c0fe5af89"
+          }
+        ]
+      }
+    ],
+    "board_candidates": [],
+    "career_links": [
+      "https://www.elastic.co/careers",
+      "https://jobs.elastic.co/",
+      "https://www.elastic.co/careers/how-we-hire",
+      "https://www.elastic.co/careers/benefits",
+      "https://www.elastic.co/careers/global-inclusion-community-impact"
+    ],
+    "status": "ownership_researched"
+  },
+  {
+    "company_id": "d24f10c3-ca49-501a-bd54-1b40e3990d00",
+    "company": "Figma",
+    "source": "greenhouse",
+    "lead": "figma",
+    "candidate_url": "https://www.figma.com/careers/",
+    "pages": [
+      {
+        "url": "https://www.figma.com/careers/",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:22.629202+00:00",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 2044686,
+        "outcome": "success",
+        "sha256": "17584d6df52a78983fd4432c0ae299f991de5f2575c0e438fb6c51d63378c406",
+        "trail": [
+          {
+            "url": "https://www.figma.com/careers/",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:22.629202+00:00",
+            "content_type": "text/html; charset=utf-8",
+            "bytes": 2044686,
+            "outcome": "success",
+            "sha256": "17584d6df52a78983fd4432c0ae299f991de5f2575c0e438fb6c51d63378c406"
+          }
+        ]
+      },
+      {
+        "url": "https://job-boards.greenhouse.io/figma/jobs/6118332004?gh_jid=6118332004",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:29.462110+00:00",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 81798,
+        "outcome": "success",
+        "sha256": "3a101b1ff732abeda24add2249e89ff434e6a087ad4f2b1d1f3a046edd76bf5b",
+        "trail": [
+          {
+            "url": "https://boards.greenhouse.io/figma/jobs/6118332004?gh_jid=6118332004",
+            "status": 301,
+            "checked_at": "2026-12-07T21:00:26.572286+00:00",
+            "content_type": "text/html; charset=UTF-8",
+            "outcome": "redirect",
+            "redirect": "https://job-boards.greenhouse.io/figma/jobs/6118332004?gh_jid=6118332004"
+          },
+          {
+            "url": "https://job-boards.greenhouse.io/figma/jobs/6118332004?gh_jid=6118332004",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:29.462110+00:00",
+            "content_type": "text/html; charset=utf-8",
+            "bytes": 81798,
+            "outcome": "success",
+            "sha256": "3a101b1ff732abeda24add2249e89ff434e6a087ad4f2b1d1f3a046edd76bf5b"
+          }
+        ]
+      },
+      {
+        "url": "https://job-boards.greenhouse.io/figma/jobs/6276865004?gh_jid=6276865004",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:32.232619+00:00",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 79565,
+        "outcome": "success",
+        "sha256": "331e58093a315e64399c46b15dfb57c32da8950029466f89fda991b695c491e8",
+        "trail": [
+          {
+            "url": "https://boards.greenhouse.io/figma/jobs/6276865004?gh_jid=6276865004",
+            "status": 301,
+            "checked_at": "2026-12-07T21:00:30.819558+00:00",
+            "content_type": "text/html; charset=UTF-8",
+            "outcome": "redirect",
+            "redirect": "https://job-boards.greenhouse.io/figma/jobs/6276865004?gh_jid=6276865004"
+          },
+          {
+            "url": "https://job-boards.greenhouse.io/figma/jobs/6276865004?gh_jid=6276865004",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:32.232619+00:00",
+            "content_type": "text/html; charset=utf-8",
+            "bytes": 79565,
+            "outcome": "success",
+            "sha256": "331e58093a315e64399c46b15dfb57c32da8950029466f89fda991b695c491e8"
+          }
+        ]
+      }
+    ],
+    "board_candidates": [
+      {
+        "source": "greenhouse",
+        "board_id": "figma",
+        "evidence_page": "https://www.figma.com/careers/",
+        "evidence": "https://boards.greenhouse.io/figma/jobs/6008343004?gh_jid=6008343004",
+        "kind": "official_link"
+      },
+      {
+        "source": "greenhouse",
+        "board_id": "figma",
+        "evidence_page": "https://job-boards.greenhouse.io/figma/jobs/6118332004?gh_jid=6118332004",
+        "evidence": "https://boards.greenhouse.io/figma/jobs/6118332004",
+        "kind": "official_link"
+      },
+      {
+        "source": "greenhouse",
+        "board_id": "figma",
+        "evidence_page": "https://job-boards.greenhouse.io/figma/jobs/6276865004?gh_jid=6276865004",
+        "evidence": "https://boards.greenhouse.io/figma/jobs/6276865004",
+        "kind": "official_link"
+      }
+    ],
+    "career_links": [
+      "https://www.figma.com/careers/",
+      "https://www.figma.com/careers/early-career/",
+      "https://boards.greenhouse.io/figma/jobs/6118332004?gh_jid=6118332004",
+      "https://boards.greenhouse.io/figma/jobs/6276865004?gh_jid=6276865004",
+      "https://boards.greenhouse.io/figma/jobs/6233043004?gh_jid=6233043004",
+      "https://boards.greenhouse.io/figma/jobs/6232410004?gh_jid=6232410004",
+      "https://boards.greenhouse.io/figma/jobs/6233040004?gh_jid=6233040004",
+      "https://boards.greenhouse.io/figma/jobs/6211088004?gh_jid=6211088004",
+      "https://boards.greenhouse.io/figma/jobs/6256957004?gh_jid=6256957004",
+      "https://boards.greenhouse.io/figma/jobs/6252853004?gh_jid=6252853004",
+      "https://boards.greenhouse.io/figma/jobs/6251998004?gh_jid=6251998004",
+      "https://boards.greenhouse.io/figma/jobs/6215865004?gh_jid=6215865004",
+      "https://boards.greenhouse.io/figma/jobs/6238506004?gh_jid=6238506004",
+      "https://boards.greenhouse.io/figma/jobs/5802956004?gh_jid=5802956004",
+      "https://boards.greenhouse.io/figma/jobs/6249978004?gh_jid=6249978004",
+      "https://boards.greenhouse.io/figma/jobs/6008343004?gh_jid=6008343004",
+      "https://boards.greenhouse.io/figma/jobs/6201114004?gh_jid=6201114004",
+      "https://boards.greenhouse.io/figma/jobs/6251950004?gh_jid=6251950004",
+      "https://boards.greenhouse.io/figma/jobs/6227402004?gh_jid=6227402004",
+      "https://boards.greenhouse.io/figma/jobs/5711913004?gh_jid=5711913004",
+      "https://boards.greenhouse.io/figma/jobs/6126976004?gh_jid=6126976004",
+      "https://boards.greenhouse.io/figma/jobs/6231027004?gh_jid=6231027004",
+      "https://boards.greenhouse.io/figma/jobs/6251104004?gh_jid=6251104004",
+      "https://boards.greenhouse.io/figma/jobs/6242701004?gh_jid=6242701004",
+      "https://boards.greenhouse.io/figma/jobs/6212642004?gh_jid=6212642004",
+      "https://boards.greenhouse.io/figma/jobs/6204360004?gh_jid=6204360004",
+      "https://boards.greenhouse.io/figma/jobs/6178851004?gh_jid=6178851004",
+      "https://boards.greenhouse.io/figma/jobs/6174190004?gh_jid=6174190004",
+      "https://boards.greenhouse.io/figma/jobs/6207801004?gh_jid=6207801004",
+      "https://boards.greenhouse.io/figma/jobs/6200626004?gh_jid=6200626004",
+      "https://boards.greenhouse.io/figma/jobs/6238015004?gh_jid=6238015004",
+      "https://boards.greenhouse.io/figma/jobs/6219995004?gh_jid=6219995004",
+      "https://boards.greenhouse.io/figma/jobs/6241542004?gh_jid=6241542004",
+      "https://boards.greenhouse.io/figma/jobs/6180005004?gh_jid=6180005004",
+      "https://boards.greenhouse.io/figma/jobs/6152695004?gh_jid=6152695004",
+      "https://boards.greenhouse.io/figma/jobs/6143238004?gh_jid=6143238004",
+      "https://boards.greenhouse.io/figma/jobs/5707966004?gh_jid=5707966004",
+      "https://boards.greenhouse.io/figma/jobs/6238480004?gh_jid=6238480004",
+      "https://boards.greenhouse.io/figma/jobs/6265726004?gh_jid=6265726004",
+      "https://boards.greenhouse.io/figma/jobs/6130865004?gh_jid=6130865004"
+    ],
+    "status": "ownership_researched"
+  },
+  {
+    "company_id": "7b28ffae-c87b-52fd-b269-9737d7060c8d",
+    "company": "Fireblocks",
+    "source": "greenhouse",
+    "lead": "fireblocks",
+    "candidate_url": "https://www.fireblocks.com/careers/",
+    "pages": [
+      {
+        "url": "https://www.fireblocks.com/careers",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:26.176783+00:00",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 601706,
+        "outcome": "success",
+        "sha256": "46e2d114a322cd511801a61f0faabd29a8f29ccd6490f97c8b9e6c6a4d99f203",
+        "trail": [
+          {
+            "url": "https://www.fireblocks.com/careers/",
+            "status": 301,
+            "checked_at": "2026-12-07T21:00:22.437454+00:00",
+            "content_type": "text/html",
+            "outcome": "redirect",
+            "redirect": "https://www.fireblocks.com/careers"
+          },
+          {
+            "url": "https://www.fireblocks.com/careers",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:26.176783+00:00",
+            "content_type": "text/html; charset=UTF-8",
+            "bytes": 601706,
+            "outcome": "success",
+            "sha256": "46e2d114a322cd511801a61f0faabd29a8f29ccd6490f97c8b9e6c6a4d99f203"
+          }
+        ]
+      },
+      {
+        "url": "https://www.fireblocks.com/careers/positions/4701843006",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:29.070818+00:00",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 501649,
+        "outcome": "success",
+        "sha256": "2129b06c3f0eb7ab5ae570871742ee362804825dae3f88516fc9c10b454fa06d",
+        "trail": [
+          {
+            "url": "https://www.fireblocks.com/careers/positions/4701843006",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:29.070818+00:00",
+            "content_type": "text/html; charset=UTF-8",
+            "bytes": 501649,
+            "outcome": "success",
+            "sha256": "2129b06c3f0eb7ab5ae570871742ee362804825dae3f88516fc9c10b454fa06d"
+          }
+        ]
+      },
+      {
+        "url": "https://www.fireblocks.com/careers/positions/4699994006",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:31.790377+00:00",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 500289,
+        "outcome": "success",
+        "sha256": "f9fa464ebcba178058e3efb927b14a1c8615252f67814686f40feb4f9fbbf9d8",
+        "trail": [
+          {
+            "url": "https://www.fireblocks.com/careers/positions/4699994006",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:31.790377+00:00",
+            "content_type": "text/html; charset=UTF-8",
+            "bytes": 500289,
+            "outcome": "success",
+            "sha256": "f9fa464ebcba178058e3efb927b14a1c8615252f67814686f40feb4f9fbbf9d8"
+          }
+        ]
+      },
+      {
+        "url": "https://www.fireblocks.com/careers/positions/4701843006",
+        "status": 200,
+        "checked_at": "2026-12-07T21:07:30.557163+00:00",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 501649,
+        "outcome": "success",
+        "sha256": "ca0bda3910beed203fd54efc3efd472db492f96d9f585e48a0f45b56577b308e",
+        "trail": [
+          {
+            "url": "https://www.fireblocks.com/careers/positions/4701843006",
+            "status": 200,
+            "checked_at": "2026-12-07T21:07:30.557163+00:00",
+            "content_type": "text/html; charset=UTF-8",
+            "bytes": 501649,
+            "outcome": "success",
+            "sha256": "ca0bda3910beed203fd54efc3efd472db492f96d9f585e48a0f45b56577b308e"
+          }
+        ]
+      }
+    ],
+    "board_candidates": [
+      {
+        "source": "greenhouse",
+        "board_id": "fireblocks",
+        "evidence_page": "https://www.fireblocks.com/careers",
+        "evidence": "https://boards.greenhouse.io/embed/job_board/js?for=fireblocks",
+        "kind": "official_link"
+      },
+      {
+        "source": "greenhouse",
+        "board_id": "fireblocks",
+        "evidence_page": "https://www.fireblocks.com/careers/positions/4701843006",
+        "evidence": "https://boards.greenhouse.io/embed/job_board/js?for=fireblocks",
+        "kind": "official_link"
+      },
+      {
+        "source": "greenhouse",
+        "board_id": "fireblocks",
+        "evidence_page": "https://www.fireblocks.com/careers/positions/4699994006",
+        "evidence": "https://boards.greenhouse.io/embed/job_board/js?for=fireblocks",
+        "kind": "official_link"
+      }
+    ],
+    "career_links": [
+      "https://www.fireblocks.com/careers",
+      "https://www.fireblocks.com/careers/positions/4701843006",
+      "https://www.fireblocks.com/careers/positions/4699994006",
+      "https://www.fireblocks.com/careers/positions/4732733006",
+      "https://www.fireblocks.com/careers/positions/4730800006",
+      "https://www.fireblocks.com/careers/positions/4731927006",
+      "https://www.fireblocks.com/careers/positions/4728626006",
+      "https://www.fireblocks.com/careers/positions/4732010006",
+      "https://www.fireblocks.com/careers/positions/4728624006",
+      "https://www.fireblocks.com/careers/positions/4730676006",
+      "https://www.fireblocks.com/careers/positions/4721467006",
+      "https://www.fireblocks.com/careers/positions/4683940006",
+      "https://www.fireblocks.com/careers/positions/4729075006",
+      "https://www.fireblocks.com/careers/positions/4698021006",
+      "https://www.fireblocks.com/careers/positions/4701706006",
+      "https://www.fireblocks.com/careers/positions/4701715006",
+      "https://www.fireblocks.com/careers/positions/4725485006",
+      "https://www.fireblocks.com/careers/positions/4725948006",
+      "https://www.fireblocks.com/careers/positions/4699618006",
+      "https://www.fireblocks.com/careers/positions/4725951006",
+      "https://www.fireblocks.com/careers/positions/4691708006",
+      "https://www.fireblocks.com/careers/positions/4717630006",
+      "https://www.fireblocks.com/careers/positions/4725490006",
+      "https://www.fireblocks.com/careers/positions/4722605006",
+      "https://www.fireblocks.com/careers/positions/4689163006",
+      "https://www.fireblocks.com/careers/positions/4705306006",
+      "https://www.fireblocks.com/careers/positions/4698009006",
+      "https://www.fireblocks.com/careers/positions/4725947006",
+      "https://www.fireblocks.com/careers/positions/4727541006",
+      "https://www.fireblocks.com/careers/positions/4726672006",
+      "https://www.fireblocks.com/careers/positions/4685364006",
+      "https://www.fireblocks.com/careers/positions/4620939006",
+      "https://www.fireblocks.com/careers/positions/4713010006",
+      "https://www.fireblocks.com/careers/positions/4701826006",
+      "https://www.fireblocks.com/careers/positions/4352196006",
+      "https://www.fireblocks.com/careers/positions/4681268006",
+      "https://www.fireblocks.com/careers/positions/4655907006",
+      "https://my.greenhouse.io/users/sign_in?job_board=fireblocks&source=job_alert_post"
+    ],
+    "status": "ownership_researched"
+  },
+  {
+    "company_id": "1fbb6070-e2b1-5dce-8b52-030f5d3d369c",
+    "company": "Fivetran",
+    "source": "greenhouse",
+    "lead": "fivetran",
+    "status": "already_verified",
+    "verified_boards": [
+      {
+        "source": "greenhouse",
+        "board_id": "fivetran",
+        "careers_url": "https://www.fivetran.com/careers",
+        "verification_status": "verified",
+        "evidence": "Official published ownership evidence: https://my.greenhouse.io/users/sign_in?job_board=fivetran; page https://www.fivetran.com/careers; HTTP 200, SHA256 0e88da418024961e1ebd076e671fc76794cd47927a3bdc1dd523fd86ec563902.",
+        "verified_at": "2026-12-07T09:15:42.288283+00:00",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "company_id": "8beaa7f5-4bd1-514a-af47-ca6c92bb6373",
+    "company": "GitLab",
+    "source": "greenhouse",
+    "lead": "gitlab",
+    "candidate_url": "https://about.gitlab.com/jobs/all-jobs/",
+    "pages": [
+      {
+        "url": "https://about.gitlab.com/jobs/all-jobs/",
+        "outcome": "ClientResponseError",
+        "trail": [
+          {
+            "url": "https://about.gitlab.com/jobs/all-jobs/",
+            "outcome": "ClientResponseError"
+          }
+        ]
+      }
+    ],
+    "board_candidates": [],
+    "career_links": [],
+    "status": "ownership_researched"
+  },
+  {
+    "company_id": "f0572c57-3877-54a2-bb18-7bc2041f3367",
+    "company": "Groww",
+    "source": "greenhouse",
+    "lead": "groww",
+    "status": "already_verified",
+    "verified_boards": [
+      {
+        "source": "greenhouse",
+        "board_id": "groww",
+        "careers_url": "https://groww.in/careers",
+        "verification_status": "verified",
+        "evidence": "Official ownership: https://job-boards.eu.greenhouse.io/groww; published at https://groww.in/careers; origin https://groww.in/careers. Public endpoint and application verified at 2026-12-07T13:15:51.368736+00:00.",
+        "verified_at": "2026-12-07T13:15:51.368736+00:00",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "company_id": "45a71f59-97b5-5242-a251-ab9a53651b39",
+    "company": "Meesho",
+    "source": "lever",
+    "lead": "meesho",
+    "candidate_url": "https://www.meesho.io/jobs",
+    "pages": [
+      {
+        "url": "https://www.meesho.io/jobs",
+        "outcome": "robots_restricted_or_unavailable",
+        "robots_url": "https://www.meesho.io/robots.txt",
+        "robots_status": 403,
+        "trail": [
+          {
+            "url": "https://www.meesho.io/jobs",
+            "outcome": "robots_restricted_or_unavailable",
+            "robots_url": "https://www.meesho.io/robots.txt",
+            "robots_status": 403
+          }
+        ]
+      }
+    ],
+    "board_candidates": [],
+    "career_links": [],
+    "status": "ownership_researched"
+  },
+  {
+    "company_id": "2d4b776b-11bb-5925-b4ee-90023ab3d106",
+    "company": "MongoDB",
+    "source": "greenhouse",
+    "lead": "mongodb",
+    "candidate_url": "https://www.mongodb.com/company/careers",
+    "pages": [
+      {
+        "url": "https://www.mongodb.com/company/careers",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:28.643177+00:00",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 775700,
+        "outcome": "success",
+        "sha256": "855a32633f2f78cdeaec5c8f897ca6bfff70a2fd54808645aed3eafcff9cb616",
+        "trail": [
+          {
+            "url": "https://www.mongodb.com/company/careers",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:28.643177+00:00",
+            "content_type": "text/html; charset=utf-8",
+            "bytes": 775700,
+            "outcome": "success",
+            "sha256": "855a32633f2f78cdeaec5c8f897ca6bfff70a2fd54808645aed3eafcff9cb616"
+          }
+        ]
+      },
+      {
+        "url": "https://www.mongodb.com/es/company/careers",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:31.121864+00:00",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 771203,
+        "outcome": "success",
+        "sha256": "30c006808aecc1b1c2102535719652c75a8592d3aa24709a0458a5582d2d25f5",
+        "trail": [
+          {
+            "url": "https://www.mongodb.com/es/company/careers",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:31.121864+00:00",
+            "content_type": "text/html; charset=utf-8",
+            "bytes": 771203,
+            "outcome": "success",
+            "sha256": "30c006808aecc1b1c2102535719652c75a8592d3aa24709a0458a5582d2d25f5"
+          }
+        ]
+      },
+      {
+        "url": "https://www.mongodb.com/company/careers/teams",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:34.963366+00:00",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 457929,
+        "outcome": "success",
+        "sha256": "40690ea664a741efa5b7f4f1c5e92d7bb1e32d339aa0fc7810e616858641fc71",
+        "trail": [
+          {
+            "url": "https://www.mongodb.com/careers/departments",
+            "status": 308,
+            "checked_at": "2026-12-07T21:00:33.114031+00:00",
+            "content_type": "text/plain; charset=utf-8",
+            "outcome": "redirect",
+            "redirect": "https://www.mongodb.com/company/careers/teams"
+          },
+          {
+            "url": "https://www.mongodb.com/company/careers/teams",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:34.963366+00:00",
+            "content_type": "text/html; charset=utf-8",
+            "bytes": 457929,
+            "outcome": "success",
+            "sha256": "40690ea664a741efa5b7f4f1c5e92d7bb1e32d339aa0fc7810e616858641fc71"
+          }
+        ]
+      }
+    ],
+    "board_candidates": [],
+    "career_links": [
+      "https://www.mongodb.com/company/careers/how-to-avoid-recruiting-scams",
+      "https://www.mongodb.com/company/careers",
+      "https://www.mongodb.com/company/careers/see-jobs",
+      "https://www.mongodb.com/careers/departments",
+      "https://www.mongodb.com/careers/departments/campus",
+      "https://www.mongodb.com/company/careers/inclusion",
+      "https://www.mongodb.com/company/blog/culture/building-culture-growth-svp-mongodb-massive-opportunity-apac",
+      "https://www.mongodb.com/blog/post/mongodb-changing-way-we-hire-veterans?utm_campaign=life_at_mongodb_blog&utm_source=careers_site&utm_medium=life_at_mongodb",
+      "https://www.mongodb.com/blog/post/efficiency-empathy-conversation-mongodbs-director-business-systems?utm_campaign=life_at_mongodb_blog&utm_source=careers_site&utm_medium=life_at_mongodb",
+      "https://www.mongodb.com/pt-br/company/careers",
+      "https://www.mongodb.com/es/company/careers",
+      "https://www.mongodb.com/ko-kr/company/careers",
+      "https://www.mongodb.com/ja-jp/company/careers",
+      "https://www.mongodb.com/it-it/company/careers",
+      "https://www.mongodb.com/de-de/company/careers",
+      "https://www.mongodb.com/fr-fr/company/careers",
+      "https://www.mongodb.com/zh-cn/company/careers",
+      "https://www.mongodb.com/es/company/careers/how-to-avoid-recruiting-scams",
+      "https://www.mongodb.com/es/company/careers/see-jobs",
+      "https://www.mongodb.com/es/careers/departments",
+      "https://www.mongodb.com/es/careers/departments/campus",
+      "https://www.mongodb.com/es/company/careers/inclusion",
+      "https://www.mongodb.com/es/company/blog/culture/building-culture-growth-svp-mongodb-massive-opportunity-apac",
+      "https://www.mongodb.com/es/blog/post/mongodb-changing-way-we-hire-veterans?utm_campaign=life_at_mongodb_blog&utm_source=careers_site&utm_medium=life_at_mongodb",
+      "https://www.mongodb.com/es/blog/post/efficiency-empathy-conversation-mongodbs-director-business-systems?utm_campaign=life_at_mongodb_blog&utm_source=careers_site&utm_medium=life_at_mongodb",
+      "https://www.mongodb.com/careers/departments/customer-engineering",
+      "https://www.mongodb.com/company/careers/teams/engineering",
+      "https://www.mongodb.com/careers/teams/finance-operations-legal",
+      "https://www.mongodb.com/careers/departments/people",
+      "https://www.mongodb.com/careers/departments/marketing",
+      "https://www.mongodb.com/careers/departments/product-and-design",
+      "https://www.mongodb.com/careers/departments/sales",
+      "https://www.mongodb.com/company/careers/teams/information-technology",
+      "https://www.mongodb.com/company/careers/teams",
+      "https://www.mongodb.com/pt-br/company/careers/teams",
+      "https://www.mongodb.com/es/company/careers/teams",
+      "https://www.mongodb.com/ko-kr/company/careers/teams",
+      "https://www.mongodb.com/ja-jp/company/careers/teams",
+      "https://www.mongodb.com/it-it/company/careers/teams",
+      "https://www.mongodb.com/de-de/company/careers/teams"
+    ],
+    "status": "ownership_researched"
+  },
+  {
+    "company_id": "6de4c528-f60e-5a64-9b53-536f498a28b1",
+    "company": "Plaid",
+    "source": "greenhouse",
+    "lead": "plaid",
+    "candidate_url": "https://plaid.com/careers/",
+    "pages": [
+      {
+        "url": "https://plaid.com/careers/",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:31.540955+00:00",
+        "content_type": "text/html",
+        "bytes": 713881,
+        "outcome": "success",
+        "sha256": "adc1fdfa43a58a7e109f38bf9b709b7024d1997d141d736f719ae052d0e0e803",
+        "trail": [
+          {
+            "url": "https://plaid.com/careers/",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:31.540955+00:00",
+            "content_type": "text/html",
+            "bytes": 713881,
+            "outcome": "success",
+            "sha256": "adc1fdfa43a58a7e109f38bf9b709b7024d1997d141d736f719ae052d0e0e803"
+          }
+        ]
+      },
+      {
+        "url": "https://plaid.com/careers/openings/legal/commercial-counsel/",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:33.483729+00:00",
+        "content_type": "text/html",
+        "bytes": 138566,
+        "outcome": "success",
+        "sha256": "483e96d8f17cac67651ad05861189cd38ddd351d69a2c05d7444cb443a2371ac",
+        "trail": [
+          {
+            "url": "https://plaid.com/careers/openings/legal/commercial-counsel/",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:33.483729+00:00",
+            "content_type": "text/html",
+            "bytes": 138566,
+            "outcome": "success",
+            "sha256": "483e96d8f17cac67651ad05861189cd38ddd351d69a2c05d7444cb443a2371ac"
+          }
+        ]
+      },
+      {
+        "url": "https://plaid.com/careers/openings/talent/technical-sourcer/",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:35.310213+00:00",
+        "content_type": "text/html",
+        "bytes": 152769,
+        "outcome": "success",
+        "sha256": "830d4cc0ab48cb0320ddbdedee677da1ce24cccc68003168e1016513a55eb9cf",
+        "trail": [
+          {
+            "url": "https://plaid.com/careers/openings/talent/technical-sourcer/",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:35.310213+00:00",
+            "content_type": "text/html",
+            "bytes": 152769,
+            "outcome": "success",
+            "sha256": "830d4cc0ab48cb0320ddbdedee677da1ce24cccc68003168e1016513a55eb9cf"
+          }
+        ]
+      }
+    ],
+    "board_candidates": [
+      {
+        "source": "ashby",
+        "board_id": "plaid",
+        "evidence_page": "https://plaid.com/careers/openings/legal/commercial-counsel/",
+        "evidence": "https://jobs.ashbyhq.com/plaid/7c712529-b9dd-4208-8030-46d7cac383a6/application",
+        "kind": "official_link"
+      },
+      {
+        "source": "ashby",
+        "board_id": "plaid",
+        "evidence_page": "https://plaid.com/careers/openings/talent/technical-sourcer/",
+        "evidence": "https://jobs.ashbyhq.com/plaid/9ca3fb8f-70cc-4a0b-90d3-2918049a2beb/application",
+        "kind": "official_link"
+      }
+    ],
+    "career_links": [
+      "https://plaid.com/careers/",
+      "https://plaid.com/careers/openings/brand-marketing/san-francisco-hq/content-producer/",
+      "https://plaid.com/careers/openings/business-operations/london-office/business-operations/",
+      "https://plaid.com/careers/openings/business-operations/san-francisco-hq/strategic-initiatives/",
+      "https://plaid.com/careers/openings/commercial/commercial-lead-banking-and-wealth/",
+      "https://plaid.com/careers/openings/commercial/commercial-lead-enterprise/",
+      "https://plaid.com/careers/openings/communications/internal-communications/",
+      "https://plaid.com/careers/openings/communications/new-york-city-office/product-communications-manager/",
+      "https://plaid.com/careers/openings/creative/senior-art-director-campaigns/",
+      "https://plaid.com/careers/openings/creative/senior-brand-designer-systems/",
+      "https://plaid.com/careers/openings/customer-engineering-solutions/sales-engineer-banking-and-wealth/",
+      "https://plaid.com/careers/openings/customer-engineering-solutions/sales-engineer-public-sector/",
+      "https://plaid.com/careers/openings/customer-engineering-solutions/sales-engineer-regulated-industries/",
+      "https://plaid.com/careers/openings/customer-engineering-solutions/technical-account-manager-enterprise/",
+      "https://plaid.com/careers/openings/customer-engineering-solutions/technical-account-manager-partnerships/",
+      "https://plaid.com/careers/openings/data/data-science-manager-fraud/",
+      "https://plaid.com/careers/openings/data/economist-macro-economic-insights/",
+      "https://plaid.com/careers/openings/data/new-york-city-office/data-scientist-credit-retros/",
+      "https://plaid.com/careers/openings/data/new-york-city-office/machine-learning-engineer-income-insights/",
+      "https://plaid.com/careers/openings/data/new-york-city-office/manager-machine-learning-engineer-credit/",
+      "https://plaid.com/careers/openings/data/san-francisco-hq/senior-analytics-engineer/",
+      "https://plaid.com/careers/openings/data/senior-data-scientist-embedded-insights/",
+      "https://plaid.com/careers/openings/data/senior-machine-learning-engineer-embedded-insights/",
+      "https://plaid.com/careers/openings/data/senior-machine-learning-engineer-fraud/",
+      "https://plaid.com/careers/openings/data/staff-data-scientist-fraud/",
+      "https://plaid.com/careers/openings/data/staff-machine-learning-engineer-fraud/",
+      "https://plaid.com/careers/openings/data/staff-machine-learning-engineer-research-scientist-fraud/",
+      "https://plaid.com/careers/openings/engineering/engineering-manager-dashboard-foundations/",
+      "https://plaid.com/careers/openings/engineering/experienced-engineering-manager-payments/",
+      "https://plaid.com/careers/openings/engineering/integrations-operations-engineer/",
+      "https://plaid.com/careers/openings/engineering/new-york-city-office/engineering-manager-supply-traffic/",
+      "https://plaid.com/careers/openings/engineering/new-york-city-office/senior-infrastructure-engineer-network-infrastructure/",
+      "https://plaid.com/careers/openings/engineering/new-york-city-office/senior-software-engineer-backend-2/",
+      "https://plaid.com/careers/openings/engineering/new-york-city-office/senior-software-engineer-full-stack-2/",
+      "https://plaid.com/careers/openings/engineering/new-york-city-office/software-engineer-backend-2/",
+      "https://plaid.com/careers/openings/engineering/new-york-city-office/software-engineer-full-stack/",
+      "https://plaid.com/careers/openings/engineering/new-york-city-office/staff-software-engineer-credit-insights/",
+      "https://plaid.com/careers/openings/engineering/san-francisco-hq/engineering-manager-ai-applications/",
+      "https://plaid.com/careers/openings/engineering/san-francisco-hq/engineering-manager-consumer/",
+      "https://plaid.com/careers/openings/engineering/san-francisco-hq/senior-software-engineer-backend/"
+    ],
+    "status": "ownership_researched"
+  },
+  {
+    "company_id": "399d4806-99bd-5659-bf89-c7cc5509d57f",
+    "company": "PostHog",
+    "source": "ashby",
+    "lead": "posthog",
+    "candidate_url": "https://posthog.com/careers",
+    "pages": [
+      {
+        "url": "https://posthog.com/careers",
+        "status": 200,
+        "checked_at": "2026-12-07T20:59:54.841578+00:00",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 2182679,
+        "outcome": "success",
+        "sha256": "4f2f294f74d4004704f11a3c55adea9afbbc855ea78b49dfe798041020427feb",
+        "trail": [
+          {
+            "url": "https://posthog.com/careers",
+            "status": 200,
+            "checked_at": "2026-12-07T20:59:54.841578+00:00",
+            "content_type": "text/html; charset=utf-8",
+            "bytes": 2182679,
+            "outcome": "success",
+            "sha256": "4f2f294f74d4004704f11a3c55adea9afbbc855ea78b49dfe798041020427feb"
+          }
+        ]
+      },
+      {
+        "url": "https://posthog.com/careers/ai-research-engineer",
+        "status": 200,
+        "checked_at": "2026-12-07T20:59:56.139088+00:00",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 1506236,
+        "outcome": "success",
+        "sha256": "a7c0800843f047cee08021e1cfad8d1b6a433810a63ef0ff111a0ae58ccd9688",
+        "trail": [
+          {
+            "url": "https://posthog.com/careers/ai-research-engineer",
+            "status": 200,
+            "checked_at": "2026-12-07T20:59:56.139088+00:00",
+            "content_type": "text/html; charset=utf-8",
+            "bytes": 1506236,
+            "outcome": "success",
+            "sha256": "a7c0800843f047cee08021e1cfad8d1b6a433810a63ef0ff111a0ae58ccd9688"
+          }
+        ]
+      },
+      {
+        "url": "https://posthog.com/app-c05aa4fdfde2370175aa.js",
+        "status": 200,
+        "checked_at": "2026-12-07T21:07:28.224135+00:00",
+        "content_type": "application/javascript; charset=utf-8",
+        "bytes": 3970117,
+        "outcome": "success",
+        "sha256": "5c82e53e93cf9cd8b24261f955f802c629093926f5979f57ff5a6abfbfe564d1",
+        "trail": [
+          {
+            "url": "https://posthog.com/app-c05aa4fdfde2370175aa.js",
+            "status": 200,
+            "checked_at": "2026-12-07T21:07:28.224135+00:00",
+            "content_type": "application/javascript; charset=utf-8",
+            "bytes": 3970117,
+            "outcome": "success",
+            "sha256": "5c82e53e93cf9cd8b24261f955f802c629093926f5979f57ff5a6abfbfe564d1"
+          }
+        ]
+      }
+    ],
+    "board_candidates": [],
+    "career_links": [
+      "https://posthog.com/careers",
+      "https://posthog.com/careers/ai-research-engineer"
+    ],
+    "status": "ownership_researched"
+  },
+  {
+    "company_id": "5ad4709a-1e61-5a87-8c24-7537531b46f4",
+    "company": "Railway",
+    "source": "ashby",
+    "lead": "railway",
+    "candidate_url": "https://railway.com/careers",
+    "pages": [
+      {
+        "url": "https://railway.com/careers",
+        "status": 200,
+        "checked_at": "2026-12-07T20:59:55.793354+00:00",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 124008,
+        "outcome": "success",
+        "sha256": "111c6936ababd05a174b455d39f3a66bae1882dc53d9294be8e773f14c4a2973",
+        "trail": [
+          {
+            "url": "https://railway.com/careers",
+            "status": 200,
+            "checked_at": "2026-12-07T20:59:55.793354+00:00",
+            "content_type": "text/html; charset=utf-8",
+            "bytes": 124008,
+            "outcome": "success",
+            "sha256": "111c6936ababd05a174b455d39f3a66bae1882dc53d9294be8e773f14c4a2973"
+          }
+        ]
+      },
+      {
+        "url": "https://railway.com/careers/full-stack",
+        "status": 200,
+        "checked_at": "2026-12-07T20:59:57.987999+00:00",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 110692,
+        "outcome": "success",
+        "sha256": "87adffa4b967b53b925e32db1af1ed2508e57eae3ca5780fad1c9d5499e13769",
+        "trail": [
+          {
+            "url": "https://railway.com/careers/full-stack",
+            "status": 200,
+            "checked_at": "2026-12-07T20:59:57.987999+00:00",
+            "content_type": "text/html; charset=utf-8",
+            "bytes": 110692,
+            "outcome": "success",
+            "sha256": "87adffa4b967b53b925e32db1af1ed2508e57eae3ca5780fad1c9d5499e13769"
+          }
+        ]
+      },
+      {
+        "url": "https://railway.com/careers/dc-engineer",
+        "status": 200,
+        "checked_at": "2026-12-07T20:59:59.923306+00:00",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 106434,
+        "outcome": "success",
+        "sha256": "2515651de81b88b070a7906e226dea94e547eb501c9e3ce695a8bafec95b32f0",
+        "trail": [
+          {
+            "url": "https://railway.com/careers/dc-engineer",
+            "status": 200,
+            "checked_at": "2026-12-07T20:59:59.923306+00:00",
+            "content_type": "text/html; charset=utf-8",
+            "bytes": 106434,
+            "outcome": "success",
+            "sha256": "2515651de81b88b070a7906e226dea94e547eb501c9e3ce695a8bafec95b32f0"
+          }
+        ]
+      }
+    ],
+    "board_candidates": [],
+    "career_links": [
+      "https://railway.com/careers",
+      "https://railway.com/careers/infra-platform",
+      "https://railway.com/careers/platform-engineer-networking",
+      "https://railway.com/careers/platform-engineer-storage",
+      "https://railway.com/careers/platform-engineer-instrumentation",
+      "https://railway.com/careers/platform-engineer-orchestration",
+      "https://railway.com/careers/systems-engineer",
+      "https://railway.com/careers/dc-engineer",
+      "https://railway.com/careers/orchestration-baremetal",
+      "https://railway.com/careers/full-stack",
+      "https://railway.com/careers/scalability",
+      "https://railway.com/careers/developer-relations",
+      "https://railway.com/careers/product-marketer",
+      "https://railway.com/careers/senior-software-engineer-support",
+      "https://railway.com/careers/senior-customer-success-engineer",
+      "https://railway.com/careers/growth-marketer",
+      "https://railway.com/careers/account-executive-startups",
+      "https://railway.com/careers/Product-designer"
+    ],
+    "status": "ownership_researched"
+  },
+  {
+    "company_id": "c7107c60-987c-5621-aecf-7599bdfd59d5",
+    "company": "Render",
+    "source": "ashby",
+    "lead": "render",
+    "candidate_url": "https://render.com/careers",
+    "pages": [
+      {
+        "url": "https://render.com/careers",
+        "status": 200,
+        "checked_at": "2026-12-07T20:59:56.018211+00:00",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 1155964,
+        "outcome": "success",
+        "sha256": "c067ec21211cb89ac5854afd92f9f2261679bb31170c18096db9c7074317a661",
+        "trail": [
+          {
+            "url": "https://render.com/careers",
+            "status": 200,
+            "checked_at": "2026-12-07T20:59:56.018211+00:00",
+            "content_type": "text/html; charset=utf-8",
+            "bytes": 1155964,
+            "outcome": "success",
+            "sha256": "c067ec21211cb89ac5854afd92f9f2261679bb31170c18096db9c7074317a661"
+          }
+        ]
+      },
+      {
+        "url": "https://jobs.ashbyhq.com/render/31c30b8e-7e2a-49e8-ad7c-359201ee27b3",
+        "status": 200,
+        "checked_at": "2026-12-07T20:59:59.580853+00:00",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 57427,
+        "outcome": "success",
+        "sha256": "f362a8d689b90edf98a8b1c816bd32f369492a0dad62da21e35b4b5ec38d44a3",
+        "trail": [
+          {
+            "url": "https://jobs.ashbyhq.com/render/31c30b8e-7e2a-49e8-ad7c-359201ee27b3",
+            "status": 200,
+            "checked_at": "2026-12-07T20:59:59.580853+00:00",
+            "content_type": "text/html; charset=utf-8",
+            "bytes": 57427,
+            "outcome": "success",
+            "sha256": "f362a8d689b90edf98a8b1c816bd32f369492a0dad62da21e35b4b5ec38d44a3"
+          }
+        ]
+      },
+      {
+        "url": "https://jobs.ashbyhq.com/render/f26084f3-992a-4fd3-8065-40cd51a8688f",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:00.852403+00:00",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 63978,
+        "outcome": "success",
+        "sha256": "826ca03d132339179ba0fd5fb6942a20aac557453e7ac45eef42c8780f56d23a",
+        "trail": [
+          {
+            "url": "https://jobs.ashbyhq.com/render/f26084f3-992a-4fd3-8065-40cd51a8688f",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:00.852403+00:00",
+            "content_type": "text/html; charset=utf-8",
+            "bytes": 63978,
+            "outcome": "success",
+            "sha256": "826ca03d132339179ba0fd5fb6942a20aac557453e7ac45eef42c8780f56d23a"
+          }
+        ]
+      }
+    ],
+    "board_candidates": [
+      {
+        "source": "ashby",
+        "board_id": "render",
+        "evidence_page": "https://render.com/careers",
+        "evidence": "https://jobs.ashbyhq.com/render/daf35ac8-551d-48ec-95f4-e692bdb73892/application",
+        "kind": "official_link"
+      },
+      {
+        "source": "ashby",
+        "board_id": "render",
+        "evidence_page": "https://jobs.ashbyhq.com/render/31c30b8e-7e2a-49e8-ad7c-359201ee27b3",
+        "evidence": "https://jobs.ashbyhq.com/render/31c30b8e-7e2a-49e8-ad7c-359201ee27b3",
+        "kind": "official_link"
+      },
+      {
+        "source": "ashby",
+        "board_id": "render",
+        "evidence_page": "https://jobs.ashbyhq.com/render/f26084f3-992a-4fd3-8065-40cd51a8688f",
+        "evidence": "https://jobs.ashbyhq.com/render/f26084f3-992a-4fd3-8065-40cd51a8688f",
+        "kind": "official_link"
+      }
+    ],
+    "career_links": [
+      "https://render.com/docs/background-workers",
+      "https://render.com/docs/cronjobs",
+      "https://render.com/careers",
+      "https://jobs.ashbyhq.com/render/31c30b8e-7e2a-49e8-ad7c-359201ee27b3",
+      "https://jobs.ashbyhq.com/render/f26084f3-992a-4fd3-8065-40cd51a8688f",
+      "https://jobs.ashbyhq.com/render/e1f2d6a2-b9e2-4f16-b863-3ca228c83e75",
+      "https://jobs.ashbyhq.com/render/f1ed029b-9119-4c3d-bd3c-2ce0b9717ee8",
+      "https://jobs.ashbyhq.com/render/73a4d651-dd12-4c12-a695-36593041be63",
+      "https://jobs.ashbyhq.com/render/40378b18-ad46-4040-9514-121ec5eb047f",
+      "https://jobs.ashbyhq.com/render/f4883b3d-ada1-4859-931b-61881f7f9c00",
+      "https://jobs.ashbyhq.com/render/8f22a06f-9ea3-4c71-a52a-e0ea2282769f",
+      "https://jobs.ashbyhq.com/render/f1340905-8a0b-459b-8047-6f678cb78ff2",
+      "https://jobs.ashbyhq.com/render/8815f772-6895-4383-a9e5-6c7bdc2bf141",
+      "https://jobs.ashbyhq.com/render/9c7e862a-c9fe-48a8-aaf8-26f8e25c66f5",
+      "https://jobs.ashbyhq.com/render/73de6dd2-1c55-4061-ae71-275e6dead00d",
+      "https://jobs.ashbyhq.com/render/a22230e6-803d-4e2e-82f8-ff5f500cdc3d",
+      "https://jobs.ashbyhq.com/render/af5b6699-2e4a-47de-99f7-664baa738190",
+      "https://jobs.ashbyhq.com/render/a3f88090-5e37-43a7-b392-04b02056db6d",
+      "https://jobs.ashbyhq.com/render/06377f8a-a255-412a-8032-18ace1d005a5",
+      "https://jobs.ashbyhq.com/render/88cb74a4-bc28-40b1-b792-d3041e3e17d3",
+      "https://jobs.ashbyhq.com/render/566c3a20-bfc3-4ba0-a6f4-d378e05a5525",
+      "https://jobs.ashbyhq.com/render/c7d896f2-20a9-4b44-9f7d-13929a0fe453",
+      "https://jobs.ashbyhq.com/render/226a1b3b-5937-4880-817b-4beb1f72ecc6",
+      "https://jobs.ashbyhq.com/render/cbc4cf2e-9263-4ca5-a033-427d3aae82b3",
+      "https://jobs.ashbyhq.com/render/b011a0c1-eed8-4afd-ab8b-3b4f974df199",
+      "https://jobs.ashbyhq.com/render/a08513c2-b39d-45d6-9194-348d38035f55",
+      "https://jobs.ashbyhq.com/render/68a1d88b-6cc4-4303-b2c6-5405a22bb48b",
+      "https://jobs.ashbyhq.com/render/8685ba32-883a-42e5-b98b-f3c51a77bceb",
+      "https://jobs.ashbyhq.com/render/d5ee6a37-085c-47c8-8149-692633254cab",
+      "https://jobs.ashbyhq.com/render/90f76393-78e9-4b15-989a-c300395838b9",
+      "https://jobs.ashbyhq.com/render/5498e2c2-44d7-4a4b-9bb9-20c0eca92440",
+      "https://jobs.ashbyhq.com/render/5e1edcfd-9bc7-4d87-a393-f213e47a9431",
+      "https://jobs.ashbyhq.com/render/503569c8-f629-44fa-9d69-72e2c6c532f1",
+      "https://jobs.ashbyhq.com/render/daf35ac8-551d-48ec-95f4-e692bdb73892",
+      "https://jobs.ashbyhq.com/render/59234af4-4139-443d-9924-f39a7e39210d",
+      "https://jobs.ashbyhq.com/render/d4a81805-6943-4017-99c5-765f1f8fc701",
+      "https://jobs.ashbyhq.com/render/e95722d4-2c08-42d7-840c-3f718cb515fd",
+      "https://jobs.ashbyhq.com/render/0ed7bac4-72f1-4d73-ab0c-e231af4ec06e",
+      "https://jobs.ashbyhq.com/render/d0860ea9-fdbd-4a66-82bc-1d75228cf594",
+      "https://jobs.ashbyhq.com/render/5a36070b-69a7-49c4-a955-8d4447b7d7b4"
+    ],
+    "status": "ownership_researched"
+  },
+  {
+    "company_id": "25589780-2ae3-5bdd-97c6-8036eaeb0b22",
+    "company": "Robinhood",
+    "source": "greenhouse",
+    "lead": "robinhood",
+    "candidate_url": "https://careers.robinhood.com/",
+    "pages": [
+      {
+        "url": "https://careers.robinhood.com/",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:34.540126+00:00",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 181795,
+        "outcome": "success",
+        "sha256": "0b90132cb4f50e4c3338f9a1ffc4725639cdb44a44797d02fa8f2dd89c3152c4",
+        "trail": [
+          {
+            "url": "https://careers.robinhood.com/",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:34.540126+00:00",
+            "content_type": "text/html; charset=utf-8",
+            "bytes": 181795,
+            "outcome": "success",
+            "sha256": "0b90132cb4f50e4c3338f9a1ffc4725639cdb44a44797d02fa8f2dd89c3152c4"
+          }
+        ]
+      },
+      {
+        "url": "https://robinhood.com/us/en/careers/blog/",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:37.365422+00:00",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 269211,
+        "outcome": "success",
+        "sha256": "87773db146efe53bd6922e852db989ea6be34e8d3f705535b3d434999641b659",
+        "trail": [
+          {
+            "url": "https://robinhood.com/us/en/careers/blog/",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:37.365422+00:00",
+            "content_type": "text/html; charset=utf-8",
+            "bytes": 269211,
+            "outcome": "success",
+            "sha256": "87773db146efe53bd6922e852db989ea6be34e8d3f705535b3d434999641b659"
+          }
+        ]
+      },
+      {
+        "url": "https://robinhood.com/us/en/careers/early-talent/",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:39.264175+00:00",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 227784,
+        "outcome": "success",
+        "sha256": "e1318e22e91ae8ff5205e3a88f5fe8487518deebd27bb046c9d8f76be0879b62",
+        "trail": [
+          {
+            "url": "https://robinhood.com/us/en/careers/early-talent/",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:39.264175+00:00",
+            "content_type": "text/html; charset=utf-8",
+            "bytes": 227784,
+            "outcome": "success",
+            "sha256": "e1318e22e91ae8ff5205e3a88f5fe8487518deebd27bb046c9d8f76be0879b62"
+          }
+        ]
+      }
+    ],
+    "board_candidates": [
+      {
+        "source": "greenhouse",
+        "board_id": "robinhood",
+        "evidence_page": "https://careers.robinhood.com/",
+        "evidence": "https://api.greenhouse.io/v1/boards/robinhood/offices",
+        "kind": "published_public_api_reference"
+      },
+      {
+        "source": "greenhouse",
+        "board_id": "sherwoodmedia",
+        "evidence_page": "https://careers.robinhood.com/",
+        "evidence": "https://api.greenhouse.io/v1/boards/sherwoodmedia/offices",
+        "kind": "published_public_api_reference"
+      }
+    ],
+    "career_links": [
+      "https://careers.robinhood.com/applicantprivacypolicy/",
+      "https://careers.robinhood.com/",
+      "https://robinhood.com/us/en/careers/early-talent/",
+      "https://robinhood.com/us/en/careers/blog/",
+      "https://careers.robinhood.com/robinhoodcanadaaccessibilitystandardspolicy",
+      "https://careers.robinhood.com/applicantprivacypolicy",
+      "https://robinhood.com/us/en/careers/blog/category/early-talent",
+      "https://robinhood.com/us/en/careers/blog/category/work-with-us",
+      "https://robinhood.com/us/en/careers/blog/category/community",
+      "https://robinhood.com/us/en/careers/blog/category/how-we-build",
+      "https://careers.robinhood.com",
+      "https://robinhood.com/us/en/careers/tech-blog/"
+    ],
+    "status": "ownership_researched"
+  },
+  {
+    "company_id": "815fa000-d82b-538b-b4b6-0c32909017be",
+    "company": "Rubrik",
+    "source": "greenhouse",
+    "lead": "rubrik",
+    "candidate_url": "https://www.rubrik.com/company/careers",
+    "pages": [
+      {
+        "url": "https://www.rubrik.com/company/careers",
+        "outcome": "robots_restricted_or_unavailable",
+        "robots_url": "https://www.rubrik.com/robots.txt",
+        "robots_status": 403,
+        "trail": [
+          {
+            "url": "https://www.rubrik.com/company/careers",
+            "outcome": "robots_restricted_or_unavailable",
+            "robots_url": "https://www.rubrik.com/robots.txt",
+            "robots_status": 403
+          }
+        ]
+      }
+    ],
+    "board_candidates": [],
+    "career_links": [],
+    "status": "ownership_researched"
+  },
+  {
+    "company_id": "507cc701-960e-57ca-a39c-6fcd21642508",
+    "company": "Sarvam AI",
+    "source": "ashby",
+    "lead": "sarvam",
+    "status": "already_verified",
+    "verified_boards": [
+      {
+        "source": "ashby",
+        "board_id": "sarvam",
+        "careers_url": "https://www.sarvam.ai/careers",
+        "verification_status": "verified",
+        "evidence": "Official ownership: https://jobs.ashbyhq.com/sarvam/a0ccec8b-c0da-4394-b29c-f4a98c4e514d/application; published at https://www.sarvam.ai/careers; origin https://www.sarvam.ai/careers. Public endpoint and application verified at 2026-12-07T13:11:55.963594+00:00.",
+        "verified_at": "2026-12-07T13:11:55.963594+00:00",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "company_id": "f5283dd4-8723-59ff-beab-3562203850f5",
+    "company": "Snowflake",
+    "source": "ashby",
+    "lead": "snowflake",
+    "candidate_url": "https://careers.snowflake.com/us/en",
+    "pages": [
+      {
+        "url": "https://careers.snowflake.com/us/en",
+        "status": 200,
+        "checked_at": "2026-12-07T20:59:56.714252+00:00",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 127247,
+        "outcome": "success",
+        "sha256": "803273aa45e1743f171ddc1cd5efa16e9f04b0eaefc0f8e27c278074cc937e29",
+        "trail": [
+          {
+            "url": "https://careers.snowflake.com/us/en",
+            "status": 200,
+            "checked_at": "2026-12-07T20:59:56.714252+00:00",
+            "content_type": "text/html; charset=UTF-8",
+            "bytes": 127247,
+            "outcome": "success",
+            "sha256": "803273aa45e1743f171ddc1cd5efa16e9f04b0eaefc0f8e27c278074cc937e29"
+          }
+        ]
+      },
+      {
+        "url": "https://careers.snowflake.com/us/en",
+        "status": 200,
+        "checked_at": "2026-12-07T20:59:59.707078+00:00",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 127247,
+        "outcome": "success",
+        "sha256": "803273aa45e1743f171ddc1cd5efa16e9f04b0eaefc0f8e27c278074cc937e29",
+        "trail": [
+          {
+            "url": "https://careers.snowflake.com/",
+            "status": 303,
+            "checked_at": "2026-12-07T20:59:57.988822+00:00",
+            "content_type": "",
+            "outcome": "redirect",
+            "redirect": "https://careers.snowflake.com/us/en"
+          },
+          {
+            "url": "https://careers.snowflake.com/us/en",
+            "status": 200,
+            "checked_at": "2026-12-07T20:59:59.707078+00:00",
+            "content_type": "text/html; charset=UTF-8",
+            "bytes": 127247,
+            "outcome": "success",
+            "sha256": "803273aa45e1743f171ddc1cd5efa16e9f04b0eaefc0f8e27c278074cc937e29"
+          }
+        ]
+      },
+      {
+        "url": "https://careers.snowflake.com/us/en/builtby",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:01.379508+00:00",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 293214,
+        "outcome": "success",
+        "sha256": "5824abf58aafdd74b5e3075ebc03312f0f182181277d9b710969c1da280968df",
+        "trail": [
+          {
+            "url": "https://careers.snowflake.com/us/en/builtby",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:01.379508+00:00",
+            "content_type": "text/html; charset=UTF-8",
+            "bytes": 293214,
+            "outcome": "success",
+            "sha256": "5824abf58aafdd74b5e3075ebc03312f0f182181277d9b710969c1da280968df"
+          }
+        ]
+      }
+    ],
+    "board_candidates": [],
+    "career_links": [
+      "https://careers.snowflake.com/us/search-results",
+      "https://careers.snowflake.com/us/en/search-results",
+      "https://careers.snowflake.com/us/en/university",
+      "https://careers.snowflake.com/us/en/builtby",
+      "https://careers.snowflake.com/us/en/snowflake-life",
+      "https://careers.snowflake.com/us/en/gethired",
+      "https://careers.snowflake.com/us/en/benefits",
+      "https://careers.snowflake.com/us/en/jointalentcommunity",
+      "https://careers.snowflake.com/",
+      "https://careers.snowflake.com/us/en/c/engineering-jobs",
+      "https://careers.snowflake.com/us/en/blogarticle/building-cortex-infrastructure-the-backbone-of-genai",
+      "https://careers.snowflake.com/us/en/blogarticle/from-intern-to-engineer-how-i-upgraded-native-apps-and-my-career",
+      "https://careers.snowflake.com/us/en/blogarticle/behind-the-code-meet-the-software-engineer-behind-holistic-join-decisions",
+      "https://careers.snowflake.com/us/en/ai-ml-engineering",
+      "https://careers.snowflake.com/us/en/application-experiences",
+      "https://careers.snowflake.com/us/en/database-engineering",
+      "https://careers.snowflake.com/us/en/snowflake-horizon",
+      "https://careers.snowflake.com/us/en/menlo-park",
+      "https://careers.snowflake.com/us/en/bellevue",
+      "https://careers.snowflake.com/us/en/toronto-canada",
+      "https://careers.snowflake.com/us/en/berlin-germany",
+      "https://careers.snowflake.com/us/en/warsaw-poland",
+      "https://careers.snowflake.com/us/en/san-jose-costa-rica"
+    ],
+    "status": "ownership_researched"
+  },
+  {
+    "company_id": "be596357-81f3-59b8-9a23-937f7e09fc20",
+    "company": "Stripe",
+    "source": "greenhouse",
+    "lead": "stripe",
+    "candidate_url": "https://stripe.com/careers/search",
+    "pages": [
+      {
+        "url": "https://stripe.com/careers/search",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:36.586803+00:00",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 382259,
+        "outcome": "success",
+        "sha256": "150afdacd9241c195c33d1ed988ef54c2c5ce3459e6c8708dd6477663451cc6d",
+        "trail": [
+          {
+            "url": "https://stripe.com/careers/search",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:36.586803+00:00",
+            "content_type": "text/html; charset=utf-8",
+            "bytes": 382259,
+            "outcome": "success",
+            "sha256": "150afdacd9241c195c33d1ed988ef54c2c5ce3459e6c8708dd6477663451cc6d"
+          }
+        ]
+      },
+      {
+        "url": "https://stripe.com/in/careers",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:39.550722+00:00",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 363750,
+        "outcome": "success",
+        "sha256": "abfa44fab54d14d52e98b8bf51c0c5af2f6975c2572fe14ae3fc1b57df3bc4ac",
+        "trail": [
+          {
+            "url": "https://stripe.com/careers",
+            "status": 307,
+            "checked_at": "2026-12-07T21:00:38.161410+00:00",
+            "content_type": "text/html; charset=utf-8",
+            "outcome": "redirect",
+            "redirect": "https://stripe.com/in/careers"
+          },
+          {
+            "url": "https://stripe.com/in/careers",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:39.550722+00:00",
+            "content_type": "text/html; charset=utf-8",
+            "bytes": 363750,
+            "outcome": "success",
+            "sha256": "abfa44fab54d14d52e98b8bf51c0c5af2f6975c2572fe14ae3fc1b57df3bc4ac"
+          }
+        ]
+      },
+      {
+        "url": "https://stripe.com/in/careers/compatibility",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:42.441425+00:00",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 254922,
+        "outcome": "success",
+        "sha256": "51528b4c72e514f5ab94d0ceeac83dcd3ba3ed912f8d9d3a0537f89777c980f6",
+        "trail": [
+          {
+            "url": "https://stripe.com/careers/compatibility",
+            "status": 307,
+            "checked_at": "2026-12-07T21:00:41.046683+00:00",
+            "content_type": "text/html; charset=utf-8",
+            "outcome": "redirect",
+            "redirect": "https://stripe.com/in/careers/compatibility"
+          },
+          {
+            "url": "https://stripe.com/in/careers/compatibility",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:42.441425+00:00",
+            "content_type": "text/html; charset=utf-8",
+            "bytes": 254922,
+            "outcome": "success",
+            "sha256": "51528b4c72e514f5ab94d0ceeac83dcd3ba3ed912f8d9d3a0537f89777c980f6"
+          }
+        ]
+      }
+    ],
+    "board_candidates": [],
+    "career_links": [
+      "https://stripe.com/careers",
+      "https://stripe.com/careers/compatibility",
+      "https://stripe.com/careers/emerging-talent",
+      "https://stripe.com/careers/search",
+      "https://stripe.com/careers/listing/ai-engineer/8144196",
+      "https://stripe.com/careers/listing/ai-solutions-program-manager-finance/8404118",
+      "https://stripe.com/careers/listing/ai-transformation-lead-marketing/8287910",
+      "https://stripe.com/careers/listing/amer-data-analyst-sales-strategy-and-operations/8354566",
+      "https://stripe.com/careers/listing/ar-analyst/8247127",
+      "https://stripe.com/careers/listing/account-executive-commercial-grower-japan/8345653",
+      "https://stripe.com/careers/listing/account-executive-smb-grower-japan/8345657",
+      "https://stripe.com/in/careers",
+      "https://stripe.com/in/careers/compatibility",
+      "https://stripe.com/in/careers/emerging-talent",
+      "https://stripe.com/in/careers/search"
+    ],
+    "status": "ownership_researched"
+  },
+  {
+    "company_id": "470d9ae4-4ae7-559e-96c1-2d76595afd99",
+    "company": "Supabase",
+    "source": "ashby",
+    "lead": "supabase",
+    "status": "already_verified",
+    "verified_boards": [
+      {
+        "source": "ashby",
+        "board_id": "supabase",
+        "careers_url": "https://supabase.com/careers",
+        "verification_status": "verified",
+        "evidence": "Official ownership: https://jobs.ashbyhq.com/supabase/1dfafad5-e177-4d31-bc94-e8b6d0a7a046/application; published at https://supabase.com/careers; origin https://supabase.com/careers. Public endpoint and application verified at 2026-12-07T13:12:15.029830+00:00.",
+        "verified_at": "2026-12-07T13:12:15.029830+00:00",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "company_id": "dfb91b8a-a655-5bed-bcfa-d340236d1fcc",
+    "company": "Temporal",
+    "source": "ashby",
+    "lead": "temporal",
+    "candidate_url": "https://temporal.io/careers",
+    "pages": [
+      {
+        "url": "https://temporal.io/careers",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:02.229520+00:00",
+        "content_type": "text/html",
+        "bytes": 570730,
+        "outcome": "success",
+        "sha256": "369abc545c38eefbc09a193dac896ca8f28a2d5d4d38b16194c86a4a8f51c4bd",
+        "trail": [
+          {
+            "url": "https://temporal.io/careers",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:02.229520+00:00",
+            "content_type": "text/html",
+            "bytes": 570730,
+            "outcome": "success",
+            "sha256": "369abc545c38eefbc09a193dac896ca8f28a2d5d4d38b16194c86a4a8f51c4bd"
+          }
+        ]
+      },
+      {
+        "url": "https://temporal.io/careers/d8ce9e41-bd0f-498f-b81b-20d6dcc2d9e1",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:07.315889+00:00",
+        "content_type": "text/html",
+        "bytes": 115798,
+        "outcome": "success",
+        "sha256": "73d1e4104789b2cfec05af9c0dbcaf78b0f333b17eafcfc1a1aea4957cfd3e32",
+        "trail": [
+          {
+            "url": "https://temporal.io/careers/d8ce9e41-bd0f-498f-b81b-20d6dcc2d9e1",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:07.315889+00:00",
+            "content_type": "text/html",
+            "bytes": 115798,
+            "outcome": "success",
+            "sha256": "73d1e4104789b2cfec05af9c0dbcaf78b0f333b17eafcfc1a1aea4957cfd3e32"
+          }
+        ]
+      },
+      {
+        "url": "https://temporal.io/careers/30600762-62fe-4ffb-9b6e-98f145329ea3",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:18.958137+00:00",
+        "content_type": "text/html",
+        "bytes": 122592,
+        "outcome": "success",
+        "sha256": "d8d63b5279788965904340ff54d1ab015279356c473d0c8e1b713f56a42db307",
+        "trail": [
+          {
+            "url": "https://temporal.io/careers/30600762-62fe-4ffb-9b6e-98f145329ea3",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:18.958137+00:00",
+            "content_type": "text/html",
+            "bytes": 122592,
+            "outcome": "success",
+            "sha256": "d8d63b5279788965904340ff54d1ab015279356c473d0c8e1b713f56a42db307"
+          }
+        ]
+      }
+    ],
+    "board_candidates": [
+      {
+        "source": "ashby",
+        "board_id": "temporal",
+        "evidence_page": "https://temporal.io/careers/d8ce9e41-bd0f-498f-b81b-20d6dcc2d9e1",
+        "evidence": "https://jobs.ashbyhq.com/temporal/d8ce9e41-bd0f-498f-b81b-20d6dcc2d9e1/application",
+        "kind": "official_link"
+      },
+      {
+        "source": "ashby",
+        "board_id": "temporal",
+        "evidence_page": "https://temporal.io/careers/30600762-62fe-4ffb-9b6e-98f145329ea3",
+        "evidence": "https://jobs.ashbyhq.com/temporal/30600762-62fe-4ffb-9b6e-98f145329ea3/application",
+        "kind": "official_link"
+      }
+    ],
+    "career_links": [
+      "https://temporal.io/careers",
+      "https://temporal.io/careers/d8ce9e41-bd0f-498f-b81b-20d6dcc2d9e1",
+      "https://temporal.io/careers/30600762-62fe-4ffb-9b6e-98f145329ea3",
+      "https://temporal.io/careers/848e27dc-9f47-40ea-8608-172885a8a1d9",
+      "https://temporal.io/careers/b734b636-e3fc-45ac-8eb9-e34d7d4812ad",
+      "https://temporal.io/careers/26508751-fe5e-41f3-b7a6-2b3612703f26",
+      "https://temporal.io/careers/2a3ce02e-d4db-4798-ba15-3ea6f6bc951e",
+      "https://temporal.io/careers/01e59346-2cf2-4123-8df1-c8a486eced72",
+      "https://temporal.io/careers/7592248c-719a-485c-a1a9-9285f99ed56b",
+      "https://temporal.io/careers/5d4ee2f8-8ff0-4271-9292-c78df24735aa",
+      "https://temporal.io/careers/73279908-77f8-4488-8151-4c40f49a230d",
+      "https://temporal.io/careers/1e86eefd-0918-474c-b41d-039a3179b55a",
+      "https://temporal.io/careers/cf6a0473-3609-4509-aa72-1d7cfae3d3f3",
+      "https://temporal.io/careers/58be355a-2a80-427f-9e70-e9233cabdc80",
+      "https://temporal.io/careers/0f368e95-bd64-45ab-b72d-2e77d469cc0e",
+      "https://temporal.io/careers/255057fe-6618-4d6a-8b80-090ce34b7228",
+      "https://temporal.io/careers/db6c81bf-1af3-4792-9473-1a8ee4518a06",
+      "https://temporal.io/careers/de4ea341-0921-4ab0-878e-bf936021118d",
+      "https://temporal.io/careers/d9b9d44f-0a87-4237-b101-360052373643",
+      "https://temporal.io/careers/0b03268c-92ba-4092-9eec-05eb16e41b95",
+      "https://temporal.io/careers/c07bba44-5506-4b5b-a0e0-5367a18afe29",
+      "https://temporal.io/careers/4fb93fe2-4784-4ef9-89bd-eee7d737b2dc",
+      "https://temporal.io/careers/9fdeb012-fe33-4ef7-8ea3-6e76b0ebfdd4",
+      "https://temporal.io/careers/2826eeb7-ea72-4115-914a-73bf7bd98142",
+      "https://temporal.io/careers/251c4fdd-8bcc-4950-a814-4eff377592a8",
+      "https://temporal.io/careers/6b4e4186-d480-4e8d-8897-c068b7240d82",
+      "https://temporal.io/careers/fe3c3ac8-fa60-421c-a58f-97337480605b",
+      "https://temporal.io/careers/8d36eacb-61cf-466d-ba9a-d5849d3312eb",
+      "https://temporal.io/careers/2ebca428-89c2-4cd9-9b30-92bb6d20ad45",
+      "https://temporal.io/careers/7a8a7ed9-b569-450a-a649-a80db834a8f3",
+      "https://temporal.io/careers/e036fe33-9540-4c4c-b519-e33181eab2fd",
+      "https://temporal.io/careers/5858d6cf-1445-4a03-b057-a9c8526f6d48",
+      "https://temporal.io/careers/1de07f39-3c58-4303-bd38-8759baf64750",
+      "https://temporal.io/careers/5a07f642-b790-4511-b637-2e81e16399aa",
+      "https://temporal.io/careers/a476712a-932c-480b-96c5-30fa321a73c2",
+      "https://temporal.io/careers/db430f3d-9bfb-4475-b1e2-b91dd65000c0",
+      "https://temporal.io/careers/e58534db-58ed-47c4-8467-ed2d7913e6ac",
+      "https://temporal.io/careers/df242664-5e3f-464b-9b30-b21fcf733f0b",
+      "https://temporal.io/careers/a14600ad-20a5-4403-bb3c-021d1bf6f609",
+      "https://temporal.io/careers/48072bf7-9536-4fc6-903a-706cc15be276"
+    ],
+    "status": "ownership_researched"
+  },
+  {
+    "company_id": "5b7bf49b-0d12-55f0-b55a-461a73726e6b",
+    "company": "Twilio",
+    "source": "greenhouse",
+    "lead": "twilio",
+    "candidate_url": "https://www.twilio.com/en-us/company/jobs",
+    "pages": [
+      {
+        "url": "https://jobs.twilio.com",
+        "outcome": "robots_restricted_or_unavailable",
+        "robots_url": "https://jobs.twilio.com/robots.txt",
+        "robots_status": 200,
+        "trail": [
+          {
+            "url": "https://www.twilio.com/en-us/company/jobs",
+            "status": 301,
+            "checked_at": "2026-12-07T21:00:38.594772+00:00",
+            "content_type": "text/html; charset=iso-8859-1",
+            "outcome": "redirect",
+            "redirect": "https://jobs.twilio.com"
+          },
+          {
+            "url": "https://jobs.twilio.com",
+            "outcome": "robots_restricted_or_unavailable",
+            "robots_url": "https://jobs.twilio.com/robots.txt",
+            "robots_status": 200
+          }
+        ]
+      }
+    ],
+    "board_candidates": [],
+    "career_links": [],
+    "status": "ownership_researched"
+  },
+  {
+    "company_id": "066f3e7d-2c94-5c98-a4b3-548f4fcda78e",
+    "company": "WorkOS",
+    "source": "ashby",
+    "lead": "workos",
+    "candidate_url": "https://workos.com/careers",
+    "pages": [
+      {
+        "url": "https://workos.com/careers",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:03.058230+00:00",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 162800,
+        "outcome": "success",
+        "sha256": "6f3ee31f7a89d2ae55f1dc58ff6e5500c98471bd47e479ef1516be1dde733f59",
+        "trail": [
+          {
+            "url": "https://workos.com/careers",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:03.058230+00:00",
+            "content_type": "text/html; charset=utf-8",
+            "bytes": 162800,
+            "outcome": "success",
+            "sha256": "6f3ee31f7a89d2ae55f1dc58ff6e5500c98471bd47e479ef1516be1dde733f59"
+          }
+        ]
+      },
+      {
+        "url": "https://jobs.ashbyhq.com/workos/7514f6d4-4408-484b-90f7-450b2deeccee",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:04.597574+00:00",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 46035,
+        "outcome": "success",
+        "sha256": "f5befb771e0eae7b03014ecd8d15efa441596eac8e9a7fcfdc90c737647f423a",
+        "trail": [
+          {
+            "url": "https://jobs.ashbyhq.com/workos/7514f6d4-4408-484b-90f7-450b2deeccee",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:04.597574+00:00",
+            "content_type": "text/html; charset=utf-8",
+            "bytes": 46035,
+            "outcome": "success",
+            "sha256": "f5befb771e0eae7b03014ecd8d15efa441596eac8e9a7fcfdc90c737647f423a"
+          }
+        ]
+      },
+      {
+        "url": "https://jobs.ashbyhq.com/workos/5e650527-d8dd-413a-9cfb-d7d68143274b",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:06.116405+00:00",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 50193,
+        "outcome": "success",
+        "sha256": "4130a153b3572aed3e15a07beff003b32a5348e20054c8cc52bcf6b67a326879",
+        "trail": [
+          {
+            "url": "https://jobs.ashbyhq.com/workos/5e650527-d8dd-413a-9cfb-d7d68143274b",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:06.116405+00:00",
+            "content_type": "text/html; charset=utf-8",
+            "bytes": 50193,
+            "outcome": "success",
+            "sha256": "4130a153b3572aed3e15a07beff003b32a5348e20054c8cc52bcf6b67a326879"
+          }
+        ]
+      }
+    ],
+    "board_candidates": [
+      {
+        "source": "ashby",
+        "board_id": "workos",
+        "evidence_page": "https://workos.com/careers",
+        "evidence": "https://jobs.ashbyhq.com/workos/6b10b885-395d-458f-9739-ff04f7a0d15e",
+        "kind": "official_link"
+      },
+      {
+        "source": "ashby",
+        "board_id": "workos",
+        "evidence_page": "https://jobs.ashbyhq.com/workos/7514f6d4-4408-484b-90f7-450b2deeccee",
+        "evidence": "https://jobs.ashbyhq.com/workos/7514f6d4-4408-484b-90f7-450b2deeccee",
+        "kind": "official_link"
+      },
+      {
+        "source": "ashby",
+        "board_id": "workos",
+        "evidence_page": "https://jobs.ashbyhq.com/workos/5e650527-d8dd-413a-9cfb-d7d68143274b",
+        "evidence": "https://jobs.ashbyhq.com/workos/5e650527-d8dd-413a-9cfb-d7d68143274b",
+        "kind": "official_link"
+      }
+    ],
+    "career_links": [
+      "https://workos.com/careers",
+      "https://jobs.ashbyhq.com/workos/7514f6d4-4408-484b-90f7-450b2deeccee",
+      "https://jobs.ashbyhq.com/workos/5e650527-d8dd-413a-9cfb-d7d68143274b",
+      "https://jobs.ashbyhq.com/workos/b6c03b24-b4ee-4ee3-ac62-5e5718c502d4",
+      "https://jobs.ashbyhq.com/workos/96a03aa5-c2da-4f10-a0d1-951160188f9b",
+      "https://jobs.ashbyhq.com/workos/e3e9f8a1-cf9f-4a14-b8ad-10a8d448a663",
+      "https://jobs.ashbyhq.com/workos/cff5a16f-fd1c-4b64-9b66-8a8321122375",
+      "https://jobs.ashbyhq.com/workos/d76843a8-2a45-444a-b187-3336b45a7934",
+      "https://jobs.ashbyhq.com/workos/639bcb50-f1dd-4756-aa45-ce176494b4b1",
+      "https://jobs.ashbyhq.com/workos/8317f6f4-3d85-4a9f-bec3-753e4b646fc2",
+      "https://jobs.ashbyhq.com/workos/efb9c3ce-a405-423f-8dc0-efa8064c0fea",
+      "https://jobs.ashbyhq.com/workos/1269a212-2b49-4e99-a379-fc47f1d76e46",
+      "https://jobs.ashbyhq.com/workos/10d184bd-7b94-4205-8dc5-d3e3ede9bdc2",
+      "https://jobs.ashbyhq.com/workos/31b8c9a3-149c-491f-8bec-cbb5f18d575b",
+      "https://jobs.ashbyhq.com/workos/ffba59a1-cead-4231-bd2d-a24649c6a3b9",
+      "https://jobs.ashbyhq.com/workos/07a7d732-ac5d-4aab-b4bf-ee89951660c2",
+      "https://jobs.ashbyhq.com/workos/5550ddd5-c3eb-459a-aa4d-8b1216346d88",
+      "https://jobs.ashbyhq.com/workos/257e30d0-eaa3-4ce1-a47d-2b2c4f65cf1a",
+      "https://jobs.ashbyhq.com/workos/821bcec6-7149-47fb-93a4-49cee4aaae74",
+      "https://jobs.ashbyhq.com/workos/0b8ebc20-37a2-484a-9220-ce1679764b08",
+      "https://jobs.ashbyhq.com/workos/bb4e927b-5bbd-4704-954d-5b716c3ff1f3",
+      "https://jobs.ashbyhq.com/workos/990c41b1-e3c3-4a75-83c2-ca916899c110",
+      "https://jobs.ashbyhq.com/workos/70cedfd9-1ed8-4e4e-bc6a-9f0bbcc4756d",
+      "https://jobs.ashbyhq.com/workos/dc23fd7b-ee4c-4e6a-959a-209b2eab8b17",
+      "https://jobs.ashbyhq.com/workos/40b1102c-4bc2-4aa0-a558-d64bab7e0b6d",
+      "https://jobs.ashbyhq.com/workos/6b10b885-395d-458f-9739-ff04f7a0d15e"
+    ],
+    "status": "ownership_researched"
+  },
+  {
+    "company_id": "63b3ce26-c722-55e2-ade5-82f06fc2171a",
+    "company": "Zapier",
+    "source": "ashby",
+    "lead": "zapier",
+    "status": "already_verified",
+    "verified_boards": [
+      {
+        "source": "ashby",
+        "board_id": "zapier",
+        "careers_url": "https://zapier.com/jobs",
+        "verification_status": "verified",
+        "evidence": "Official ownership: https://jobs.ashbyhq.com/zapier/b942f43e-6684-47f5-8caf-36af4cbfa7e8; published at https://zapier.com/jobs; origin https://zapier.com/jobs. Public endpoint and application verified at 2026-12-07T13:12:08.409745+00:00.",
+        "verified_at": "2026-12-07T13:12:08.409745+00:00",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "company_id": "2ddc8676-2968-5cd8-aa3e-97f5700fc44d",
+    "company": "Zeta",
+    "source": "lever",
+    "lead": "zeta",
+    "candidate_url": "https://www.zeta.tech/us/careers/",
+    "pages": [
+      {
+        "url": "https://www.zeta.tech/us/careers/",
+        "status": 200,
+        "checked_at": "2026-12-07T21:00:43.676011+00:00",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 24398,
+        "outcome": "success",
+        "sha256": "642f72818a82448dfef1d4f03d935353bda1855428e56c8c7ded65b779484ca1",
+        "trail": [
+          {
+            "url": "https://www.zeta.tech/us/careers/",
+            "status": 200,
+            "checked_at": "2026-12-07T21:00:43.676011+00:00",
+            "content_type": "text/html; charset=UTF-8",
+            "bytes": 24398,
+            "outcome": "success",
+            "sha256": "642f72818a82448dfef1d4f03d935353bda1855428e56c8c7ded65b779484ca1"
+          }
+        ]
+      },
+      {
+        "url": "https://www.zeta.tech/us/wp-content/themes/beta_zeta/js/us-careers.js",
+        "status": 200,
+        "checked_at": "2026-12-07T21:07:30.670035+00:00",
+        "content_type": "application/javascript",
+        "bytes": 15123,
+        "outcome": "success",
+        "sha256": "5015c43dd8c93088b72d38b7300677b5f99c5b55bdf4ffdcbbc8bdf5e7f30855",
+        "trail": [
+          {
+            "url": "https://www.zeta.tech/us/wp-content/themes/beta_zeta/js/us-careers.js",
+            "status": 200,
+            "checked_at": "2026-12-07T21:07:30.670035+00:00",
+            "content_type": "application/javascript",
+            "bytes": 15123,
+            "outcome": "success",
+            "sha256": "5015c43dd8c93088b72d38b7300677b5f99c5b55bdf4ffdcbbc8bdf5e7f30855"
+          }
+        ]
+      }
+    ],
+    "board_candidates": [
+      {
+        "source": "lever",
+        "board_id": "zeta",
+        "evidence_page": "https://www.zeta.tech/us/wp-content/themes/beta_zeta/js/us-careers.js",
+        "evidence": "https://api.lever.co/v0/postings/zeta?group=team&mode=json",
+        "kind": "published_public_api_reference"
+      }
+    ],
+    "career_links": [
+      "https://www.zeta.tech/us/careers/"
+    ],
+    "status": "ownership_researched"
+  }
+]

@@ -1,3 +1,5 @@
+Current scope: [106-company production expansion](production_expansion.md). The following records the preceding Phase 2 implementation and authorization workflow.
+
 # Phase 2 operation and Gmail setup
 
 The 95-company allowlist, ten original adapters, personalized role/experience/geographical rules, regional routing, persistence and hourly scheduler are retained. New Greenhouse mappings: IMC Trading (`imc`), Airbnb (`airbnb`) and DoorDash India (`doordashindia`), each polled every 180 minutes. [All 70 research results and remaining 67 blockers](phase2_official_coverage.md). No further portal research was performed in this iteration.

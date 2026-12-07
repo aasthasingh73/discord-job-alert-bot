@@ -6,6 +6,11 @@ __pycache__/
 *.pyc
 .pytest_cache/
 data/
+!src/jobbot/data/
+!src/jobbot/data/registry_expansion.json
+!src/jobbot/data/gmail_parser_manifest.json
+**/__pycache__/
+**/*.pyc
 probe/
 tests/
 

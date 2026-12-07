@@ -12,6 +12,7 @@ from pathlib import Path
 from uuid import NAMESPACE_URL, uuid5
 
 from .models import Job
+from .company_exclusions import is_excluded, permits_company
 
 ATS_SOURCES = frozenset({'ashby', 'greenhouse', 'lever', 'smartrecruiters'})
 
@@ -201,8 +202,8 @@ def load_bootstrap(path: str | Path) -> tuple[Company, ...]:
 def load_approved(path: str | Path) -> tuple[Company, ...]:
     try:
         records = json.loads(Path(path).read_text(encoding='utf-8'))
-        if not isinstance(records, list) or len(records) != 95:
-            raise RegistryError('approved input must contain exactly 95 companies')
+        if not isinstance(records, list) or not records:
+            raise RegistryError('approved input must contain a nonempty company list')
         if any(not isinstance(r, dict) or set(r) != {'name', 'priority'} for r in records):
             raise RegistryError('approved input must contain only name and priority')
         return validate_records([new_company(r['name'], r['priority']) for r in records], allow_empty=False)
@@ -234,7 +235,8 @@ class CompanyRegistry:
         async with self._lock:
             state = await self.backend.load_registry()
             if state is None:
-                companies = load_bootstrap(bootstrap)
+                companies = tuple(c for c in load_bootstrap(bootstrap) if permits_company(c))
+                if not companies:raise RegistryError('Bootstrap contains no permitted company identities')
                 try:
                     revision = await self.backend.save_registry([asdict(c) for c in companies], None, 'bootstrap')
                 except RegistryConflict:
@@ -262,10 +264,10 @@ class CompanyRegistry:
 
     def lookup(self, name: str | None, *, enabled_only=True):
         company = self._names.get(normalize_company(name)) if self.ready else None
-        return company if company and (company.enabled or not enabled_only) else None
+        return company if company and not is_excluded(company.company_id,company.display_name) and (company.enabled or not enabled_only) else None
 
     def verified_boards(self, source: str):
-        return tuple((c, b) for c in self._companies if self.ready and c.enabled
+        return tuple((c, b) for c in self._companies if self.ready and c.enabled and permits_company(c)
                      for b in c.boards if b.source == source and b.enabled and b.verification_status == 'verified')
 
     def accept(self, job: Job) -> Job | None:
@@ -297,6 +299,8 @@ class CompanyRegistry:
             if expected_revision is not None and expected_revision != self.revision:
                 raise RegistryConflict('registry changed; generate a fresh confirmation')
             companies = validate_records(transform(self._companies))
+            if any(not permits_company(c) for c in companies):
+                raise RegistryError('A company identity is permanently excluded by owner policy')
             revision = await self.backend.save_registry([asdict(c) for c in companies], self.revision, operation)
             self._install(revision, companies)
 

@@ -419,3 +419,25 @@ def test_greenhouse_reads_years_from_title():
     }
     job = parse_greenhouse("acme", payload)[0]
     assert (job.yoe_min, job.yoe_max) == (3.0, 5.0)
+
+
+def test_instahyre_published_location_lists_and_detail_cache():
+    from conftest import make_job
+    from unittest.mock import AsyncMock
+    http=type('Http',(),{})()
+    http.get_json=AsyncMock(return_value=dict(workex_min=3,workex_max=5,is_active=True,
+        locations=['Bangalore',{'name':'Hyderabad'},None],description=['Build backend APIs.','Required 3-5 years of professional software engineering experience.']))
+    source=InstahyreSource(http)
+    async def check():
+        raw=make_job(source='instahyre',needs_detail=True)
+        first=await source.enrich(raw);second=await source.enrich(raw)
+        assert first==second and first.location=='Bangalore; Hyderabad' and not first.needs_detail
+        assert (first.yoe_min,first.yoe_max)==(3,5) and 'backend APIs' in first.description
+        assert http.get_json.await_count==1
+    run(check())
+
+
+def test_instahyre_unknown_location_objects_do_not_invent_evidence():
+    from jobbot.sources.instahyre import published_locations,published_description
+    assert published_locations([{'id':1},None,42])==''
+    assert published_description({'untrusted':'Not a published description'})==''

@@ -1,3 +1,5 @@
+Latest approved expansion: see [production registry and coverage](production_expansion.md). The table below is the historical Task 5 snapshot.
+
 Task 5 historical snapshot. See [Phase 2 results](phase2_official_coverage.md) for the three additional verified mappings and current pending-company blockers.
 
 # Official career coverage — Task 5

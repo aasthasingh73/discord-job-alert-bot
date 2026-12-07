@@ -359,6 +359,11 @@ class PostgresBackend(Backend):
             self.ops += 1
             await self._pool.execute(_REGISTRY_SCHEMA)
             self.ops += 1
+            from .company_exclusions import EXCLUSION_SCHEMA,seed_exclusions
+            await self._pool.execute(EXCLUSION_SCHEMA)
+            self.ops += 1
+            await seed_exclusions(self._pool)
+            self.ops += 1
             from .history_store import SCHEMA as HISTORY_SCHEMA
             await self._pool.execute(HISTORY_SCHEMA)
             self.ops += 1

@@ -37,7 +37,9 @@ def build_sources(
         if factory is None:
             log.warning("unknown source %r in ENABLED_SOURCES, ignoring", name)
             continue
-        sources.append(factory())
+        source=factory()
+        source.registry=registry
+        sources.append(source)
     config = getattr(settings, 'gmail', None)
     if config and config.enabled:
         try:

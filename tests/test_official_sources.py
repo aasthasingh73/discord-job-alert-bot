@@ -228,7 +228,7 @@ def test_explicit_verified_proposal_preserves_runtime_mutations_and_removed_comp
         assert await apply_verified_proposals(r,[proposal])==1
         current=r.lookup('Arista Networks',enabled_only=False)
         assert not current.enabled and current.effective_priority=='Watch · retained' and current.original_priority==original
-        assert r.lookup('Runtime User Added Company') and len(r.list_companies())==96
+        assert r.lookup('Runtime User Added Company') and len(r.list_companies())==107
         await r.remove(c.company_id);assert await apply_verified_proposals(r,[proposal])==0
         assert r.lookup('Arista Networks',enabled_only=False) is None
         bad=copy.deepcopy(proposal);bad['validation']['complete']=False

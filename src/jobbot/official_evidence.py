@@ -25,6 +25,12 @@ def board_evidence(document, page_url):
         elif host in {'jobs.smartrecruiters.com','careers.smartrecruiters.com'}:add('smartrecruiters',parts[0],raw)
         elif host in {'boards-api.greenhouse.io','boards-api.eu.greenhouse.io'} and len(parts)>3 and parts[:2]==['v1','boards']:
             add('greenhouse',parts[2],raw)
+        elif host=='api.greenhouse.io' and len(parts)>3 and parts[:2]==['v1','boards']:
+            add('greenhouse',parts[2],raw,'published_public_api_reference')
+        elif host=='api.lever.co' and len(parts)>2 and parts[:2]==['v0','postings']:
+            add('lever',parts[2],raw,'published_public_api_reference')
+        elif host=='api.ashbyhq.com' and len(parts)>2 and parts[:2]==['posting-api','job-board']:
+            add('ashby',parts[2],raw,'published_public_api_reference')
     if 'smart_widget.js' in text:
         for value in re.findall(r'["\x27]?company_code["\x27]?\s*:\s*["\x27]([A-Za-z0-9_.-]+)',text):
             add('smartrecruiters',value,'Published SmartRecruiters widget company_code='+value,'published_widget_configuration')

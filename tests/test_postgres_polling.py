@@ -31,7 +31,7 @@ def test_pg_durable_restart_baseline_delivery_touch_and_cross_instance_lease(mon
         assert not await b.acquire_cycle(now+timedelta(days=21))
         await a.release_cycle()
         assert await b.acquire_cycle(now+timedelta(days=21));await b.release_cycle()
-        assert len(r.list_companies())==95 and store.get_watch(w.id)
+        assert len(r.list_companies())==106 and store.get_watch(w.id)
     run(isolated(check,monkeypatch))
 
 
@@ -74,7 +74,7 @@ def test_pg_history_rollback_idempotent_migration_and_legacy_retention(monkeypat
         assert next(iter(p.history.state['notifications'].values()))['reason']=='legacy_seen'
         await backend.prune_seen(now+timedelta(days=20))
         assert await backend._pool.fetchval('SELECT count(*) FROM jobbot_legacy_deliveries')==1
-        assert store.get_watch(w.id) and len(r.list_companies())==95
+        assert store.get_watch(w.id) and len(r.list_companies())==106
     run(isolated(check,monkeypatch))
 
 
