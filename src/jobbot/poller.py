@@ -10,7 +10,7 @@ from collections import defaultdict
 
 from .delivery import DeliveryResult
 from .formatting import job_embed
-from .history_store import HistoryStore
+from .history_store import HistoryStore, LEASE_SECONDS
 from .job_history import HistoryPlan, scope_key, source_key, restore_job, HistoryConflict, deduplicate_jobs
 from .models import MatchClassification
 from .personal_policy import ranking_key
@@ -93,19 +93,27 @@ class Poller:
                 prior_index=dict(plan.index)
                 accepted_by_watch=[];budget=ENRICH_BUDGET_PER_RUN
                 attempted=set();failed={};source_units=defaultdict(list)
+                lease_refreshed_at = now
                 for watch in watches:
+                    checkpoint = utcnow()
+                    if (checkpoint - lease_refreshed_at).total_seconds() >= LEASE_SECONDS / 3:
+                        await self.history.renew(checkpoint)
+                        lease_refreshed_at = checkpoint
                     windows={s.name:window_for(self.store.status(s.name).last_ok_at,now) for s in self.service.sources}
                     collected=await self.service.collect(watch.query,windows,now=now,scheduled=True,
                         sources_due=lambda s:self._due(watch,s,now),
                         board_due=lambda s,b:self._due(watch,s,now,b))
                     attempted |= collected.attempted
                     failed.update({name:'partial or unavailable' for name in collected.errors})
-                    for job in collected.observed_jobs:plan.observe(self.service.assess(job))
+                    for job in collected.observed_jobs:
+                        await asyncio.sleep(0)
+                        plan.observe(self.service.assess(job))
                     enriched=await self.service.enrich(collected.jobs,watch.query,budget=budget,now=now)
                     budget=max(0,budget-min(budget,sum(j.needs_detail for j in collected.jobs)))
                     for job in [*enriched.accepted,*enriched.rejected]:
+                        await asyncio.sleep(0)
                         if self.service.registry.accept(job):plan.observe(self.service.assess(job))
-                    accepted=route_jobs(self.service.final_jobs(enriched.accepted,watch.query,now=now),watch,self.settings)
+                    accepted=route_jobs(await self.service.final_jobs_async(enriched.accepted,watch.query,now=now),watch,self.settings)
                     # Baseline eligibility ignores publication age; otherwise an old initial
                     # listing could acquire a pending row on its second observation.
                     initial_keys=set()
@@ -118,16 +126,17 @@ class Poller:
                     initial=[j for j in collected.observed_jobs if source_key(j) in initial_keys]
                     changed=[]
                     for candidate in collected.observed_jobs:
+                        await asyncio.sleep(0)
                         old_id=prior_index.get(source_key(candidate))
                         old=self.history.state['jobs'].get(old_id) if old_id else None
                         if old is None or candidate.needs_detail:continue
                         previous=restore_job(old['payload'])
-                        previously_eligible=route_jobs(self.service.final_jobs([previous],watch.query,now=now),watch,self.settings)
+                        previously_eligible=route_jobs(await self.service.final_jobs_async([previous],watch.query,now=now),watch,self.settings)
                         eligibility_suppressed=any(n['job_id']==old_id and n['channel_id']==watch.channel_id and
                             n['state']=='SUPPRESSED' and n.get('reason')=='eligibility' for n in self.history.state['notifications'].values())
                         if not previously_eligible or eligibility_suppressed:changed.append(candidate)
                     accepted=sort_jobs(deduplicate_jobs([
-                        *accepted,*route_jobs(self.service.final_jobs([*initial,*changed],watch.query,now=now),watch,self.settings)]))
+                        *accepted,*route_jobs(await self.service.final_jobs_async([*initial,*changed],watch.query,now=now),watch,self.settings)]))
                     accepted_keys={source_key(j) for j in accepted}
                     provenance=defaultdict(list)
                     for source,units in collected.scans.items():
@@ -248,7 +257,7 @@ class Poller:
                 if job.delivery_evidence_uncertain:uncertain.append(n);continue
                 job=self.service.assess(job)
                 eligible=[w for w in self.watches() if w.channel_id==channel and w.guild_id==n['guild_id'] and
-                    route_jobs(self.service.final_jobs([job],w.query),w,self.settings)]
+                    route_jobs(await self.service.final_jobs_async([job],w.query),w,self.settings)]
                 if not eligible or job.match_classification==MatchClassification.REJECTED:
                     suppressed.append(n);continue
                 job=replace(job,canonical_job_id=record['id'],first_seen_at=datetime.fromisoformat(record['first_seen_at']),

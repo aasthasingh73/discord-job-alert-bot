@@ -423,3 +423,28 @@ def test_old_unseen_listing_after_baseline_is_not_announced_on_second_observatio
         assert (await cycle(p,now+timedelta(hours=2))).posted==0
         assert not pub.messages
     run(check())
+
+
+def test_slow_regional_scans_renew_lease_before_next_watch(monkeypatch):
+    async def check():
+        p, source, registry, store, publisher, watch = await setup()
+        for channel in (20, 30):
+            await store.add_watch(guild_id=1, channel_id=channel, role='software engineer',
+                                  yoe_min=2, yoe_max=6, location='India', workplace='any',
+                                  notify_role_id=None, created_by=1)
+        clock = [utcnow()]
+        monkeypatch.setattr('jobbot.poller.utcnow', lambda: clock[0])
+        original = p.service.collect
+
+        async def slow_collect(*args, **kwargs):
+            result = await original(*args, **kwargs)
+            clock[0] += timedelta(minutes=9)
+            return result
+
+        monkeypatch.setattr(p.service, 'collect', slow_collect)
+        result = await p.run_once()
+        assert result.completed and not result.errors
+        assert result.watches == 3
+        assert p.last_completed_at == clock[0]
+
+    run(check())

@@ -67,6 +67,14 @@ class JobService:
         assessed = [self.assess(job, query, now=now) for job in jobs]
         return sort_jobs([job for job in assessed if job.match_classification != MatchClassification.REJECTED])
 
+    async def final_jobs_async(self, jobs, query=None, *, now=None):
+        """Keep Discord responsive while classifying a large catalogue on small hosts."""
+        assessed = []
+        for job in jobs:
+            await asyncio.sleep(0)
+            assessed.append(self.assess(job, query, now=now))
+        return sort_jobs([job for job in assessed if job.match_classification != MatchClassification.REJECTED])
+
     def _may_enrich(self, job, query, now, window):
         if not job.needs_detail or self.registry.accept(job) is None:
             return False
@@ -173,6 +181,7 @@ class JobService:
             if any(u.complete for u in outcome.units):result.ok_sources.add(source.name)
             window = window_for(source)
             for candidate in outcome.jobs:
+                await asyncio.sleep(0)
                 approved = self.registry.accept(candidate)
                 if approved is not None:result.observed_jobs.append(approved)
                 job = self.assess(candidate, query, now=now, window=window)
@@ -191,6 +200,7 @@ class JobService:
         used = 0
         stop = False
         for candidate in jobs:
+            await asyncio.sleep(0)
             job = self.registry.accept(candidate)
             if job is None:
                 out.rejected.append(candidate)
@@ -232,7 +242,7 @@ class JobService:
                 out.rejected.append(enriched if enriched is not None else replace(job,delivery_evidence_uncertain=True))
             else:
                 out.accepted.append(enriched)
-        out.accepted = self.final_jobs(out.accepted, query, now=now)
+        out.accepted = await self.final_jobs_async(out.accepted, query, now=now)
         return out
 
     async def search(
@@ -250,4 +260,4 @@ class JobService:
         now = utcnow()
         collected = await self.collect(query, since, now=now, include_undated=include_undated)
         enriched = await self.enrich(collected.jobs, query, budget=enrich_budget, now=now)
-        return self.final_jobs(enriched.accepted, query, now=now), collected.errors
+        return await self.final_jobs_async(enriched.accepted, query, now=now), collected.errors

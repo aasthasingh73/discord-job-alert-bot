@@ -89,3 +89,20 @@ def test_search_can_leave_out_undated_sources():
 
     both, _ = run(service.search(QUERY, timedelta(hours=1), include_undated=True))
     assert sorted(j.company for j in both) == ["Fresh Co", "Old Co"]
+
+
+def test_large_classification_batches_allow_other_async_tasks():
+    import asyncio
+
+    async def check(service):
+        candidates = [job('a', str(i)) for i in range(40)]
+        ticks = []
+        task = asyncio.create_task(service.final_jobs_async(candidates, QUERY, now=NOW))
+        while not task.done():
+            ticks.append(True)
+            await asyncio.sleep(0)
+        actual = await task
+        assert actual == service.final_jobs(candidates, QUERY, now=NOW)
+        assert len(ticks) > 2
+
+    run(check(JobService([])))
