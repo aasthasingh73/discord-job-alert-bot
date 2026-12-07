@@ -37,8 +37,13 @@ def test_pg_mapping_migration_preserves_runtime_state_and_removal_audit(monkeypa
             again=await migrate_mappings(conn,MANIFEST,apply=True,expected_revision=applied['revision'])
             assert not again['changes'] and not again['applied']
         await registry.reload();after=registry.export_data()
-        keep=('company_id','original_priority','current_priority','priority_category','enabled','aliases')
+        keep=('company_id','original_priority','current_priority','priority_category','enabled')
         assert [{k:c[k] for k in keep} for c in before]==[{k:c[k] for k in keep} for c in after]
+        for previous in before:
+            current=next(c for c in after if c['company_id']==previous['company_id'])
+            assert all(alias in current['aliases'] for alias in previous['aliases'])
+        assert registry.lookup('IMC',enabled_only=False).company_id==imc.company_id
+        assert registry.lookup('DoorDash India').company_id==dd.company_id
         airbnb=registry.lookup('Airbnb',enabled_only=False)
         assert not next(b for b in airbnb.boards if b.board_id=='airbnb').enabled
         assert not registry.lookup('IMC Trading',enabled_only=False).enabled
@@ -79,7 +84,7 @@ def test_pg_untouched_bootstrap_can_activate_verified_candidate_only(monkeypatch
             result=await migrate_mappings(conn,MANIFEST,apply=True,expected_revision=1)
             assert len(result['changes'])==3
             again=await migrate_mappings(conn,MANIFEST)
-            assert not again['changes']
+            assert not again['changes'] and not again['alias_changes']
         registry=CompanyRegistry(backend);await registry.start('missing.json')
         assert sum(any(b.enabled for b in c.boards) for c in registry.list_companies())==28
     run(isolated(check,monkeypatch))

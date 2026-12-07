@@ -437,7 +437,13 @@
     "original_priority": "Opportunistic · Role-fit watch",
     "priority_category": "Opportunistic",
     "enabled": true,
-    "aliases": [],
+    "aliases": [
+      {
+        "name": "DoorDash India",
+        "evidence": "Explicit company_name in the documented Greenhouse doordashindia public feed, whose ownership is verified by the company careers page; live runtime validation 2026-12-07T20:28:00+00:00.",
+        "verified_at": "2026-12-07T20:28:00+00:00"
+      }
+    ],
     "boards": [
       {
         "source": "greenhouse",
@@ -1780,7 +1786,13 @@
     "original_priority": "Tier 2 · Stretch salary watch",
     "priority_category": "Tier 2",
     "enabled": true,
-    "aliases": [],
+    "aliases": [
+      {
+        "name": "IMC",
+        "evidence": "Explicit company_name in the documented Greenhouse imc public feed, whose ownership is verified by the company careers page; live runtime validation 2026-12-07T20:28:00+00:00.",
+        "verified_at": "2026-12-07T20:28:00+00:00"
+      }
+    ],
     "boards": [
       {
         "source": "greenhouse",

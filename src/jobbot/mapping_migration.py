@@ -3,7 +3,7 @@ from dataclasses import asdict, replace
 import json
 from datetime import datetime
 
-from .company_registry import CareerBoard, validate_records
+from .company_registry import Alias, CareerBoard, normalize_company, validate_records
 from .store import _REGISTRY_LOAD
 
 REMOVED = '''WITH before AS (
@@ -79,6 +79,25 @@ def plan_mappings(records, manifest, removed=(), bootstrap_candidates=()):
     return changes, skipped
 
 
+def plan_aliases(records,manifest,removed=()):
+    companies=validate_records(records,allow_empty=True)
+    by_id={c.company_id:c for c in companies}
+    owners={normalize_company(name):c.company_id for c in companies
+        for name in [c.display_name,*[a.name for a in c.aliases]]}
+    changes=[];skipped=[]
+    for row in manifest.get('aliases',[]):
+        alias=Alias(row['name'],row['evidence'],row['verified_at'])
+        company_id=row['company_id'];key=normalize_company(alias.name)
+        if company_id not in by_id or (company_id,key) in removed:
+            skipped.append(dict(company_id=company_id,name=alias.name,reason='absent company or removed alias; never resurrected'))
+        elif key in owners:
+            skipped.append(dict(company_id=company_id,name=alias.name,reason='already present' if owners[key]==company_id else 'alias belongs to another company'))
+        else:
+            changes.append(dict(company_id=company_id,normalized_name=key,**asdict(alias)))
+            owners[key]=company_id
+    return changes,skipped
+
+
 async def migrate_mappings(conn, manifest, *, apply=False, expected_revision=None):
     async with conn.transaction(readonly=not apply):
         state = await conn.fetchrow('SELECT initialized,revision FROM jobbot_registry_state WHERE singleton=TRUE'+
@@ -99,8 +118,17 @@ async def migrate_mappings(conn, manifest, *, apply=False, expected_revision=Non
         if revision!=1:candidates=set()
         removed = {(r['company_id'], r['source'], r['board_key']) for r in await conn.fetch(REMOVED)}
         changes, skipped = plan_mappings(records, manifest, removed,candidates)
-        result = dict(revision=revision, changes=changes, skipped=skipped, applied=False)
-        if not apply or not changes:
+        removed_aliases=set()
+        if manifest.get('aliases'):
+            for audit in await conn.fetch("SELECT changes FROM jobbot_registry_audit WHERE operation<>'bootstrap'"):
+                data=json.loads(audit['changes']) if isinstance(audit['changes'],str) else audit['changes']
+                def keys(rows):
+                    return {(c['company_id'],normalize_company(a['name'])) for c in rows or [] for a in c.get('aliases',[])}
+                removed_aliases.update(keys(data.get('before'))-keys(data.get('after')))
+        alias_changes,alias_skipped=plan_aliases(records,manifest,removed_aliases)
+        result = dict(revision=revision, changes=changes, skipped=skipped, alias_changes=alias_changes,
+                      alias_skipped=alias_skipped,applied=False)
+        if not apply or not (changes or alias_changes):
             return result
         for change in changes:
             b = change['board']
@@ -119,6 +147,12 @@ async def migrate_mappings(conn, manifest, *, apply=False, expected_revision=Non
             await conn.execute('''UPDATE jobbot_target_companies SET metadata=metadata||$2::jsonb
                 WHERE company_id=$1 AND NOT (metadata ? 'official_poll_interval_minutes')''',
                 change['company_id'],json.dumps({'official_poll_interval_minutes':180}))
+        for alias in alias_changes:
+            await conn.execute('''INSERT INTO jobbot_company_aliases
+                (normalized_name,company_id,name,canonical,evidence,verified_at)
+                VALUES($1,$2,$3,FALSE,$4,$5::text::timestamptz)
+                ON CONFLICT(normalized_name) DO NOTHING''',alias['normalized_name'],alias['company_id'],
+                alias['name'],alias['evidence'],alias['verified_at'])
         updated = await conn.fetchrow(_REGISTRY_LOAD)
         after = json.loads(updated['records']) if isinstance(updated['records'], str) else updated['records']
         revision += 1
