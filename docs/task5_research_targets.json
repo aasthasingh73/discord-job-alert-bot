@@ -1,0 +1,572 @@
+[
+  {
+    "company_id": "cfb3f61d-c1e4-5584-83d4-736b49dff75d",
+    "company": "1mind",
+    "candidate_url": "https://www.1mind.com/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "45d6ad88-7b33-5b4d-a7fd-61933a2b36cf",
+    "company": "Adobe",
+    "candidate_url": "https://careers.adobe.com/us/en",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "83e470e0-76ce-590e-9457-f926b6951f85",
+    "company": "AiPrise",
+    "candidate_url": "https://www.aiprise.com/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "7c6b2a6b-b5aa-56c4-b96a-680fec91fba0",
+    "company": "Airbnb",
+    "candidate_url": "https://careers.airbnb.com/positions/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "71b564d5-086a-57ab-8db0-414b725fc8be",
+    "company": "Amazon",
+    "candidate_url": "https://www.amazon.jobs/en/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "d44fe2e4-0077-54e6-a05f-15af04ff286e",
+    "company": "Apple",
+    "candidate_url": "https://jobs.apple.com/en-in/search",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "3f5380e4-1c68-5092-897d-814bd1fb7815",
+    "company": "Atlassian",
+    "candidate_url": "https://www.atlassian.com/company/careers/all-jobs",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "edb36ee5-dac8-5405-9b3c-bef6d5740bcc",
+    "company": "Barracuda Networks",
+    "candidate_url": "https://www.barracuda.com/company/careers",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "a41ff306-aea1-52ce-b0f0-93f3889dbcb2",
+    "company": "Broadcom",
+    "candidate_url": "https://www.broadcom.com/company/careers",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "b4135bb9-61cb-5f89-8a84-8939a490111b",
+    "company": "Cloudflare",
+    "candidate_url": "https://www.cloudflare.com/careers/jobs/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "76955db3-f4eb-5f7b-ade0-21c830487e93",
+    "company": "Cohesity",
+    "candidate_url": "https://www.cohesity.com/company/careers/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "39172418-1932-50a2-909c-8bfa6bf8d40f",
+    "company": "Coinbase",
+    "candidate_url": "https://www.coinbase.com/careers/positions",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "8185d5f4-9f1c-565c-9a5e-c6af1c4ed7ed",
+    "company": "Confluent",
+    "candidate_url": "https://www.confluent.io/careers/open-roles/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "31c2c7fb-0f19-585c-8c41-fdfda47d02f3",
+    "company": "Coupang",
+    "candidate_url": "https://www.coupang.jobs/en/jobs/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "cd00e5e5-62f2-5ce9-9b34-d68582c41825",
+    "company": "CRED",
+    "candidate_url": "https://careers.cred.club/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "bfb7ce0d-0f51-5557-8777-09e606867044",
+    "company": "D. E. Shaw",
+    "candidate_url": "https://www.deshawindia.com/careers",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "ede889ec-6e48-500a-9da9-875adfb68925",
+    "company": "Databricks",
+    "candidate_url": "https://www.databricks.com/company/careers/open-positions",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "b30ef3e0-571a-57ae-8aa3-2dbfc289c64f",
+    "company": "Deel",
+    "candidate_url": "https://www.deel.com/careers/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "719c7a1f-596d-5191-ab77-c80f7dabe96b",
+    "company": "DevRev",
+    "candidate_url": "https://devrev.ai/careers",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "a88dcac3-d235-5a23-ad4f-396e098ed953",
+    "company": "DocuSign",
+    "candidate_url": "https://careers.docusign.com/jobs",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "40738b99-c012-5251-bb15-4da8701a209f",
+    "company": "DoorDash",
+    "candidate_url": "https://careersatdoordash.com/career-areas/engineering/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "507f5bc1-5613-53e2-9082-4d7e0d3d77b3",
+    "company": "Emergent",
+    "candidate_url": "https://emergent.sh/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "1fbb6070-e2b1-5dce-8b52-030f5d3d369c",
+    "company": "Fivetran",
+    "candidate_url": "https://www.fivetran.com/careers",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "8beaa7f5-4bd1-514a-af47-ca6c92bb6373",
+    "company": "GitLab",
+    "candidate_url": "https://about.gitlab.com/jobs/all-jobs/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "aad24a42-24e6-5232-b298-7ac26d8d3c7b",
+    "company": "Glean",
+    "candidate_url": "https://www.glean.com/careers",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "b804228c-c24e-5705-b63f-2d5c12d462f5",
+    "company": "Google",
+    "candidate_url": "https://www.google.com/about/careers/applications/jobs/results/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "59cf8317-7da6-57bb-9670-ffdbc182f92c",
+    "company": "Graviton Research Capital",
+    "candidate_url": "https://www.gravitonresearch.com/careers",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "f0572c57-3877-54a2-bb18-7bc2041f3367",
+    "company": "Groww",
+    "candidate_url": "https://groww.in/careers",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "6fdb4da7-2629-5104-a44e-ca6de9ed336b",
+    "company": "Harness",
+    "candidate_url": "https://www.harness.io/company/careers",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "e9bdacb9-833d-534e-ad16-07f20a02d518",
+    "company": "Intuit",
+    "candidate_url": "https://www.intuit.com/careers/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "e151fc6a-b95e-5cb4-9d38-65a477e9a3cc",
+    "company": "JioHotstar",
+    "candidate_url": "https://www.jiostar.com/careers/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "d5e4ea96-91e1-5916-acd0-ae80b863e46f",
+    "company": "Kong",
+    "candidate_url": "https://konghq.com/careers",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "d1451dc0-44e5-5a48-90fe-d16005224772",
+    "company": "LinkedIn",
+    "candidate_url": "https://careers.linkedin.com/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "45a71f59-97b5-5242-a251-ab9a53651b39",
+    "company": "Meesho",
+    "candidate_url": "https://www.meesho.io/jobs",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "578be199-91c5-5ab5-b3ba-4b6a4b85e9f7",
+    "company": "Meta",
+    "candidate_url": "https://www.metacareers.com/jobs",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "224f29f6-7eef-572a-b4aa-d7e832424e3f",
+    "company": "Microsoft",
+    "candidate_url": "https://careers.microsoft.com/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "a0d2cc5f-df30-5d16-8c94-d1768e04df2f",
+    "company": "Millennium Management",
+    "candidate_url": "https://www.mlp.com/careers/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "2d4b776b-11bb-5925-b4ee-90023ab3d106",
+    "company": "MongoDB",
+    "candidate_url": "https://www.mongodb.com/company/careers",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "5ec5a5e0-f0ec-50a7-8a8b-25c7c432eed0",
+    "company": "Navi",
+    "candidate_url": "https://navi.com/careers",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "a3fd21e8-e6b5-56d3-8fe0-87cddd6b222a",
+    "company": "Nutanix",
+    "candidate_url": "https://www.nutanix.com/company/careers",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "e0d5d01e-df78-5ba1-bebb-de5246e2c694",
+    "company": "NVIDIA",
+    "candidate_url": "https://www.nvidia.com/en-us/about-nvidia/careers/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "4b2f7920-da2c-5ce7-a8a2-a090697dc443",
+    "company": "Oracle",
+    "candidate_url": "https://www.oracle.com/careers/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "64c058bd-71d2-53fe-936c-b7549a0055cc",
+    "company": "Palo Alto Networks",
+    "candidate_url": "https://jobs.paloaltonetworks.com/en/jobs/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "15a194c7-4ef2-565d-8b81-7aba2eee9bbe",
+    "company": "PhonePe",
+    "candidate_url": "https://www.phonepe.com/careers/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "535bdcc5-c844-5974-ab1d-82c9fbf940c4",
+    "company": "Postman",
+    "candidate_url": "https://www.postman.com/company/careers/open-positions/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "af665a50-7326-5c52-8a22-183cba8cfa53",
+    "company": "Qube Research & Technologies",
+    "candidate_url": "https://www.qube-rt.com/careers/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "9ae5b24b-de4d-5c7d-9120-200f258e4d7c",
+    "company": "Rippling",
+    "candidate_url": "https://www.rippling.com/careers/open-roles",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "eba159e9-5d66-54fc-8609-d0d43e4b53b4",
+    "company": "Rox",
+    "candidate_url": "https://www.rox.com/careers",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "815fa000-d82b-538b-b4b6-0c32909017be",
+    "company": "Rubrik",
+    "candidate_url": "https://www.rubrik.com/company/careers",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "4efda76c-6b56-5cca-a769-0a9955b870ad",
+    "company": "Salesforce",
+    "candidate_url": "https://careers.salesforce.com/en/jobs/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "507cc701-960e-57ca-a39c-6fcd21642508",
+    "company": "Sarvam AI",
+    "candidate_url": "https://www.sarvam.ai/careers",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "9cac06ea-dfa2-5e1f-9b38-49d5d80e9160",
+    "company": "ServiceNow",
+    "candidate_url": "https://careers.servicenow.com/jobs/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "13532385-9b78-5e60-b02b-9e9f1c65d18d",
+    "company": "Socure",
+    "candidate_url": "https://www.socure.com/company/careers",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "404aba09-d953-5b5b-92f1-1310a86d373e",
+    "company": "Spreetail",
+    "candidate_url": "https://www.spreetail.com/careers",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "0ea017be-719a-5ceb-a4ce-8b39de7d3809",
+    "company": "Sprinklr",
+    "candidate_url": "https://www.sprinklr.com/careers/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "be596357-81f3-59b8-9a23-937f7e09fc20",
+    "company": "Stripe",
+    "candidate_url": "https://stripe.com/jobs/search",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "bc381f49-1411-5643-aab9-1d2f9001e29a",
+    "company": "ThoughtSpot",
+    "candidate_url": "https://www.thoughtspot.com/careers",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "06eca295-1deb-568a-9804-0b28b2315cba",
+    "company": "Tower Research Capital",
+    "candidate_url": "https://tower-research.com/open-positions/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "5b7bf49b-0d12-55f0-b55a-461a73726e6b",
+    "company": "Twilio",
+    "candidate_url": "https://www.twilio.com/en-us/company/jobs",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "64821a0d-f86d-5dfa-806c-12939af02004",
+    "company": "Uber",
+    "candidate_url": "https://www.uber.com/us/en/careers/list/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "cdf72fde-c462-598d-a976-c74d7fc1190f",
+    "company": "UiPath",
+    "candidate_url": "https://www.uipath.com/company/careers",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "4526cf13-d31a-50ad-a523-77c32fe1fe91",
+    "company": "Walmart Global Tech",
+    "candidate_url": "https://tech.walmart.com/content/walmart-global-tech/en_us/careers.html",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "88f26a8e-d1e0-5974-9ec9-6b7941fd00ba",
+    "company": "YipitData",
+    "candidate_url": "https://www.yipitdata.com/careers",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "51d84ad9-5506-5482-9c88-8d743ad01113",
+    "company": "Zepto",
+    "candidate_url": "https://www.zeptonow.com/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "2ddc8676-2968-5cd8-aa3e-97f5700fc44d",
+    "company": "Zeta",
+    "candidate_url": "https://www.zeta.tech/careers/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "5fc8f944-2e8e-54a0-9ad3-b6ec8a4e940e",
+    "company": "Zomato",
+    "candidate_url": "https://www.zomato.com/careers",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "8b5cae1d-a666-5ee6-983d-8081517b5d1d",
+    "company": "Disney (India)",
+    "candidate_url": "https://www.disneycareers.com/en/search-jobs",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "63b3ce26-c722-55e2-ade5-82f06fc2171a",
+    "company": "Zapier",
+    "candidate_url": "https://zapier.com/jobs",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "c3e31374-76e0-5b80-96b6-be69ff167c91",
+    "company": "Automattic",
+    "candidate_url": "https://automattic.com/work-with-us/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "a5fed936-222d-5265-b261-cf954de1d506",
+    "company": "Grafana Labs",
+    "candidate_url": "https://grafana.com/about/careers/open-positions/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "3cb57d54-de84-57aa-abc2-749d55912602",
+    "company": "Everis (Pebble)",
+    "candidate_url": "https://www.pebble.inc/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "5ad35d24-60bc-55fc-8a5f-e09209a5f02b",
+    "company": "DualEntry",
+    "candidate_url": "https://www.dualentry.com/careers",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "470d9ae4-4ae7-559e-96c1-2d76595afd99",
+    "company": "Supabase",
+    "candidate_url": "https://supabase.com/careers",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "3f447b90-1a37-5cd7-bc0d-b3c02bdab3de",
+    "company": "Apollo.io",
+    "candidate_url": "https://www.apollo.io/careers",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "a6bad10c-7eb0-552b-8581-0a22c2791f57",
+    "company": "Buffer",
+    "candidate_url": "https://buffer.com/journey",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "1743a7bc-4b4c-51c9-8222-da1e47360461",
+    "company": "ClickHouse",
+    "candidate_url": "https://clickhouse.com/company/careers",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "cbe33717-22c9-5d93-a7b6-272e020c5f3f",
+    "company": "Cartesia",
+    "candidate_url": "https://cartesia.ai/careers",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "482600f9-6a3e-5a0a-a821-285805274d20",
+    "company": "Sardine",
+    "candidate_url": "https://www.sardine.ai/careers",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "d7df7390-0372-5bc5-8618-ca5d06329720",
+    "company": "Moloco",
+    "candidate_url": "https://www.moloco.com/careers",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "bc0a04e9-4542-56c0-a921-43335e5b6810",
+    "company": "IMC Trading",
+    "candidate_url": "https://www.imc.com/eu/careers/jobs",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "ef8fcc74-52b7-5985-a19a-28f2b5a5d1ed",
+    "company": "Optiver",
+    "candidate_url": "https://optiver.com/working-at-optiver/career-opportunities/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "9045154c-7910-5d0e-9f40-9fa0fa6bee06",
+    "company": "Citadel Securities",
+    "candidate_url": "https://www.citadelsecurities.com/careers/open-opportunities/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "a3520eaf-4a62-548a-b6d6-6a643acdb6b5",
+    "company": "Da Vinci",
+    "candidate_url": "https://www.davincitrading.com/careers/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "f5283dd4-8723-59ff-beab-3562203850f5",
+    "company": "Snowflake",
+    "candidate_url": "https://careers.snowflake.com/us/en",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "493997b3-0893-5f9e-ab70-300d10e59584",
+    "company": "Druva",
+    "candidate_url": "https://www.druva.com/company/careers",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "2c8f86f8-353f-5289-9eda-38817af409e1",
+    "company": "BrowserStack",
+    "candidate_url": "https://www.browserstack.com/careers",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "46e87870-88a1-58e9-97c7-d2a8354630ba",
+    "company": "Juspay",
+    "candidate_url": "https://juspay.io/careers",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "b595c6fa-9d53-5d29-8e31-9430251be2ed",
+    "company": "Arcesium",
+    "candidate_url": "https://www.arcesium.com/careers/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "93e1962e-0f5b-508f-844c-624f2236c2b0",
+    "company": "Quadeye",
+    "candidate_url": "https://www.quadeye.com/careers/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "0e59d566-ffa1-532d-8b91-a311a17fa064",
+    "company": "YugabyteDB",
+    "candidate_url": "https://www.yugabyte.com/careers/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "39b5ad43-57ee-5153-a3d7-88f6792abb35",
+    "company": "CrowdStrike",
+    "candidate_url": "https://www.crowdstrike.com/en-us/careers/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "dcd77614-2ef0-595a-98ce-7c088cdf1c70",
+    "company": "SentinelOne",
+    "candidate_url": "https://www.sentinelone.com/careers/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "bbdaf9b3-1046-583a-a3fa-4241fc0c538d",
+    "company": "Arista Networks",
+    "candidate_url": "https://www.arista.com/en/careers",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "6eef8118-8d49-520c-b9cb-cd05d28c3f1d",
+    "company": "6sense",
+    "candidate_url": "https://6sense.com/about-us/careers/",
+    "status": "Research candidate only; ownership/access not yet verified"
+  },
+  {
+    "company_id": "919f6fe9-fd91-5366-b2f0-722cb8db45b5",
+    "company": "Autodesk",
+    "candidate_url": "https://www.autodesk.com/careers",
+    "status": "Research candidate only; ownership/access not yet verified"
+  }
+]

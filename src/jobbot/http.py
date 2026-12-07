@@ -9,6 +9,8 @@ import logging
 import time
 from collections import defaultdict
 from typing import Any
+from email.utils import parsedate_to_datetime
+from datetime import datetime, timezone
 from urllib.parse import urlsplit
 
 import aiohttp
@@ -24,10 +26,11 @@ MAX_BODY_BYTES = 40 * 1024 * 1024
 
 
 class HttpError(Exception):
-    def __init__(self, url: str, status: int | None, message: str) -> None:
+    def __init__(self, url: str, status: int | None, message: str, *, retry_after: float | None = None) -> None:
         super().__init__(f"{message} ({url})")
         self.url = url
         self.status = status
+        self.retry_after = retry_after
 
 
 class BlockedError(HttpError):
@@ -85,12 +88,15 @@ class HttpClient:
                     await asyncio.sleep(pause)
                 try:
                     return await self._request(url, params, headers)
-                except BlockedError:
+                except BlockedError as blocked:
                     if blocked_count >= block_retries:
-                        self._blocked_until[host] = time.monotonic() + BLOCK_COOLDOWN_SECONDS
+                        self._blocked_until[host] = time.monotonic() + max(BLOCK_COOLDOWN_SECONDS,blocked.retry_after or 0)
                         raise
                     blocked_count += 1
-                    backoff = 6.0 * blocked_count
+                    backoff = max(6.0 * blocked_count,blocked.retry_after or 0)
+                    if backoff>60:
+                        self._blocked_until[host]=time.monotonic()+backoff
+                        raise
                     log.info("%s answered 429/403, retrying in %.0fs (%d/%d)", host, backoff, blocked_count, block_retries)
                     await asyncio.sleep(backoff)
                     continue
@@ -111,7 +117,12 @@ class HttpClient:
         session = await self._get_session()
         async with session.get(url, params=params, headers=headers) as resp:
             if resp.status in (403, 429):
-                raise BlockedError(url, resp.status, f"HTTP {resp.status}")
+                value=resp.headers.get('Retry-After','')
+                try:retry_after=max(0,min(86400,float(value)))
+                except ValueError:
+                    try:retry_after=max(0,min(86400,(parsedate_to_datetime(value)-datetime.now(timezone.utc)).total_seconds()))
+                    except (ValueError,TypeError,OverflowError):retry_after=None
+                raise BlockedError(url, resp.status, f"HTTP {resp.status}",retry_after=retry_after)
             if resp.status >= 400:
                 raise HttpError(url, resp.status, f"HTTP {resp.status}")
             chunks: list[bytes] = []

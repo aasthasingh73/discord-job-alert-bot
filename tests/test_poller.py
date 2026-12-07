@@ -1,10 +1,14 @@
 from dataclasses import replace
 from datetime import timedelta
 
-from conftest import NOW, make_job, run
+from conftest import test_registry, NOW, make_job, run
 from jobbot.models import Job
 from jobbot.poller import MAX_POSTS_PER_WATCH, MAX_WINDOW, MIN_WINDOW, Poller, window_for
-from jobbot.service import JobService
+from jobbot.service import JobService as StrictJobService
+
+def JobService(sources):
+    return StrictJobService(sources, test_registry())
+
 from jobbot.sources.base import JobSource, SourceError
 from jobbot.store import MemoryBackend, Store
 
@@ -91,6 +95,7 @@ def test_window_for_is_clamped():
 def test_job_is_posted_once_across_runs():
     source = FakeSource()
     poller, store, publisher = setup(source)
+    run_poll(poller)  # Task 4: first successful empty scan establishes the dated baseline.
     jobs_posted_now(source, ["a", "b"])
     first = run_poll(poller)
     assert first.posted == 2
@@ -110,6 +115,7 @@ def test_old_jobs_are_not_posted_by_the_hourly_run():
 def test_two_watches_in_a_channel_do_not_double_post():
     source = FakeSource()
     poller, _, publisher = setup(source, watches=2)
+    run_poll(poller)  # Task 4 dated baseline.
     jobs_posted_now(source, ["a"])
     run_poll(poller)
     assert sum(len(p[1]) for p in publisher.posts) == 1
@@ -146,37 +152,48 @@ def test_enrichment_rejects_experience_mismatch_and_remembers_it():
     assert report.posted == 1
     assert [j.job_id for j in publisher.posts[0][1]] == ["ok"]
     # the rejected one is remembered, so it is not looked at again
-    assert store.is_seen(10, "undated:junior")
+    assert any(o["source_id"]=="junior" for o in poller.history.state["observations"].values())
+    assert not store.is_seen(10,"undated:junior")  # Rejection is observation, never delivery.
 
 
 def test_cap_per_watch_and_nothing_reposted_later():
     source = FakeSource()
     poller, _, publisher = setup(source)
+    run_poll(poller)
     jobs_posted_now(source, [str(i) for i in range(MAX_POSTS_PER_WATCH + 6)])
     report = run_poll(poller)
     assert report.posted == MAX_POSTS_PER_WATCH
     _, shown, more = publisher.posts[0]
     assert len(shown) == MAX_POSTS_PER_WATCH and more == 6
+    assert run_poll(poller).posted == 6  # Overflow remains queued rather than silently seen.
     assert run_poll(poller).posted == 0
 
 
 def test_failed_delivery_is_retried_next_run():
     source = FakeSource()
     poller, store, publisher = setup(source)
+    run_poll(poller)  # Task 4 dated baseline.
     jobs_posted_now(source, ["a"])
     publisher.deliver = False
     assert run_poll(poller).posted == 0
     assert not store.is_seen(10, "fake:a")
     publisher.deliver = True
-    assert run_poll(poller).posted == 1
+    from unittest.mock import patch
+    from jobbot.util import utcnow
+    with patch('jobbot.poller.utcnow',return_value=utcnow()+timedelta(minutes=2)):
+        assert run_poll(poller).posted == 1
 
 
 def test_outage_notice_is_sent_once_and_resets_on_recovery():
     good, bad = FakeSource("good"), FakeSource("bad")
     bad.fail = True
     poller, store, publisher = setup(good, bad)
-    for _ in range(5):
-        run_poll(poller)
+    from unittest.mock import patch
+    from jobbot.util import utcnow
+    now=utcnow()
+    for hour in range(5):
+        with patch('jobbot.poller.utcnow',return_value=now+timedelta(hours=hour)):
+            run_poll(poller)
     assert len(publisher.notices) == 1
     assert "bad" in publisher.notices[0][1]
     assert store.status("bad").consecutive_failures == 5
@@ -184,7 +201,8 @@ def test_outage_notice_is_sent_once_and_resets_on_recovery():
 
     bad.fail = False
     poller.service._cache.clear()
-    run_poll(poller)
+    with patch('jobbot.poller.utcnow',return_value=now+timedelta(hours=6)):
+        run_poll(poller)
     assert store.status("bad").consecutive_failures == 0 and not store.status("bad").notified
 
 
@@ -201,6 +219,6 @@ def test_database_statements_per_run_stay_tiny():
     poller, store, _ = setup(source, watches=3)
     jobs_posted_now(source, ["a", "b", "c"])
     first = run_poll(poller)
-    assert first.db_ops <= 3  # one batched insert for seen jobs + one status upsert (+ prune check)
+    assert first.db_ops <= 8  # Task 4: bounded memory-backend discovery/lease/baseline writes; live SQL is benchmarked separately.
     quiet = run_poll(poller)
-    assert quiet.db_ops <= 1  # just the source status upsert
+    assert quiet.db_ops <= 6  # Task 4 durable lease/history/status cycle, independent of fetched job count.

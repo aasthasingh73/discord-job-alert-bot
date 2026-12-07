@@ -9,8 +9,6 @@ from functools import lru_cache
 from .models import (
     ALL_MODES,
     HYBRID,
-    MAX_LOCATIONS,
-    MAX_ROLES,
     ONSITE,
     REMOTE,
     Job,
@@ -73,10 +71,11 @@ def split_roles(text: str) -> tuple[str, ...]:
         part = part.strip()
         if part and part.lower() not in {r.lower() for r in roles}:
             roles.append(part)
-    return tuple(roles[:MAX_ROLES])
+    return tuple(roles)
 
 
 def role_matches(role: str, title: str) -> bool:
+    """Legacy query-word utility; personal authorization always uses matches/evaluate_job."""
     role_tokens = tokenize(role)
     if not role_tokens:
         return False
@@ -94,85 +93,15 @@ def role_matches(role: str, title: str) -> bool:
 
 # ----------------------------------------------------------------------- experience
 
-# years / yrs / yoe / workex — listing text only, not title seniority words.
-_YRS = r"(?:years?|yrs?|yoe|workex)\b"
-_EXP_PATTERNS: list[tuple[re.Pattern[str], str]] = [
-    (re.compile(rf"(\d{{1,2}})\s*(?:-|–|—|to)\s*(\d{{1,2}})\s*\+?\s*{_YRS}"), "range"),
-    (re.compile(rf"experience\s+of\s+(\d{{1,2}})\s*(?:-|–|—|to)\s*(\d{{1,2}})\s*{_YRS}"), "range"),
-    (re.compile(rf"(\d{{1,2}})\s*\+\s*{_YRS}"), "open"),
-    (re.compile(rf"experience\s+of\s+(\d{{1,2}})\s*\+?\s*{_YRS}"), "open"),
-    (
-        re.compile(
-            rf"(?:minimum|min\.?|at least|atleast|over|more than|requires?|required|requiring)"
-            rf"\s*(?:a\s+)?(?:minimum\s+of\s+|of\s+)?(\d{{1,2}})\s*\+?\s*{_YRS}"
-        ),
-        "open",
-    ),
-    (re.compile(rf"(\d{{1,2}})\s*\+?\s*{_YRS}\s*(?:is\s+)?required"), "open"),
-    (
-        re.compile(
-            rf"(\d{{1,2}})\s*{_YRS}(?:['’]s?)?\s*(?:of\s+)?(?:[a-z\-]+\s+){{0,3}}?"
-            rf"(?:experience|exp\.?\b)"
-        ),
-        "open",
-    ),
-]
-
-
 def parse_experience(text: str | None) -> tuple[float, float | None] | None:
-    """First 'N years' style requirement in the text: (min, max). max None = open ended."""
-    if not text:
-        return None
-    lowered = text.lower()
-    best: tuple[int, float, float | None] | None = None
-    for pattern, kind in _EXP_PATTERNS:
-        match = pattern.search(lowered)
-        if not match:
-            continue
-        if kind == "range":
-            low, high = float(match.group(1)), float(match.group(2))
-            if high < low or high > 40:
-                continue
-            found = (match.start(), low, high)
-        else:
-            low = float(match.group(1))
-            if low > 40:
-                continue
-            found = (match.start(), low, None)
-        if best is None or found[0] < best[0]:
-            best = found
-    return (best[1], best[2]) if best else None
+    """Published mandatory overall experience only; preferred/conflicting values stay unknown."""
+    from .experience import extract_experience
+    evidence = extract_experience(text or '')
+    return (evidence.minimum, evidence.maximum) if evidence.kind == 'explicit_text' else None
 
 
-_LEVEL_RE = re.compile(r"\b(?:engineer|developer|sde|swe|dev)\s*[-,]?\s*(iv|iii|ii|i|[1-4])\b")
-_LEVEL_RANGES = {
-    "1": (0.0, 3.0), "i": (0.0, 3.0),
-    "2": (2.0, 6.0), "ii": (2.0, 6.0),
-    "3": (4.0, 9.0), "iii": (4.0, 9.0),
-    "4": (7.0, 15.0), "iv": (7.0, 15.0),
-}
-# Checked in order, first hit wins.
-_SENIORITY_WORDS: list[tuple[re.Pattern[str], tuple[float, float | None]]] = [
-    (re.compile(r"\b(?:director|vp|vice president|head of|chief)\b"), (10.0, None)),
-    (re.compile(r"\bprincipal\b"), (9.0, None)),
-    (re.compile(r"\bstaff\b"), (7.0, None)),
-    (re.compile(r"\b(?:architect)\b"), (8.0, None)),
-    (re.compile(r"\bmanager\b"), (5.0, None)),
-    (re.compile(r"\b(?:lead|tech lead)\b"), (5.0, None)),
-    (re.compile(r"\b(?:senior|sr)\b"), (4.0, None)),
-    (re.compile(r"\b(?:intern|internship|trainee)\b"), (0.0, 0.0)),
-    (re.compile(r"\b(?:fresher|graduate|entry[- ]level|junior|jr|associate)\b"), (0.0, 2.0)),
-]
-
-
-def infer_experience_from_title(title: str) -> tuple[float, float | None] | None:
-    lowered = (title or "").lower()
-    level = _LEVEL_RE.search(lowered)
-    if level:
-        return _LEVEL_RANGES[level.group(1)]
-    for pattern, span in _SENIORITY_WORDS:
-        if pattern.search(lowered):
-            return span
+def infer_experience_from_title(title: str) -> None:
+    """Compatibility helper. Employer levels cannot establish numeric experience."""
     return None
 
 
@@ -189,7 +118,7 @@ def experience_overlaps(
 # -------------------------------------------------------------------------- location
 
 INDIA_CITIES = [
-    "bangalore", "bengaluru", "mumbai", "navi mumbai", "thane", "pune", "hyderabad", "secunderabad",
+    "bangalore", "bengaluru", "blr", "mumbai", "navi mumbai", "thane", "pune", "hyderabad", "secunderabad",
     "chennai", "kolkata", "delhi", "new delhi", "gurgaon", "gurugram", "noida", "ghaziabad",
     "faridabad", "ahmedabad", "jaipur", "kochi", "cochin", "trivandrum", "thiruvananthapuram",
     "coimbatore", "chandigarh", "mohali", "indore", "nagpur", "lucknow", "bhubaneswar", "mysore",
@@ -251,7 +180,7 @@ def parse_locations(text: str) -> tuple[list[str], bool]:
             continue
         if part.lower() not in {p.lower() for p in places}:
             places.append(part)
-    return places[:MAX_LOCATIONS], remote
+    return places, remote
 
 
 def build_query(
@@ -296,13 +225,6 @@ def _alias_regex(locations: tuple[str, ...]) -> re.Pattern[str]:
 
 
 _REMOTE_TOKEN_RE = re.compile(r"\b(remote|remotely|work from home|wfh|work-from-home)\b")
-_WORKPLACE_NOISE_RE = re.compile(
-    r"\b(remote|remotely|hybrid|on-?site|office|work from home|wfh|work-from-home|only|based|first|"
-    r"within|in|or|and|the|of|from)\b|[^a-z0-9+]+"
-)
-_WORLDWIDE_RE = re.compile(
-    r"(worldwide|anywhere|global|globally|world|apac|asia|international|any location|any country|all countries)"
-)
 
 
 def looks_remote(job: Job) -> bool:
@@ -311,51 +233,23 @@ def looks_remote(job: Job) -> bool:
     return bool(_REMOTE_TOKEN_RE.search(f"{job.title} {job.location}".lower()))
 
 
-def _remote_region_ok(location_text: str, locations: tuple[str, ...]) -> bool:
-    low = location_text.lower()
-    if _alias_regex(locations).search(low):
-        return True
-    residual = _WORKPLACE_NOISE_RE.sub(" ", low).strip()
-    if not residual:
-        return True  # plain "Remote"
-    return bool(_WORLDWIDE_RE.search(residual))
-
-
-_HYBRID_RE = re.compile(r"\bhybrid\b")
-
-
 def job_mode(job: Job) -> str | None:
-    """'remote', 'hybrid' or 'onsite' when the listing says so, else None (unknown)."""
-    if job.work_mode in ALL_MODES:
-        return job.work_mode
-    if looks_remote(job):
-        return REMOTE
-    if _HYBRID_RE.search(f"{job.title} {job.location}".lower()):
-        return HYBRID
-    return None
+    from .personal_policy import workplace_mode
+    return workplace_mode(job)
 
 
 def location_matches(job: Job, query: SearchQuery) -> bool:
-    modes = query.workplaces
-    mode = job_mode(job)
-    if mode == REMOTE:
-        return REMOTE in modes and _remote_region_ok(job.location, query.locations)
-    if not _alias_regex(query.locations).search(job.location.lower()):
-        return False
-    if mode is None:
-        # Nothing says how the job is worked, so it fits an on-site or a hybrid search.
-        return ONSITE in modes or HYBRID in modes
-    return mode in modes
+    from .personal_policy import assign_regions, query_location_matches
+    return bool(assign_regions(job)[0]) and query_location_matches(job, query)
 
 
 # --------------------------------------------------------------------------- overall
 
 
 def job_experience(job: Job) -> tuple[float | None, float | None]:
-    if job.yoe_min is not None:
-        return job.yoe_min, job.yoe_max
-    inferred = infer_experience_from_title(job.title)
-    return inferred if inferred else (None, None)
+    from .personal_policy import published_experience
+    evidence = published_experience(job)
+    return evidence.minimum, evidence.maximum
 
 
 def matches(
@@ -365,13 +259,7 @@ def matches(
     now: datetime,
     window: timedelta | None = None,
 ) -> bool:
-    """True when the job fits the query. Undated jobs are not filtered by time."""
-    if window is not None and job.posted_at is not None:
-        if job.posted_at < now - window:
-            return False
-    if not any(role_matches(role, job.title) for role in query.roles):
-        return False
-    job_min, job_max = job_experience(job)
-    if not experience_overlaps(job_min, job_max, query.yoe_min, query.yoe_max):
-        return False
-    return location_matches(job, query)
+    """Shared mandatory personal policy, intersected with the requested narrower query."""
+    from .personal_policy import evaluate_job
+    from .models import MatchClassification
+    return evaluate_job(job, query, now=now, window=window).match_classification != MatchClassification.REJECTED

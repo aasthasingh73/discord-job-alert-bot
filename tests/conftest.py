@@ -33,3 +33,32 @@ def make_job(**overrides) -> Job:
     )
     base.update(overrides)
     return Job(**base)
+
+
+def test_registry():
+    """Explicit synthetic allowlist for pre-existing regression fixtures only."""
+    from dataclasses import asdict
+    from jobbot.company_registry import CompanyRegistry, new_company
+    from jobbot.store import MemoryBackend
+    backend = MemoryBackend()
+    names = ['Acme', 'Zeta', 'Other', 'A', 'B', 'C', 'Fresh Co', 'Old Co',
+             'Coa', 'Cob', 'Coc', 'CoNew', 'CoOk', 'CoJr', *[f'Co{i}' for i in range(30)]]
+    run(backend.save_registry([asdict(new_company(n, 'Watch')) for n in names], None, 'bootstrap'))
+    registry = CompanyRegistry(backend)
+    run(registry.reload())
+    return registry
+
+test_registry.__test__ = False
+
+
+@pytest.fixture(autouse=True)
+def forbid_real_http_and_discord(monkeypatch):
+    """Automated tests must never contact job sites or send Discord notifications."""
+    import aiohttp
+    import discord.http
+
+    async def blocked(*args, **kwargs):
+        raise AssertionError('Real HTTP/Discord traffic is forbidden in automated tests')
+
+    monkeypatch.setattr(aiohttp.ClientSession, '_request', blocked)
+    monkeypatch.setattr(discord.http.HTTPClient, 'request', blocked)

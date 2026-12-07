@@ -1,0 +1,518 @@
+{
+  "synthetic": true,
+  "network_requests": 0,
+  "live_discord_messages": 0,
+  "live_command_syncs": 0,
+  "runtime_company_count": 97,
+  "steps": [
+    {
+      "step": "1 companies list",
+      "responses": [
+        {
+          "content": "Approved companies — page 1/10; total 95\n1mind \\| Tier 2 \\| active \\| Pending verification\n6sense \\| Opportunistic \\| active \\| Pending verification\nAdobe \\| Watch \\| active \\| Pending verification\nAiPrise \\| Tier 2 \\| active \\| Pending verification\nAirbnb \\| Watch \\| active \\| Pending verification\nAmazon \\| Tier 1 \\| active \\| Custom integration required\nApollo.io \\| Tier 1 \\| active \\| Verified official integration\nApple \\| Watch \\| active \\| Pending verification\nArcesium \\| Opportunistic \\| active \\| Pending verification\nArista Networks \\| Opportunistic \\| active \\| Pending verification",
+          "embeds": [],
+          "confirmation_required": false,
+          "attachment": null,
+          "ephemeral": true
+        }
+      ]
+    },
+    {
+      "step": "2 companies add",
+      "responses": [
+        {
+          "content": "Company approved for general discovery without restart. Official coverage remains pending; no unverified boards enabled.",
+          "embeds": [],
+          "confirmation_required": false,
+          "attachment": null,
+          "ephemeral": true
+        }
+      ]
+    },
+    {
+      "step": "3 newly added company eligible without restart",
+      "eligible": true
+    },
+    {
+      "step": "4 companies pause",
+      "responses": [
+        {
+          "content": "Company paused; future output is excluded.",
+          "embeds": [],
+          "confirmation_required": false,
+          "attachment": null,
+          "ephemeral": true
+        }
+      ]
+    },
+    {
+      "step": "5 companies resume",
+      "responses": [
+        {
+          "content": "Company resumed with existing aliases and board verification intact.",
+          "embeds": [],
+          "confirmation_required": false,
+          "attachment": null,
+          "ephemeral": true
+        }
+      ]
+    },
+    {
+      "step": "6 companies priority",
+      "responses": [
+        {
+          "content": "Current priority updated; original imported priority preserved.",
+          "embeds": [],
+          "confirmation_required": false,
+          "attachment": null,
+          "ephemeral": true
+        }
+      ]
+    },
+    {
+      "step": "7 import dry run with confirmation",
+      "responses": [
+        {
+          "content": "Dry run: 1 records; 1 additions, 0 updates, 0 removals. No database changes yet. New official mappings remain pending. Confirm within 120 seconds.",
+          "embeds": [],
+          "confirmation_required": true,
+          "attachment": null,
+          "ephemeral": true
+        }
+      ]
+    },
+    {
+      "step": "7b authorized import confirmation",
+      "responses": [
+        {
+          "content": "Confirmed merge import; runtime registry and audit persisted.",
+          "embeds": [],
+          "confirmation_required": false,
+          "attachment": null,
+          "ephemeral": true
+        }
+      ]
+    },
+    {
+      "step": "8 sanitized export",
+      "responses": [
+        {
+          "content": "Sanitized runtime registry; no credentials or recruiter data.",
+          "embeds": [],
+          "confirmation_required": false,
+          "attachment": "jobbot_companies.json",
+          "ephemeral": true
+        }
+      ]
+    },
+    {
+      "step": "9 jobs region India",
+      "responses": [
+        {
+          "content": "\\*\\*2 jobs\\*\\* in the last 1d (newest 45m ago)\nSearched: \\`software engineer \\| any experience \\| India: onsite or hybrid\\`\nInstahyre is left out (no posting dates). Add \\`include\\_undated:True\\` to include it.",
+          "embeds": [
+            {
+              "footer": {
+                "text": "via Mock LinkedIn"
+              },
+              "fields": [
+                {
+                  "inline": true,
+                  "name": "Priority",
+                  "value": "Tier 1"
+                },
+                {
+                  "inline": true,
+                  "name": "Experience",
+                  "value": "3-5 yrs"
+                },
+                {
+                  "inline": true,
+                  "name": "Source / Job ID",
+                  "value": "Mock LinkedIn / 5"
+                },
+                {
+                  "inline": true,
+                  "name": "Published posting date",
+                  "value": "<t:1796601300:R>"
+                },
+                {
+                  "inline": false,
+                  "name": "Listing link",
+                  "value": "https://example.test/listing/5"
+                }
+              ],
+              "flags": 0,
+              "color": 3066993,
+              "type": "rich",
+              "description": "**Demonstration Employer** · Bangalore, India\n3-5 yrs · Workplace unknown\nHIGH_MATCH · INDIA\nRelevant individual-contributor software engineering role. Published requirement aligns with three to four years of experience.",
+              "url": "https://example.test/listing/5",
+              "title": "Backend Engineer"
+            },
+            {
+              "footer": {
+                "text": "via Mock LinkedIn"
+              },
+              "fields": [
+                {
+                  "inline": true,
+                  "name": "Priority",
+                  "value": "Watch"
+                },
+                {
+                  "inline": true,
+                  "name": "Experience",
+                  "value": "3-5 yrs"
+                },
+                {
+                  "inline": true,
+                  "name": "Source / Job ID",
+                  "value": "Mock LinkedIn / 1"
+                },
+                {
+                  "inline": true,
+                  "name": "Published posting date",
+                  "value": "<t:1796601540:R>"
+                },
+                {
+                  "inline": false,
+                  "name": "Listing link",
+                  "value": "https://example.test/listing/1"
+                }
+              ],
+              "flags": 0,
+              "color": 3066993,
+              "type": "rich",
+              "description": "**Microsoft** · Bangalore, India\n3-5 yrs · Workplace unknown\nHIGH_MATCH · INDIA\nRelevant individual-contributor software engineering role. Published requirement aligns with three to four years of experience.",
+              "url": "https://example.test/listing/1",
+              "title": "Software Engineer II"
+            }
+          ],
+          "confirmation_required": false,
+          "attachment": null,
+          "ephemeral": false
+        }
+      ]
+    },
+    {
+      "step": "10 jobs company Microsoft",
+      "responses": [
+        {
+          "content": "\\*\\*1 job\\*\\* in the last 1d (newest 41m ago)\nSearched: \\`software engineer \\| any experience \\| India / London / Dublin: onsite, hybrid or remote\\`\nInstahyre is left out (no posting dates). Add \\`include\\_undated:True\\` to include it.\nOfficial coverage is unverified for this company; general-source discovery is not guaranteed.",
+          "embeds": [
+            {
+              "footer": {
+                "text": "via Mock LinkedIn"
+              },
+              "fields": [
+                {
+                  "inline": true,
+                  "name": "Priority",
+                  "value": "Watch"
+                },
+                {
+                  "inline": true,
+                  "name": "Experience",
+                  "value": "3-5 yrs"
+                },
+                {
+                  "inline": true,
+                  "name": "Source / Job ID",
+                  "value": "Mock LinkedIn / 1"
+                },
+                {
+                  "inline": true,
+                  "name": "Published posting date",
+                  "value": "<t:1796601540:R>"
+                },
+                {
+                  "inline": false,
+                  "name": "Listing link",
+                  "value": "https://example.test/listing/1"
+                }
+              ],
+              "flags": 0,
+              "color": 3066993,
+              "type": "rich",
+              "description": "**Microsoft** · Bangalore, India\n3-5 yrs · Workplace unknown\nHIGH_MATCH · INDIA\nRelevant individual-contributor software engineering role. Published requirement aligns with three to four years of experience.",
+              "url": "https://example.test/listing/1",
+              "title": "Software Engineer II"
+            }
+          ],
+          "confirmation_required": false,
+          "attachment": null,
+          "ephemeral": false
+        }
+      ]
+    },
+    {
+      "step": "11 London routed",
+      "channel_id": 20
+    },
+    {
+      "step": "12 India remote routed",
+      "channel_id": 30
+    },
+    {
+      "step": "13 US-only remote excluded",
+      "excluded": true
+    },
+    {
+      "step": "14 unauthorized administration denied",
+      "responses": [
+        {
+          "content": "Access denied: use the configured guild and authorized administrator/control channel.",
+          "embeds": [],
+          "confirmation_required": false,
+          "attachment": null,
+          "ephemeral": true
+        }
+      ]
+    },
+    {
+      "step": "15 botstatus",
+      "responses": [
+        {
+          "content": "Polling interval: 60 minutes\nLast poll: 2026-12-07T00:00:00+00:00\nRegional channels: INDIA=10, LONDON\\_DUBLIN=20, REMOTE\\_INDIA=30\nMissing configuration: None\nRegistry readiness: ready\nRegistry: 97 total; 97 active; 0 paused\nOfficial coverage: 4 verified mappings; 89 pending; 4 custom required\nBoard health: not monitored per board (verification is separate from source health).\nDatabase mode: explicit development memory; statements: 15\nWatches: 3 active / 3 total\nlinkedin: last success 40m ago; consecutive failures 1",
+          "embeds": [],
+          "confirmation_required": false,
+          "attachment": null,
+          "ephemeral": true
+        }
+      ]
+    }
+  ],
+  "mock_channel_messages": [
+    {
+      "channel_id": 10,
+      "content": "\\*\\*2 new jobs\\*\\* for \\`software engineer \\| 2-6 yrs \\| India: onsite or hybrid\\` (watch #1)",
+      "embeds": [
+        {
+          "footer": {
+            "text": "via Mock LinkedIn"
+          },
+          "fields": [
+            {
+              "inline": true,
+              "name": "Priority",
+              "value": "Tier 1"
+            },
+            {
+              "inline": true,
+              "name": "Experience",
+              "value": "3-5 yrs"
+            },
+            {
+              "inline": true,
+              "name": "Source / Job ID",
+              "value": "Mock LinkedIn / 5"
+            },
+            {
+              "inline": true,
+              "name": "Published posting date",
+              "value": "<t:1796601300:R>"
+            },
+            {
+              "inline": false,
+              "name": "Listing link",
+              "value": "https://example.test/listing/5"
+            }
+          ],
+          "flags": 0,
+          "color": 3066993,
+          "type": "rich",
+          "description": "**Demonstration Employer** · Bangalore, India\n3-5 yrs · Workplace unknown\nHIGH_MATCH · INDIA\nRelevant individual-contributor software engineering role. Published requirement aligns with three to four years of experience.",
+          "url": "https://example.test/listing/5",
+          "title": "Backend Engineer"
+        },
+        {
+          "footer": {
+            "text": "via Mock LinkedIn"
+          },
+          "fields": [
+            {
+              "inline": true,
+              "name": "Priority",
+              "value": "Watch"
+            },
+            {
+              "inline": true,
+              "name": "Experience",
+              "value": "3-5 yrs"
+            },
+            {
+              "inline": true,
+              "name": "Source / Job ID",
+              "value": "Mock LinkedIn / 1"
+            },
+            {
+              "inline": true,
+              "name": "Published posting date",
+              "value": "<t:1796601540:R>"
+            },
+            {
+              "inline": false,
+              "name": "Listing link",
+              "value": "https://example.test/listing/1"
+            }
+          ],
+          "flags": 0,
+          "color": 3066993,
+          "type": "rich",
+          "description": "**Microsoft** · Bangalore, India\n3-5 yrs · Workplace unknown\nHIGH_MATCH · INDIA\nRelevant individual-contributor software engineering role. Published requirement aligns with three to four years of experience.",
+          "url": "https://example.test/listing/1",
+          "title": "Software Engineer II"
+        }
+      ],
+      "allowed_mentions": {
+        "replied_user": true,
+        "parse": []
+      }
+    },
+    {
+      "channel_id": 20,
+      "content": "\\*\\*1 new job\\*\\* for \\`software engineer \\| 2-6 yrs \\| London / Dublin: onsite, hybrid or remote\\` (watch #2)",
+      "embeds": [
+        {
+          "footer": {
+            "text": "via Mock LinkedIn"
+          },
+          "fields": [
+            {
+              "inline": true,
+              "name": "Priority",
+              "value": "Tier 2 · Priority watch"
+            },
+            {
+              "inline": true,
+              "name": "Experience",
+              "value": "3-5 yrs"
+            },
+            {
+              "inline": true,
+              "name": "Source / Job ID",
+              "value": "Mock LinkedIn / 2"
+            },
+            {
+              "inline": true,
+              "name": "Published posting date",
+              "value": "<t:1796601480:R>"
+            },
+            {
+              "inline": false,
+              "name": "Listing link",
+              "value": "https://example.test/listing/2"
+            },
+            {
+              "inline": false,
+              "name": "Sponsorship / Work authorization",
+              "value": "Unverified · Unverified"
+            }
+          ],
+          "flags": 0,
+          "color": 3066993,
+          "type": "rich",
+          "description": "**Google** · London, UK\n3-5 yrs · Workplace unknown\nHIGH_MATCH · LONDON_DUBLIN\nRelevant individual-contributor software engineering role. Published requirement aligns with three to four years of experience.",
+          "url": "https://example.test/listing/2",
+          "title": "Backend Engineer"
+        }
+      ],
+      "allowed_mentions": {
+        "replied_user": true,
+        "parse": []
+      }
+    },
+    {
+      "channel_id": 30,
+      "content": "\\*\\*1 new job\\*\\* for \\`software engineer \\| 2-6 yrs \\| remote (India)\\` (watch #3)",
+      "embeds": [
+        {
+          "footer": {
+            "text": "via Mock LinkedIn"
+          },
+          "fields": [
+            {
+              "inline": true,
+              "name": "Priority",
+              "value": "Tier 1 · Salary evidence; openings live"
+            },
+            {
+              "inline": true,
+              "name": "Experience",
+              "value": "3-5 yrs"
+            },
+            {
+              "inline": true,
+              "name": "Source / Job ID",
+              "value": "Mock LinkedIn / 3"
+            },
+            {
+              "inline": true,
+              "name": "Published posting date",
+              "value": "<t:1796601420:R>"
+            },
+            {
+              "inline": false,
+              "name": "Listing link",
+              "value": "https://example.test/listing/3"
+            },
+            {
+              "inline": false,
+              "name": "India remote eligibility",
+              "value": "India eligible · Explicit India eligibility."
+            }
+          ],
+          "flags": 0,
+          "color": 3066993,
+          "type": "rich",
+          "description": "**Amazon** · Remote India\n3-5 yrs · Remote\nHIGH_MATCH · REMOTE_INDIA\nRelevant individual-contributor software engineering role. Published requirement aligns with three to four years of experience.",
+          "url": "https://example.test/listing/3",
+          "title": "SDE II"
+        }
+      ],
+      "allowed_mentions": {
+        "replied_user": true,
+        "parse": []
+      }
+    }
+  ],
+  "export_sample": [
+    {
+      "company_id": "cfb3f61d-c1e4-5584-83d4-736b49dff75d",
+      "display_name": "1mind",
+      "normalized_name": "1mind",
+      "original_priority": "Tier 2 · Priority watch",
+      "priority_category": "Tier 2",
+      "enabled": true,
+      "aliases": [],
+      "boards": [],
+      "careers_url": "",
+      "verification_status": "pending",
+      "verification_evidence": "",
+      "verified_at": null,
+      "current_priority": null,
+      "pending_careers_url": "",
+      "coverage_status": "pending",
+      "coverage_evidence": ""
+    },
+    {
+      "company_id": "45d6ad88-7b33-5b4d-a7fd-61933a2b36cf",
+      "display_name": "Adobe",
+      "normalized_name": "adobe",
+      "original_priority": "Watch",
+      "priority_category": "Watch",
+      "enabled": true,
+      "aliases": [],
+      "boards": [],
+      "careers_url": "",
+      "verification_status": "pending",
+      "verification_evidence": "",
+      "verified_at": null,
+      "current_priority": null,
+      "pending_careers_url": "",
+      "coverage_status": "pending",
+      "coverage_evidence": ""
+    }
+  ],
+  "export_record_count": 97
+}

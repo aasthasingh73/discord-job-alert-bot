@@ -6,3 +6,12 @@ __pycache__/
 .pytest_cache/
 data/
 probe/
+
+# Secrets and isolated local test artifacts
+.env.*
+!.env.example
+*.pem
+*.key
+.coverage
+htmlcov/
+.test-artifacts/

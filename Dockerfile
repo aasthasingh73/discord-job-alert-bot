@@ -11,12 +11,13 @@ COPY requirements.txt .
 RUN pip install -r requirements.txt
 
 COPY src ./src
-COPY companies.json .
+COPY companies.json target_companies.json .
 
 RUN useradd --create-home --uid 10001 bot
 USER bot
 
-ENV COMPANIES_FILE=/app/companies.json
+ENV COMPANIES_FILE=/app/companies.json \
+    TARGET_COMPANIES_FILE=/app/target_companies.json
 
 EXPOSE 8080
 

@@ -30,7 +30,7 @@ class JobBot(discord.Client):
         self.service = service
         self.web = http
         self.tree = app_commands.CommandTree(self)
-        self.poller = Poller(service, store, DiscordPublisher(self, store))
+        self.poller = Poller(service, store, DiscordPublisher(self, store, service.registry, settings), settings)
         # At most two on-demand searches at once, so /jobs cannot hammer the job sites.
         self.search_slots = asyncio.Semaphore(2)
         self.last_poll_ok = False
@@ -72,7 +72,7 @@ class JobBot(discord.Client):
             log.exception("hourly run failed")
             self.last_poll_ok = False
             return
-        self.last_poll_ok = True
+        self.last_poll_ok = report.completed and not report.errors
         log.info(
             "run done: %d watches, %d jobs posted, %d baselined, %d source errors, %d db statements "
             "(%d this session)",
@@ -105,7 +105,15 @@ class JobBot(discord.Client):
             return
         self._closing = True
         if self._poll_loop.is_running():
+            task = self._poll_loop.get_task()
             self._poll_loop.cancel()
+            if task and task is not asyncio.current_task():
+                try:
+                    await asyncio.wait_for(task,timeout=30)
+                except asyncio.CancelledError:
+                    pass
+                except asyncio.TimeoutError:
+                    log.warning('poll shutdown timed out; durable leases recover on restart')
         await super().close()
         await self.web.close()
         await self.store.close()

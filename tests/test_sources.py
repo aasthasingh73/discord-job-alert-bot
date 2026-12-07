@@ -154,7 +154,8 @@ def test_jobicy_level_fallback():
         ]
     }
     job = parse_jobicy(payload)[0]
-    assert (job.yoe_min, job.yoe_max) == (5.0, None)
+    assert (job.yoe_min, job.yoe_max) == (None, None)  # Task 2: source level is not published years.
+    assert job.seniority_label == "Senior"
     assert job.posted_at.hour == 5
 
 
@@ -191,8 +192,9 @@ def test_himalayas_parse_and_seniority():
         ]
     }
     job = parse_himalayas(payload)[0]
-    assert job.location == "Worldwide"
-    assert (job.yoe_min, job.yoe_max) == (2.0, 5.0)
+    assert job.location == ""  # Task 2: missing restrictions never imply worldwide eligibility.
+    assert (job.yoe_min, job.yoe_max) == (None, None)
+    assert job.seniority_label == "Mid-level"
     assert seniority_for_range(3, 10) == ["Mid-level", "Senior"]
     assert seniority_for_range(0, 1) == ["Entry-level"]
 

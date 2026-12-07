@@ -1,0 +1,322 @@
+[
+  {
+    "job_id": "1",
+    "company": "1mind",
+    "title": "SDE II",
+    "description": "3–5 years of professional software engineering experience.",
+    "location": "Bengaluru, India",
+    "remote": false
+  },
+  {
+    "job_id": "2",
+    "company": "Adobe",
+    "title": "Software Engineer II",
+    "description": "3+ years of professional experience.",
+    "location": "Bangalore",
+    "remote": false
+  },
+  {
+    "job_id": "3",
+    "company": "AiPrise",
+    "title": "Backend Engineer",
+    "description": "4 years of professional experience. Build backend APIs.",
+    "location": "BLR",
+    "remote": false
+  },
+  {
+    "job_id": "4",
+    "company": "Airbnb",
+    "title": "Java Backend Engineer",
+    "description": "2–6 years of software development experience.",
+    "location": "Hyderabad, India",
+    "remote": false
+  },
+  {
+    "job_id": "5",
+    "company": "Amazon",
+    "title": "Senior Software Engineer",
+    "description": "5+ years of professional experience.",
+    "location": "Pune, India",
+    "remote": false
+  },
+  {
+    "job_id": "6",
+    "company": "Apple",
+    "title": "Senior Member of Technical Staff",
+    "description": "6 years of professional experience.",
+    "location": "Gurgaon, India",
+    "remote": false
+  },
+  {
+    "job_id": "7",
+    "company": "Atlassian",
+    "title": "Software Engineer",
+    "description": "",
+    "location": "Gurugram",
+    "remote": false
+  },
+  {
+    "job_id": "8",
+    "company": "Barracuda Networks",
+    "title": "Staff Software Engineer",
+    "description": "3–5 years of professional experience.",
+    "location": "India",
+    "remote": false
+  },
+  {
+    "job_id": "9",
+    "company": "Broadcom",
+    "title": "Principal Engineer",
+    "description": "3–5 years of professional experience.",
+    "location": "India",
+    "remote": false
+  },
+  {
+    "job_id": "10",
+    "company": "Cloudflare",
+    "title": "Software Engineering Intern",
+    "description": "1 year of experience.",
+    "location": "India",
+    "remote": false
+  },
+  {
+    "job_id": "11",
+    "company": "Cohesity",
+    "title": "New Graduate Software Engineer",
+    "description": "0–1 years of professional experience.",
+    "location": "India",
+    "remote": false
+  },
+  {
+    "job_id": "12",
+    "company": "Coinbase",
+    "title": "Engineering Manager",
+    "description": "4 years of professional experience.",
+    "location": "India",
+    "remote": false
+  },
+  {
+    "job_id": "13",
+    "company": "Confluent",
+    "title": "Frontend Engineer",
+    "description": "3–5 years of professional experience.",
+    "location": "Mumbai, India",
+    "remote": false
+  },
+  {
+    "job_id": "14",
+    "company": "Coupang",
+    "title": "Mobile Software Engineer",
+    "description": "3–5 years of professional experience.",
+    "location": "Chennai, India",
+    "remote": false
+  },
+  {
+    "job_id": "15",
+    "company": "CRED",
+    "title": "QA Engineer",
+    "description": "3–5 years of professional experience.",
+    "location": "Noida",
+    "remote": false
+  },
+  {
+    "job_id": "16",
+    "company": "D. E. Shaw",
+    "title": "Full Stack Engineer",
+    "description": "3–5 years of professional experience. Design backend services and APIs.",
+    "location": "Delhi NCR",
+    "remote": false
+  },
+  {
+    "job_id": "17",
+    "company": "Databricks",
+    "title": "Full Stack Engineer",
+    "description": "3–5 years of professional experience. Work across product features.",
+    "location": "India",
+    "remote": false
+  },
+  {
+    "job_id": "18",
+    "company": "Deel",
+    "title": "Infrastructure Software Engineer",
+    "description": "3–5 years of professional experience. Build infrastructure software.",
+    "location": "Kochi, India",
+    "remote": false
+  },
+  {
+    "job_id": "19",
+    "company": "DevRev",
+    "title": "Platform Engineer",
+    "description": "3–5 years of professional experience. Perform manual deployments and server administration.",
+    "location": "India",
+    "remote": false
+  },
+  {
+    "job_id": "20",
+    "company": "DocuSign",
+    "title": "MTS",
+    "description": "3–5 years of professional experience. Visa sponsorship is available.",
+    "location": "London, UK",
+    "remote": false
+  },
+  {
+    "job_id": "21",
+    "company": "DoorDash",
+    "title": "SWE III",
+    "description": "4 years of professional experience. No visa sponsorship. Existing work authorization is required.",
+    "location": "Dublin, Ireland",
+    "remote": false
+  },
+  {
+    "job_id": "22",
+    "company": "Emergent",
+    "title": "Software Engineer",
+    "description": "3–5 years of professional experience.",
+    "location": "London, Ontario, Canada",
+    "remote": false
+  },
+  {
+    "job_id": "23",
+    "company": "Fivetran",
+    "title": "Software Engineer",
+    "description": "3–5 years of professional experience.",
+    "location": "Manchester, UK",
+    "remote": false
+  },
+  {
+    "job_id": "24",
+    "company": "GitLab",
+    "title": "Software Engineer",
+    "description": "3–5 years of professional experience.",
+    "location": "Remote India",
+    "remote": true
+  },
+  {
+    "job_id": "25",
+    "company": "Glean",
+    "title": "Software Engineer",
+    "description": "3–5 years of professional experience.",
+    "location": "Worldwide",
+    "remote": true
+  },
+  {
+    "job_id": "26",
+    "company": "Google",
+    "title": "Software Engineer",
+    "description": "3–5 years of professional experience.",
+    "location": "Remote",
+    "remote": true
+  },
+  {
+    "job_id": "27",
+    "company": "Graviton Research Capital",
+    "title": "Backend Engineer",
+    "description": "3–5 years of professional experience.",
+    "location": "US-only remote",
+    "remote": true
+  },
+  {
+    "job_id": "28",
+    "company": "Groww",
+    "title": "Backend Engineer",
+    "description": "3–5 years of professional experience.",
+    "location": "Europe-only remote",
+    "remote": true
+  },
+  {
+    "job_id": "29",
+    "company": "Harness",
+    "title": "Software Engineer",
+    "description": "3–5 years of professional experience.",
+    "location": "APAC",
+    "remote": true
+  },
+  {
+    "job_id": "30",
+    "company": "Intuit",
+    "title": "Software Engineer",
+    "description": "3–5 years of professional experience. Candidates based in India are eligible.",
+    "location": "APAC",
+    "remote": true
+  },
+  {
+    "job_id": "31",
+    "company": "JioHotstar",
+    "title": "Software Engineer",
+    "description": "3–5 years of professional experience.",
+    "location": "Worldwide except India",
+    "remote": true
+  },
+  {
+    "job_id": "32",
+    "company": "Kong",
+    "title": "Software Engineer",
+    "description": "3–5 years of professional experience.",
+    "location": "Bengaluru, India (Hybrid)",
+    "remote": true
+  },
+  {
+    "job_id": "33",
+    "company": "LinkedIn",
+    "title": "Software Engineer",
+    "description": "7+ years of professional experience.",
+    "location": "India",
+    "remote": false
+  },
+  {
+    "job_id": "34",
+    "company": "Meesho",
+    "title": "Software Engineer",
+    "description": "0–1 years of professional experience.",
+    "location": "India",
+    "remote": false
+  },
+  {
+    "job_id": "35",
+    "company": "Meta",
+    "title": "Software Engineer",
+    "description": "Preferred qualifications: 8 years of professional experience.",
+    "location": "India",
+    "remote": false
+  },
+  {
+    "job_id": "36",
+    "company": "Microsoft",
+    "title": "Software Engineer",
+    "description": "3–5 years of professional experience. 5–6 years of professional experience.",
+    "location": "India",
+    "remote": false
+  },
+  {
+    "job_id": "37",
+    "company": "Millennium Management",
+    "title": "Technical Support Engineer",
+    "description": "3–5 years of professional experience.",
+    "location": "India",
+    "remote": false
+  },
+  {
+    "job_id": "38",
+    "company": "Unapproved Employer",
+    "title": "Software Engineer",
+    "description": "3–5 years of professional experience.",
+    "location": "India",
+    "remote": false
+  },
+  {
+    "job_id": "39",
+    "company": "Unapproved Dublin Ltd",
+    "title": "Software Engineer",
+    "description": "3–5 years of professional experience.",
+    "location": "Dublin, Ireland",
+    "remote": false
+  },
+  {
+    "job_id": "40",
+    "company": "Nutanix",
+    "title": "Software Engineer",
+    "description": "3–5 years of professional experience.",
+    "location": "Bengaluru, India; Dublin, Ireland",
+    "remote": false
+  }
+]

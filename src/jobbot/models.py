@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from datetime import datetime
+from enum import StrEnum
 
 ONSITE = "onsite"
 HYBRID = "hybrid"
@@ -16,6 +17,27 @@ WORKPLACE_PRESETS = (
 
 MAX_ROLES = 5
 MAX_LOCATIONS = 4
+
+
+class MatchClassification(StrEnum):
+    HIGH_MATCH = "HIGH_MATCH"
+    GOOD_MATCH = "GOOD_MATCH"
+    STRETCH_MATCH = "STRETCH_MATCH"
+    NEEDS_REVIEW = "NEEDS_REVIEW"
+    REJECTED = "REJECTED"
+
+
+class TargetRegion(StrEnum):
+    INDIA = "INDIA"
+    LONDON_DUBLIN = "LONDON_DUBLIN"
+    REMOTE_INDIA = "REMOTE_INDIA"
+
+
+@dataclass(frozen=True, slots=True)
+class JobLocation:
+    name: str
+    country_code: str = ""
+    work_mode: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -35,6 +57,46 @@ class Job:
     yoe_max: float | None = None  # None with yoe_min set = open ended ("5+ years")
     needs_detail: bool = False  # experience can only be read from a second request
     work_mode: str | None = None  # "onsite", "hybrid" or "remote" when the site says; None = unknown
+
+    company_id: str | None = None
+    company_identity: str | None = None  # original employer identity, retained for revalidation
+    company_priority: str | None = None
+    company_priority_category: str | None = None
+    board_identifier: str | None = None
+
+    # Evidence stays transient; no descriptions are persisted in PostgreSQL.
+    description: str = ""
+    required_qualifications: str = ""
+    preferred_qualifications: str = ""
+    structured_locations: tuple[JobLocation, ...] = ()
+    eligible_countries: tuple[str, ...] = ()
+    excluded_countries: tuple[str, ...] = ()
+    worldwide_eligible: bool | None = None
+    geographical_evidence: tuple[str, ...] = ()
+    match_classification: MatchClassification | None = None
+    match_reasons: tuple[str, ...] = ()
+    target_regions: tuple[TargetRegion, ...] = ()
+    published_experience_min: float | None = None
+    published_experience_max: float | None = None
+    experience_evidence_type: str = "unknown"
+    remote_eligibility_status: str = "Unverified"
+    sponsorship_status: str = "Unverified"
+    work_authorization_requirement: str = "Unverified"
+    role_category: str | None = None
+    role_needs_review: bool = False
+    seniority_label: str | None = None
+    updated_at: datetime | None = None
+    posting_date_evidence: str = "published"
+    official_application_url: str | None = None
+    official_application_verified: bool = False
+    canonical_job_id: str | None = None
+    canonical_posting_url: str | None = None
+    employer_requisition_id: str | None = None
+    employer_requisition_verified: bool = False
+    first_seen_at: datetime | None = None
+    last_seen_at: datetime | None = None
+    delivery_evidence_uncertain: bool = False
+    notification_label: str | None = None
 
     @property
     def uid(self) -> str:
@@ -98,6 +160,7 @@ class Watch:
     enabled: bool = True
     created_by: int | None = None
     created_at: datetime | None = None
+    managed_region: str | None = None
     query: SearchQuery = field(init=False)
 
     def __post_init__(self) -> None:

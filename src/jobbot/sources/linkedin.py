@@ -12,7 +12,10 @@ from ..filters import parse_experience
 from ..http import BlockedError, HttpClient, HttpError
 from ..models import HYBRID, ONSITE, REMOTE, Job, SearchQuery
 from ..util import clean, parse_relative_time, utcnow
-from .base import JobSource
+from .base import JobSource, SourceBatch, ScanUnit
+import hashlib
+import json
+from .discovery import request_batch
 
 log = logging.getLogger(__name__)
 
@@ -62,6 +65,7 @@ def parse_search_html(html: str, now: datetime) -> list[Job]:
                 location=location,
                 url=f"https://www.linkedin.com/jobs/view/{job_id}",
                 posted_at=posted,
+                posting_date_evidence="relative",
                 remote=True if "remote" in low else None,
                 yoe_min=exp[0] if exp else None,
                 yoe_max=exp[1] if exp else None,
@@ -80,7 +84,7 @@ def parse_detail_html(html: str) -> tuple[float, float | None] | None:
         parts.append(desc.get_text(" ", strip=True))
     for row in soup.select("li.description__job-criteria-item, span.description__job-criteria-text"):
         parts.append(row.get_text(" ", strip=True))
-    return parse_experience(" ".join(parts))
+    return parse_experience("\n".join(parts))
 
 
 def build_param_sets(query: SearchQuery, window: timedelta) -> list[dict[str, str]]:
@@ -114,7 +118,7 @@ def build_param_sets(query: SearchQuery, window: timedelta) -> list[dict[str, st
     for params in sets:
         if params not in unique:
             unique.append(params)
-    return unique[:MAX_REQUESTS_PER_FETCH]
+    return unique
 
 
 class LinkedInSource(JobSource):
@@ -125,24 +129,26 @@ class LinkedInSource(JobSource):
     def __init__(self, http: HttpClient) -> None:
         self.http = http
 
-    async def fetch(self, query: SearchQuery, window: timedelta) -> list[Job]:
-        jobs: dict[str, Job] = {}
-        now = utcnow()
-        blocked: BlockedError | None = None
-        for params in build_param_sets(query, window):
+    async def fetch_result(self,query,window,*,board_due=None):
+        units=[]
+        for params in request_batch(self,query.cache_key,build_param_sets(query,window),MAX_REQUESTS_PER_FETCH):
+            stable={k:v for k,v in params.items() if k!='f_TPR'}
+            scope=hashlib.sha256(json.dumps(stable,sort_keys=True).encode()).hexdigest()[:24]
+            unit=ScanUnit(scope);units.append(unit)
             try:
-                # LinkedIn answers a share of guest requests with a random 429, so retry before giving up.
-                html = await self.http.get_text(SEARCH_URL, params=params, block_retries=3)
-            except BlockedError as exc:
-                blocked = exc
-                break
-            for job in parse_search_html(html, now):
-                jobs.setdefault(job.job_id, job)
-        if blocked and not jobs:
-            raise blocked
-        if blocked:
-            log.warning("linkedin: blocked part-way, using %d jobs from earlier requests", len(jobs))
-        return list(jobs.values())
+                html=await self.http.get_text(SEARCH_URL,params=params,block_retries=3)
+                if re.search(r'captcha|sign in to see more',html,re.I):raise ValueError('public access restriction')
+                unit.jobs=parse_search_html(html,utcnow())
+            except (HttpError,ValueError) as exc:
+                unit.complete=False;unit.error=type(exc).__name__;unit.blocked=isinstance(exc,BlockedError)
+                unit.retry_after=getattr(exc,'retry_after',None)
+                if unit.blocked:break
+        return SourceBatch(units)
+
+    async def fetch(self,query,window):
+        batch=await self.fetch_result(query,window)
+        if not batch.jobs and any(u.blocked for u in batch.units):raise BlockedError(SEARCH_URL,429,'public source blocked')
+        return batch.jobs
 
     async def enrich(self, job: Job) -> Job | None:
         """Fetch the guest detail page and fill years when the listing states them.
@@ -158,7 +164,9 @@ class LinkedInSource(JobSource):
         except (BlockedError, HttpError) as exc:
             log.info("linkedin: could not enrich %s (%s); posting without years", job.job_id, exc)
             return replace(job, needs_detail=False)
+        soup = BeautifulSoup(html, 'html.parser')
+        desc = soup.select_one('div.show-more-less-html__markup')
+        body = desc.get_text('\n', strip=True)[:30000] if desc else ''
         exp = parse_detail_html(html)
-        if exp is None:
-            return replace(job, needs_detail=False)
-        return replace(job, yoe_min=exp[0], yoe_max=exp[1], needs_detail=False)
+        return replace(job, description=body, yoe_min=exp[0] if exp else job.yoe_min,
+                       yoe_max=exp[1] if exp else job.yoe_max, needs_detail=False)

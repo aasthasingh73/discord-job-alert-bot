@@ -6,12 +6,12 @@ services:
     env_file: .env
     environment:
       COMPANIES_FILE: /app/companies.json
+      TARGET_COMPANIES_FILE: /app/target_companies.json
     ports:
-      - "8080:8080"
-    # Uncomment to edit the followed companies without rebuilding the image:
-    # volumes:
-    #   - ./companies.json:/app/companies.json:ro
-    stop_grace_period: 20s
+      - "127.0.0.1:8080:8080"
+    # Bootstrap JSON is used only for the first registry initialization.
+    # Runtime company updates persist in PostgreSQL without an image rebuild.
+    stop_grace_period: 40s
     logging:
       driver: json-file
       options:

@@ -8,3 +8,12 @@ __pycache__/
 data/
 probe/
 tests/
+
+# Secrets and isolated local test artifacts
+.env.*
+!.env.example
+*.pem
+*.key
+.coverage
+htmlcov/
+.test-artifacts/

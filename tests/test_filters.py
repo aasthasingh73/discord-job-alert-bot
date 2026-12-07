@@ -41,17 +41,17 @@ def test_experience_overlap_3_to_10(job_min, job_max, expected):
 @pytest.mark.parametrize(
     "text, expected",
     [
-        ("We need 3-5 years of experience in Python", (3.0, 5.0)),
+        ("We need 3-5 years of experience in Python", None),  # Task 2: technology-specific/preferred, not overall mandatory experience.
         ("5+ years of backend development", (5.0, None)),
-        ("Minimum 4 years working with Go", (4.0, None)),
+        ("Minimum 4 years working with Go", None),  # Task 2: technology-specific/preferred, not overall mandatory experience.
         ("2 to 4 years experience", (2.0, 4.0)),
         ("at least 6 yrs in distributed systems", (6.0, None)),
         ("7 years of relevant experience", (7.0, None)),
         ("3+ YOE in backend systems", (3.0, None)),
-        ("Must have 4 yrs exp with React", (4.0, None)),
+        ("Must have 4 yrs exp with React", None),  # Task 2: technology-specific/preferred, not overall mandatory experience.
         ("experience of 3-5 years building APIs", (3.0, 5.0)),
-        ("experience of 5 years preferred", (5.0, None)),
-        ("Requires 2 years of Kotlin", (2.0, None)),
+        ("experience of 5 years preferred", None),  # Task 2: technology-specific/preferred, not overall mandatory experience.
+        ("Requires 2 years of Kotlin", None),  # Task 2: technology-specific/preferred, not overall mandatory experience.
         ("5 years required", (5.0, None)),
         ("Great culture and snacks", None),
         ("", None),
@@ -61,19 +61,19 @@ def test_parse_experience(text, expected):
     assert parse_experience(text) == expected
 
 
-def test_parse_experience_takes_the_first_requirement():
+def test_parse_experience_keeps_preferred_separate():
     assert parse_experience("Requires 3-5 years. Bonus: 10+ years leading teams") == (3.0, 5.0)
 
 
 @pytest.mark.parametrize(
     "title, expected",
     [
-        ("Software Engineer II", (2.0, 6.0)),
-        ("SDE-3", (4.0, 9.0)),
-        ("Senior Software Engineer", (4.0, None)),
-        ("Staff Engineer", (7.0, None)),
-        ("Software Engineering Intern", (0.0, 0.0)),
-        ("Associate Software Engineer", (0.0, 2.0)),
+        ("Software Engineer II", None),  # Task 2: never fabricate years from a title.
+        ("SDE-3", None),  # Task 2: never fabricate years from a title.
+        ("Senior Software Engineer", None),  # Task 2: never fabricate years from a title.
+        ("Staff Engineer", None),  # Task 2: never fabricate years from a title.
+        ("Software Engineering Intern", None),  # Task 2: never fabricate years from a title.
+        ("Associate Software Engineer", None),  # Task 2: never fabricate years from a title.
         ("Backend Engineer", None),
     ],
 )
@@ -143,7 +143,7 @@ def test_city_and_country_matching():
 def test_remote_region_rules():
     q = build_query("x", 0, 50, "India", "remote")
     assert location_matches(make_job(location="Worldwide", remote=True), q)
-    assert location_matches(make_job(location="Remote", remote=True), q)
+    assert not location_matches(make_job(location="Remote", remote=True), q)  # Eligibility unknown.
     assert location_matches(make_job(location="Remote - India", remote=True), q)
     assert not location_matches(make_job(location="US Only", remote=True), q)
     assert not location_matches(make_job(location="Remote - EMEA", remote=True), q)
@@ -153,7 +153,7 @@ def test_remote_region_rules():
 def test_workplace_both_accepts_city_or_remote():
     q = build_query("x", 0, 50, "India", "both")
     assert location_matches(make_job(location="Pune, India", remote=False), q)
-    assert location_matches(make_job(location="Anywhere", remote=True), q)
+    assert not location_matches(make_job(location="Anywhere", remote=True), q)  # No explicit worldwide meaning.
     assert not location_matches(make_job(location="London, UK", remote=False), q)
 
 

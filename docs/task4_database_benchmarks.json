@@ -1,0 +1,322 @@
+{
+  "method": "asyncpg connection query loggers; actual submitted SQL strings split at statement separators; includes transaction controls and pool reset commands; excludes startup, seed/registry setup, preparation cycles and schema cleanup",
+  "watches": 3,
+  "approved_companies": 95,
+  "cycles_per_30_day_month": 720,
+  "provider_billed_operations": "Not measured; provider-specific. No current free quota assumed.",
+  "rows": [
+    {
+      "workload": "no_new_jobs",
+      "logical_database_operations": 12,
+      "driver_query_calls": 19,
+      "submitted_sql_statements": 40,
+      "pool_reset_statements": 28,
+      "transaction_control_statements": 2,
+      "statements_by_verb": {
+        "UPDATE": 4,
+        "SELECT": 9,
+        "CLOSE": 7,
+        "UNLISTEN": 7,
+        "RESET": 7,
+        "BEGIN": 1,
+        "INSERT": 4,
+        "COMMIT": 1
+      },
+      "monthly_submitted_sql_at_720_cycles": 28800,
+      "result": {
+        "cycle": 2,
+        "report": {
+          "watches": 3,
+          "posted": 0,
+          "baselined": 0,
+          "errors": {},
+          "db_ops": 12,
+          "discovered": 0,
+          "observed": 100,
+          "rejected": 200,
+          "pending": 0,
+          "retryable": 0,
+          "unknown": 0,
+          "suppressed": 100,
+          "skipped": false,
+          "completed": true
+        },
+        "unique_canonical_vacancies": 100,
+        "observed_source_listings": 100,
+        "completed_baseline_scopes": 576,
+        "baseline_suppressed": 100,
+        "states": {
+          "SUPPRESSED": 100
+        },
+        "retries": 0,
+        "mock_messages": 0,
+        "mock_delivered_cards": 0,
+        "duplicate_alerts": 0,
+        "database_operations": 12
+      }
+    },
+    {
+      "workload": "10_new_jobs",
+      "logical_database_operations": 29,
+      "driver_query_calls": 42,
+      "submitted_sql_statements": 81,
+      "pool_reset_statements": 52,
+      "transaction_control_statements": 8,
+      "statements_by_verb": {
+        "UPDATE": 9,
+        "SELECT": 17,
+        "CLOSE": 13,
+        "UNLISTEN": 13,
+        "RESET": 13,
+        "BEGIN": 4,
+        "INSERT": 5,
+        "COMMIT": 4,
+        "WITH": 3
+      },
+      "monthly_submitted_sql_at_720_cycles": 58320,
+      "result": {
+        "cycle": 2,
+        "report": {
+          "watches": 3,
+          "posted": 10,
+          "baselined": 0,
+          "errors": {},
+          "db_ops": 29,
+          "discovered": 10,
+          "observed": 110,
+          "rejected": 220,
+          "pending": 0,
+          "retryable": 0,
+          "unknown": 0,
+          "suppressed": 100,
+          "skipped": false,
+          "completed": true
+        },
+        "unique_canonical_vacancies": 110,
+        "observed_source_listings": 110,
+        "completed_baseline_scopes": 576,
+        "baseline_suppressed": 100,
+        "states": {
+          "SUPPRESSED": 100,
+          "DELIVERED": 10
+        },
+        "retries": 0,
+        "mock_messages": 1,
+        "mock_delivered_cards": 10,
+        "duplicate_alerts": 0,
+        "database_operations": 29
+      }
+    },
+    {
+      "workload": "50_new_jobs",
+      "logical_database_operations": 40,
+      "driver_query_calls": 58,
+      "submitted_sql_statements": 112,
+      "pool_reset_statements": 72,
+      "transaction_control_statements": 12,
+      "statements_by_verb": {
+        "UPDATE": 12,
+        "SELECT": 24,
+        "CLOSE": 18,
+        "UNLISTEN": 18,
+        "RESET": 18,
+        "BEGIN": 6,
+        "INSERT": 5,
+        "COMMIT": 6,
+        "WITH": 5
+      },
+      "monthly_submitted_sql_at_720_cycles": 80640,
+      "result": {
+        "cycle": 2,
+        "report": {
+          "watches": 3,
+          "posted": 15,
+          "baselined": 0,
+          "errors": {},
+          "db_ops": 40,
+          "discovered": 50,
+          "observed": 150,
+          "rejected": 300,
+          "pending": 35,
+          "retryable": 0,
+          "unknown": 0,
+          "suppressed": 100,
+          "skipped": false,
+          "completed": true
+        },
+        "unique_canonical_vacancies": 150,
+        "observed_source_listings": 150,
+        "completed_baseline_scopes": 576,
+        "baseline_suppressed": 100,
+        "states": {
+          "SUPPRESSED": 100,
+          "PENDING": 35,
+          "DELIVERED": 15
+        },
+        "retries": 0,
+        "mock_messages": 2,
+        "mock_delivered_cards": 15,
+        "duplicate_alerts": 0,
+        "database_operations": 40
+      }
+    },
+    {
+      "workload": "500_existing_initial_baseline",
+      "logical_database_operations": 23,
+      "driver_query_calls": 34,
+      "submitted_sql_statements": 58,
+      "pool_reset_statements": 32,
+      "transaction_control_statements": 4,
+      "statements_by_verb": {
+        "UPDATE": 4,
+        "SELECT": 19,
+        "CLOSE": 8,
+        "UNLISTEN": 8,
+        "RESET": 8,
+        "BEGIN": 2,
+        "COMMIT": 2,
+        "INSERT": 6,
+        "WITH": 1
+      },
+      "monthly_submitted_sql_at_720_cycles": 41760,
+      "result": {
+        "cycle": 2,
+        "report": {
+          "watches": 3,
+          "posted": 0,
+          "baselined": 500,
+          "errors": {},
+          "db_ops": 23,
+          "discovered": 500,
+          "observed": 500,
+          "rejected": 1000,
+          "pending": 0,
+          "retryable": 0,
+          "unknown": 0,
+          "suppressed": 500,
+          "skipped": false,
+          "completed": true
+        },
+        "unique_canonical_vacancies": 500,
+        "observed_source_listings": 500,
+        "completed_baseline_scopes": 576,
+        "baseline_suppressed": 500,
+        "states": {
+          "SUPPRESSED": 500
+        },
+        "retries": 0,
+        "mock_messages": 0,
+        "mock_delivered_cards": 0,
+        "duplicate_alerts": 0,
+        "database_operations": 23
+      }
+    },
+    {
+      "workload": "partial_source_failure",
+      "logical_database_operations": 29,
+      "driver_query_calls": 42,
+      "submitted_sql_statements": 81,
+      "pool_reset_statements": 52,
+      "transaction_control_statements": 8,
+      "statements_by_verb": {
+        "UPDATE": 9,
+        "SELECT": 17,
+        "CLOSE": 13,
+        "UNLISTEN": 13,
+        "RESET": 13,
+        "BEGIN": 4,
+        "INSERT": 5,
+        "COMMIT": 4,
+        "WITH": 3
+      },
+      "monthly_submitted_sql_at_720_cycles": 58320,
+      "result": {
+        "cycle": 2,
+        "report": {
+          "watches": 3,
+          "posted": 10,
+          "baselined": 0,
+          "errors": {
+            "jobicy": "partial or unavailable",
+            "ashby": "partial or unavailable"
+          },
+          "db_ops": 29,
+          "discovered": 10,
+          "observed": 110,
+          "rejected": 220,
+          "pending": 0,
+          "retryable": 0,
+          "unknown": 0,
+          "suppressed": 100,
+          "skipped": false,
+          "completed": true
+        },
+        "unique_canonical_vacancies": 110,
+        "observed_source_listings": 110,
+        "completed_baseline_scopes": 576,
+        "baseline_suppressed": 100,
+        "states": {
+          "SUPPRESSED": 100,
+          "DELIVERED": 10
+        },
+        "retries": 0,
+        "mock_messages": 1,
+        "mock_delivered_cards": 10,
+        "duplicate_alerts": 0,
+        "database_operations": 29
+      }
+    },
+    {
+      "workload": "notification_retry",
+      "logical_database_operations": 28,
+      "driver_query_calls": 41,
+      "submitted_sql_statements": 80,
+      "pool_reset_statements": 52,
+      "transaction_control_statements": 8,
+      "statements_by_verb": {
+        "UPDATE": 9,
+        "SELECT": 17,
+        "CLOSE": 13,
+        "UNLISTEN": 13,
+        "RESET": 13,
+        "BEGIN": 4,
+        "INSERT": 4,
+        "COMMIT": 4,
+        "WITH": 3
+      },
+      "monthly_submitted_sql_at_720_cycles": 57600,
+      "result": {
+        "cycle": 3,
+        "report": {
+          "watches": 3,
+          "posted": 10,
+          "baselined": 0,
+          "errors": {},
+          "db_ops": 28,
+          "discovered": 0,
+          "observed": 110,
+          "rejected": 220,
+          "pending": 0,
+          "retryable": 0,
+          "unknown": 0,
+          "suppressed": 100,
+          "skipped": false,
+          "completed": true
+        },
+        "unique_canonical_vacancies": 110,
+        "observed_source_listings": 110,
+        "completed_baseline_scopes": 576,
+        "baseline_suppressed": 100,
+        "states": {
+          "SUPPRESSED": 100,
+          "DELIVERED": 10
+        },
+        "retries": 10,
+        "mock_messages": 1,
+        "mock_delivered_cards": 10,
+        "duplicate_alerts": 0,
+        "database_operations": 28
+      }
+    }
+  ]
+}

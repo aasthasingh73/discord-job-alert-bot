@@ -1,0 +1,174 @@
+[
+  {
+    "company": "Airbnb",
+    "source": "greenhouse",
+    "board_id": "airbnb",
+    "checked_at": "2026-12-06T23:35:59.707756+00:00",
+    "verified": false,
+    "evidence": "https://careers.airbnb.com/: official page fetched; exact board link not found. https://boards-api.greenhouse.io/v1/boards/airbnb/jobs?content=true: public endpoint schema valid. Checked 2026-12-06T23:35:59.707756+00:00."
+  },
+  {
+    "company": "Cloudflare",
+    "source": "greenhouse",
+    "board_id": "cloudflare",
+    "checked_at": "2026-12-06T23:36:01.428623+00:00",
+    "verified": false,
+    "evidence": "https://www.cloudflare.com/careers/: official page fetched; exact board link not found. https://boards-api.greenhouse.io/v1/boards/cloudflare/jobs?content=true: public endpoint schema valid. Checked 2026-12-06T23:36:01.428623+00:00."
+  },
+  {
+    "company": "Coinbase",
+    "source": "greenhouse",
+    "board_id": "coinbase",
+    "checked_at": "2026-12-06T23:36:04.594200+00:00",
+    "verified": false,
+    "evidence": "https://www.coinbase.com/careers/positions: official page fetched; exact board link not found. https://boards-api.greenhouse.io/v1/boards/coinbase/jobs?content=true: public endpoint schema valid. Checked 2026-12-06T23:36:04.594200+00:00."
+  },
+  {
+    "company": "CRED",
+    "source": "lever",
+    "board_id": "cred",
+    "checked_at": "2026-12-06T23:36:06.188547+00:00",
+    "verified": false,
+    "evidence": "https://careers.cred.club/: official page fetched; exact board link not found. https://api.lever.co/v0/postings/cred?mode=json: public endpoint schema valid. Checked 2026-12-06T23:36:06.188547+00:00."
+  },
+  {
+    "company": "Databricks",
+    "source": "greenhouse",
+    "board_id": "databricks",
+    "checked_at": "2026-12-06T23:36:08.001073+00:00",
+    "verified": false,
+    "evidence": "https://www.databricks.com/company/careers/open-positions: official page fetched; exact board link not found. https://boards-api.greenhouse.io/v1/boards/databricks/jobs?content=true: public endpoint schema valid. Checked 2026-12-06T23:36:08.001073+00:00."
+  },
+  {
+    "company": "Fivetran",
+    "source": "greenhouse",
+    "board_id": "fivetran",
+    "checked_at": "2026-12-06T23:36:09.280653+00:00",
+    "verified": false,
+    "evidence": "https://www.fivetran.com/careers: official page fetched; exact board link not found. https://boards-api.greenhouse.io/v1/boards/fivetran/jobs?content=true: public endpoint schema valid. Checked 2026-12-06T23:36:09.280653+00:00."
+  },
+  {
+    "company": "GitLab",
+    "source": "greenhouse",
+    "board_id": "gitlab",
+    "checked_at": "2026-12-06T23:36:13.127324+00:00",
+    "verified": false,
+    "evidence": "https://about.gitlab.com/jobs/: official page unavailable: HttpError; exact board link not found. https://boards-api.greenhouse.io/v1/boards/gitlab/jobs?content=true: public endpoint schema valid. Checked 2026-12-06T23:36:13.127324+00:00."
+  },
+  {
+    "company": "Groww",
+    "source": "greenhouse",
+    "board_id": "groww",
+    "checked_at": "2026-12-06T23:36:14.352606+00:00",
+    "verified": false,
+    "evidence": "https://groww.in/careers: official page fetched; exact board link not found. https://boards-api.greenhouse.io/v1/boards/groww/jobs?content=true: public endpoint schema valid. Checked 2026-12-06T23:36:14.352606+00:00."
+  },
+  {
+    "company": "Meesho",
+    "source": "lever",
+    "board_id": "meesho",
+    "checked_at": "2026-12-06T23:36:17.031289+00:00",
+    "verified": false,
+    "evidence": "https://www.meesho.io/jobs: official page fetched; exact board link not found. https://api.lever.co/v0/postings/meesho?mode=json: public endpoint schema valid. Checked 2026-12-06T23:36:17.031289+00:00."
+  },
+  {
+    "company": "MongoDB",
+    "source": "greenhouse",
+    "board_id": "mongodb",
+    "checked_at": "2026-12-06T23:36:20.196387+00:00",
+    "verified": false,
+    "evidence": "https://www.mongodb.com/company/careers: official page fetched; exact board link not found. https://boards-api.greenhouse.io/v1/boards/mongodb/jobs?content=true: public endpoint schema valid. Checked 2026-12-06T23:36:20.196387+00:00."
+  },
+  {
+    "company": "Rubrik",
+    "source": "greenhouse",
+    "board_id": "rubrik",
+    "checked_at": "2026-12-06T23:36:21.202397+00:00",
+    "verified": false,
+    "evidence": "https://www.rubrik.com/company/careers: official page unavailable: BlockedError; exact board link not found. https://boards-api.greenhouse.io/v1/boards/rubrik/jobs?content=true: public endpoint schema valid. Checked 2026-12-06T23:36:21.202397+00:00."
+  },
+  {
+    "company": "Sarvam AI",
+    "source": "ashby",
+    "board_id": "sarvam",
+    "checked_at": "2026-12-06T23:36:23.589309+00:00",
+    "verified": true,
+    "evidence": "https://www.sarvam.ai/careers: official page fetched; exact board link found. https://api.ashbyhq.com/posting-api/job-board/sarvam: public endpoint schema valid. Checked 2026-12-06T23:36:23.589309+00:00. Existing Ashby adapter parsed 47 public listings successfully; no notifications sent.",
+    "parsed_jobs": 47
+  },
+  {
+    "company": "Stripe",
+    "source": "greenhouse",
+    "board_id": "stripe",
+    "checked_at": "2026-12-06T23:36:25.066571+00:00",
+    "verified": false,
+    "evidence": "https://stripe.com/jobs/search: official page fetched; exact board link not found. https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true: public endpoint schema valid. Checked 2026-12-06T23:36:25.066571+00:00."
+  },
+  {
+    "company": "Twilio",
+    "source": "greenhouse",
+    "board_id": "twilio",
+    "checked_at": "2026-12-06T23:36:28.121403+00:00",
+    "verified": false,
+    "evidence": "https://www.twilio.com/en-us/company/jobs: official page fetched; exact board link not found. https://boards-api.greenhouse.io/v1/boards/twilio/jobs?content=true: public endpoint schema valid. Checked 2026-12-06T23:36:28.121403+00:00."
+  },
+  {
+    "company": "Zeta",
+    "source": "lever",
+    "board_id": "zeta",
+    "checked_at": "2026-12-06T23:36:29.726025+00:00",
+    "verified": false,
+    "evidence": "https://www.zeta.tech/us/careers/: official page fetched; exact board link not found. https://api.lever.co/v0/postings/zeta?mode=json: public endpoint schema valid. Checked 2026-12-06T23:36:29.726025+00:00."
+  },
+  {
+    "company": "Zapier",
+    "source": "ashby",
+    "board_id": "zapier",
+    "checked_at": "2026-12-06T23:36:30.971849+00:00",
+    "verified": true,
+    "evidence": "https://zapier.com/jobs: official page fetched; exact board link found. https://api.ashbyhq.com/posting-api/job-board/zapier: public endpoint schema valid. Checked 2026-12-06T23:36:30.971849+00:00. Existing Ashby adapter parsed 6 public listings successfully; no notifications sent.",
+    "parsed_jobs": 6
+  },
+  {
+    "company": "Supabase",
+    "source": "ashby",
+    "board_id": "supabase",
+    "checked_at": "2026-12-06T23:36:31.304305+00:00",
+    "verified": true,
+    "evidence": "https://supabase.com/careers: official page fetched; exact board link found. https://api.ashbyhq.com/posting-api/job-board/supabase: public endpoint schema valid. Checked 2026-12-06T23:36:31.304305+00:00. Existing Ashby adapter parsed 83 public listings successfully; no notifications sent.",
+    "parsed_jobs": 83
+  },
+  {
+    "company": "Apollo.io",
+    "source": "ashby",
+    "board_id": "apollo",
+    "checked_at": "2026-12-06T23:36:34.600900+00:00",
+    "verified": true,
+    "evidence": "https://www.apollo.io/careers: official page fetched; exact board link found. https://api.ashbyhq.com/posting-api/job-board/apollo: public endpoint schema valid. Checked 2026-12-06T23:36:34.600900+00:00. Existing Ashby adapter parsed 36 public listings successfully; no notifications sent.",
+    "parsed_jobs": 36
+  },
+  {
+    "company": "ClickHouse",
+    "source": "ashby",
+    "board_id": "clickhouse",
+    "checked_at": "2026-12-06T23:36:37.247539+00:00",
+    "verified": false,
+    "evidence": "https://clickhouse.com/company/careers: official page unavailable: HttpError; exact board link not found. https://api.ashbyhq.com/posting-api/job-board/clickhouse: public endpoint schema valid. Checked 2026-12-06T23:36:37.247539+00:00."
+  },
+  {
+    "company": "Snowflake",
+    "source": "ashby",
+    "board_id": "snowflake",
+    "checked_at": "2026-12-06T23:36:40.540444+00:00",
+    "verified": false,
+    "evidence": "https://careers.snowflake.com/: official page fetched; exact board link not found. https://api.ashbyhq.com/posting-api/job-board/snowflake: public endpoint schema valid. Checked 2026-12-06T23:36:40.540444+00:00."
+  },
+  {
+    "company": "Druva",
+    "source": "greenhouse",
+    "board_id": "druva",
+    "checked_at": "2026-12-06T23:36:43.155320+00:00",
+    "verified": false,
+    "evidence": "https://www.druva.com/about/careers: official page fetched; exact board link not found. https://boards-api.greenhouse.io/v1/boards/druva/jobs?content=true: public endpoint schema valid. Checked 2026-12-06T23:36:43.155320+00:00."
+  }
+]

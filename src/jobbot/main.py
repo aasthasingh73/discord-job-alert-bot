@@ -7,31 +7,40 @@ import signal
 import discord
 
 from .bot import JobBot
+from .company_registry import CompanyRegistry, RegistryError
 from .config import Settings
 from .health import start_health_server
 from .http import HttpClient
 from .service import JobService
 from .sources import build_sources
-from .sources.company_boards import load_companies
 from .store import DatabaseError, open_store
 
 log = logging.getLogger("jobbot")
 
 
 async def _main(settings: Settings) -> None:
+    settings.validate_routing()
     try:
-        store = await open_store(settings.database_url)
+        store = await open_store(settings.database_url, allow_memory=settings.allow_memory_backend)
     except DatabaseError as exc:
         raise SystemExit(f"Startup failed: {exc}") from exc
 
     http = HttpClient(min_delay=settings.http_min_delay)
-    companies = load_companies(settings.companies_file)
-    sources = build_sources(http, settings.enabled_sources, companies)
+    registry = CompanyRegistry(store.backend)
+    try:
+        await registry.start(settings.target_companies_file)
+    except (RegistryError, DatabaseError):
+        await store.close()
+        raise SystemExit("Startup failed: company registry unavailable; notifications disabled") from None
+    await store.configure_regions(settings)
+    sources = build_sources(http, settings.enabled_sources, registry)
     if not sources:
+        await http.close()
+        await store.close()
         raise SystemExit("No job sources are enabled. Check ENABLED_SOURCES.")
     log.info("sources: %s", ", ".join(s.name for s in sources))
 
-    bot = JobBot(settings, store, JobService(sources), http)
+    bot = JobBot(settings, store, JobService(sources, registry), http)
     runner = await start_health_server(bot, settings.port)
 
     loop = asyncio.get_running_loop()

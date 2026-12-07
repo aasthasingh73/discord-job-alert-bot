@@ -1,0 +1,382 @@
+[
+  {
+    "name": "1mind",
+    "priority": "Tier 2 · Priority watch"
+  },
+  {
+    "name": "Adobe",
+    "priority": "Watch"
+  },
+  {
+    "name": "AiPrise",
+    "priority": "Tier 2 · Priority watch"
+  },
+  {
+    "name": "Airbnb",
+    "priority": "Watch"
+  },
+  {
+    "name": "Amazon",
+    "priority": "Tier 1 · Salary evidence; openings live"
+  },
+  {
+    "name": "Apple",
+    "priority": "Watch"
+  },
+  {
+    "name": "Atlassian",
+    "priority": "Tier 1 · Salary evidence"
+  },
+  {
+    "name": "Barracuda Networks",
+    "priority": "Tier 2 · Apply-worthy"
+  },
+  {
+    "name": "Broadcom",
+    "priority": "Watch"
+  },
+  {
+    "name": "Cloudflare",
+    "priority": "Tier 1 · Salary research"
+  },
+  {
+    "name": "Cohesity",
+    "priority": "Watch"
+  },
+  {
+    "name": "Coinbase",
+    "priority": "Tier 2 · Priority watch"
+  },
+  {
+    "name": "Confluent",
+    "priority": "Tier 2 · Priority watch"
+  },
+  {
+    "name": "Coupang",
+    "priority": "Watch"
+  },
+  {
+    "name": "CRED",
+    "priority": "Watch"
+  },
+  {
+    "name": "D. E. Shaw",
+    "priority": "Watch"
+  },
+  {
+    "name": "Databricks",
+    "priority": "Tier 1 · Salary research"
+  },
+  {
+    "name": "Deel",
+    "priority": "Tier 2 · Stretch salary watch"
+  },
+  {
+    "name": "DevRev",
+    "priority": "Tier 2 · Priority watch"
+  },
+  {
+    "name": "DocuSign",
+    "priority": "Watch"
+  },
+  {
+    "name": "DoorDash",
+    "priority": "Opportunistic · Role-fit watch"
+  },
+  {
+    "name": "Emergent",
+    "priority": "Tier 2 · Priority watch"
+  },
+  {
+    "name": "Fivetran",
+    "priority": "Watch"
+  },
+  {
+    "name": "GitLab",
+    "priority": "Tier 1 · Salary research"
+  },
+  {
+    "name": "Glean",
+    "priority": "Watch"
+  },
+  {
+    "name": "Google",
+    "priority": "Tier 2 · Priority watch"
+  },
+  {
+    "name": "Graviton Research Capital",
+    "priority": "Watch"
+  },
+  {
+    "name": "Groww",
+    "priority": "Tier 2 · Priority watch"
+  },
+  {
+    "name": "Harness",
+    "priority": "Tier 2 · Priority watch"
+  },
+  {
+    "name": "Intuit",
+    "priority": "Watch"
+  },
+  {
+    "name": "JioHotstar",
+    "priority": "Secondary"
+  },
+  {
+    "name": "Kong",
+    "priority": "Tier 2 · Apply-worthy"
+  },
+  {
+    "name": "LinkedIn",
+    "priority": "Tier 1 · Salary research"
+  },
+  {
+    "name": "Meesho",
+    "priority": "Watch"
+  },
+  {
+    "name": "Meta",
+    "priority": "Watch"
+  },
+  {
+    "name": "Microsoft",
+    "priority": "Watch"
+  },
+  {
+    "name": "Millennium Management",
+    "priority": "Watch"
+  },
+  {
+    "name": "MongoDB",
+    "priority": "Watch"
+  },
+  {
+    "name": "Navi",
+    "priority": "Watch"
+  },
+  {
+    "name": "Nutanix",
+    "priority": "Tier 2 · Priority watch"
+  },
+  {
+    "name": "NVIDIA",
+    "priority": "Watch"
+  },
+  {
+    "name": "Oracle",
+    "priority": "Tier 2 · Priority watch"
+  },
+  {
+    "name": "Palo Alto Networks",
+    "priority": "Watch"
+  },
+  {
+    "name": "PhonePe",
+    "priority": "Watch"
+  },
+  {
+    "name": "Postman",
+    "priority": "Tier 2 · Salary-conditional"
+  },
+  {
+    "name": "Qube Research & Technologies",
+    "priority": "Tier 1 · Salary research"
+  },
+  {
+    "name": "Rippling",
+    "priority": "Tier 2 · Priority watch"
+  },
+  {
+    "name": "Rox",
+    "priority": "Watch"
+  },
+  {
+    "name": "Rubrik",
+    "priority": "Tier 1 · Salary evidence"
+  },
+  {
+    "name": "Salesforce",
+    "priority": "Watch"
+  },
+  {
+    "name": "Sarvam AI",
+    "priority": "Tier 2 · Priority watch"
+  },
+  {
+    "name": "ServiceNow",
+    "priority": "Watch"
+  },
+  {
+    "name": "Socure",
+    "priority": "Tier 2 · Apply-worthy"
+  },
+  {
+    "name": "Spreetail",
+    "priority": "Opportunistic · Role-fit"
+  },
+  {
+    "name": "Sprinklr",
+    "priority": "Tier 2 · Priority watch"
+  },
+  {
+    "name": "Stripe",
+    "priority": "Tier 2 · Priority watch"
+  },
+  {
+    "name": "ThoughtSpot",
+    "priority": "Tier 2 · Priority watch"
+  },
+  {
+    "name": "Tower Research Capital",
+    "priority": "Watch"
+  },
+  {
+    "name": "Twilio",
+    "priority": "Watch"
+  },
+  {
+    "name": "Uber",
+    "priority": "Tier 2 · Priority watch"
+  },
+  {
+    "name": "UiPath",
+    "priority": "Watch"
+  },
+  {
+    "name": "Walmart Global Tech",
+    "priority": "Watch"
+  },
+  {
+    "name": "YipitData",
+    "priority": "Opportunistic · Role-fit"
+  },
+  {
+    "name": "Zepto",
+    "priority": "Tier 2 · Priority watch"
+  },
+  {
+    "name": "Zeta",
+    "priority": "Tier 2 · Priority watch"
+  },
+  {
+    "name": "Zomato",
+    "priority": "Tier 2 · Salary-conditional"
+  },
+  {
+    "name": "Disney (India)",
+    "priority": "Opportunistic · Apply-worthy"
+  },
+  {
+    "name": "Zapier",
+    "priority": "Tier 1 · Salary research"
+  },
+  {
+    "name": "Automattic",
+    "priority": "Tier 1 · Salary research"
+  },
+  {
+    "name": "Grafana Labs",
+    "priority": "Tier 2 · Stretch salary watch"
+  },
+  {
+    "name": "Everis (Pebble)",
+    "priority": "Tier 1 · Salary research"
+  },
+  {
+    "name": "DualEntry",
+    "priority": "Tier 2 · Stretch salary watch"
+  },
+  {
+    "name": "Supabase",
+    "priority": "Tier 2 · Salary-conditional"
+  },
+  {
+    "name": "Apollo.io",
+    "priority": "Tier 1 · Salary research"
+  },
+  {
+    "name": "Buffer",
+    "priority": "Tier 2 · Salary-conditional"
+  },
+  {
+    "name": "ClickHouse",
+    "priority": "Tier 2 · Salary-conditional"
+  },
+  {
+    "name": "Cartesia",
+    "priority": "Tier 2 · Salary-conditional"
+  },
+  {
+    "name": "Sardine",
+    "priority": "Tier 2 · Stretch salary watch"
+  },
+  {
+    "name": "Moloco",
+    "priority": "Tier 1 · Salary research"
+  },
+  {
+    "name": "IMC Trading",
+    "priority": "Tier 2 · Stretch salary watch"
+  },
+  {
+    "name": "Optiver",
+    "priority": "Tier 2 · Stretch salary watch"
+  },
+  {
+    "name": "Citadel Securities",
+    "priority": "Tier 2 · Stretch salary watch"
+  },
+  {
+    "name": "Da Vinci",
+    "priority": "Tier 2 · Stretch salary watch"
+  },
+  {
+    "name": "Snowflake",
+    "priority": "Opportunistic · Role-fit watch"
+  },
+  {
+    "name": "Druva",
+    "priority": "Opportunistic · Role-fit watch"
+  },
+  {
+    "name": "BrowserStack",
+    "priority": "Opportunistic · Role-fit watch"
+  },
+  {
+    "name": "Juspay",
+    "priority": "Opportunistic · Role-fit watch"
+  },
+  {
+    "name": "Arcesium",
+    "priority": "Opportunistic · Role-fit watch"
+  },
+  {
+    "name": "Quadeye",
+    "priority": "Opportunistic · Role-fit watch"
+  },
+  {
+    "name": "YugabyteDB",
+    "priority": "Tier 2 · Salary validation watch"
+  },
+  {
+    "name": "CrowdStrike",
+    "priority": "Opportunistic · Role-fit watch"
+  },
+  {
+    "name": "SentinelOne",
+    "priority": "Opportunistic · Role-fit watch"
+  },
+  {
+    "name": "Arista Networks",
+    "priority": "Opportunistic · Role-fit watch"
+  },
+  {
+    "name": "6sense",
+    "priority": "Opportunistic · Role-fit watch"
+  },
+  {
+    "name": "Autodesk",
+    "priority": "Opportunistic · Role-fit watch"
+  }
+]

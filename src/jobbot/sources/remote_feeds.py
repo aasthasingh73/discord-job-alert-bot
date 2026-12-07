@@ -9,10 +9,11 @@ from datetime import timedelta
 from typing import Any
 
 from ..filters import is_india, parse_experience
-from ..http import HttpClient
+from ..http import HttpClient, HttpError, BlockedError
 from ..models import REMOTE, Job, SearchQuery
 from ..util import clean, parse_datetime, strip_html
-from .base import FeedSource, JobSource
+from .base import FeedSource, JobSource, ScanUnit, SourceBatch
+from .discovery import request_batch, scan_json_requests
 
 log = logging.getLogger(__name__)
 
@@ -33,7 +34,7 @@ def parse_remoteok(payload: list[dict[str, Any]]) -> list[Job]:
         title = clean(item.get("position"))
         if not job_id or not title:
             continue
-        exp = parse_experience(f"{title} {strip_html(item.get('description'))}")
+        exp = parse_experience(f"{title}\n{strip_html(item.get('description'))}")
         jobs.append(
             Job(
                 source="remoteok",
@@ -41,10 +42,11 @@ def parse_remoteok(payload: list[dict[str, Any]]) -> list[Job]:
                 job_id=job_id,
                 title=title,
                 company=clean(item.get("company")),
-                location=clean(item.get("location")) or "Worldwide",
+                location=clean(item.get("location")),
                 url=item.get("url") or item.get("apply_url") or "https://remoteok.com",
                 posted_at=parse_datetime(item.get("epoch") or item.get("date")),
                 remote=True,
+                description=strip_html(item.get('description'))[:30000],
                 yoe_min=exp[0] if exp else None,
                 yoe_max=exp[1] if exp else None,
             )
@@ -64,18 +66,12 @@ class RemoteOKSource(FeedSource):
         return _wants_remote(query)
 
     async def load(self) -> list[Job]:
-        return parse_remoteok(await self.http.get_json("https://remoteok.com/api"))
+        payload = await self.http.get_json("https://remoteok.com/api")
+        if not isinstance(payload,list):raise ValueError("invalid remote feed response")
+        return parse_remoteok(payload)
 
 
 # -------------------------------------------------------------------------- Jobicy
-
-_JOBICY_LEVELS = {
-    "junior": (0.0, 2.0),
-    "midlevel": (2.0, 5.0),
-    "mid-level": (2.0, 5.0),
-    "senior": (5.0, None),
-}
-
 
 def parse_jobicy(payload: dict[str, Any]) -> list[Job]:
     jobs: list[Job] = []
@@ -84,10 +80,7 @@ def parse_jobicy(payload: dict[str, Any]) -> list[Job]:
         title = clean(item.get("jobTitle"))
         if not job_id or not title:
             continue
-        exp = parse_experience(f"{title} {strip_html(item.get('jobDescription'))}")
-        if exp is None:
-            level = _JOBICY_LEVELS.get(str(item.get("jobLevel") or "").strip().lower())
-            exp = level
+        exp = parse_experience(f"{title}\n{strip_html(item.get('jobDescription'))}")
         geo = item.get("jobGeo")
         location = ", ".join(geo) if isinstance(geo, list) else clean(geo)
         jobs.append(
@@ -97,10 +90,12 @@ def parse_jobicy(payload: dict[str, Any]) -> list[Job]:
                 job_id=job_id,
                 title=title,
                 company=clean(item.get("companyName")),
-                location=location or "Anywhere",
+                location=location,
                 url=item.get("url") or "https://jobicy.com",
                 posted_at=parse_datetime(item.get("pubDate")),
                 remote=True,
+                description=strip_html(item.get('jobDescription'))[:30000],
+                seniority_label=clean(item.get('jobLevel')) or None,
                 yoe_min=exp[0] if exp else None,
                 yoe_max=exp[1] if exp else None,
             )
@@ -121,6 +116,7 @@ class JobicySource(FeedSource):
 
     async def load(self) -> list[Job]:
         payload = await self.http.get_json("https://jobicy.com/api/v2/remote-jobs", params={"count": 100})
+        if not isinstance(payload,dict) or not isinstance(payload.get("jobs"),list):raise ValueError("invalid job feed response")
         return parse_jobicy(payload)
 
 
@@ -149,7 +145,7 @@ def parse_wwr(xml_text: str) -> list[Job]:
         company, _, title = raw_title.partition(": ")
         if not title:
             company, title = "", raw_title
-        exp = parse_experience(f"{title} {strip_html(item.findtext('description'))}")
+        exp = parse_experience(f"{title}\n{strip_html(item.findtext('description'))}")
         jobs.append(
             Job(
                 source="weworkremotely",
@@ -157,10 +153,11 @@ def parse_wwr(xml_text: str) -> list[Job]:
                 job_id=link.rstrip("/").rsplit("/", 1)[-1],
                 title=title,
                 company=company,
-                location=clean(item.findtext("region")) or "Anywhere",
+                location=clean(item.findtext("region")),
                 url=link,
                 posted_at=parse_datetime(item.findtext("pubDate")),
                 remote=True,
+                description=strip_html(item.findtext('description'))[:30000],
                 yoe_min=exp[0] if exp else None,
                 yoe_max=exp[1] if exp else None,
             )
@@ -192,29 +189,29 @@ class WeWorkRemotelySource(JobSource):
         self._cache[url] = (time.monotonic(), jobs)
         return jobs
 
-    async def fetch(self, query: SearchQuery, window: timedelta) -> list[Job]:
+    async def fetch(self, query, window):
+        return (await self.fetch_result(query,window)).jobs
+
+    async def fetch_result(self, query, window, *, board_due=None):
         urls = [_WWR_PROGRAMMING]
         if any(_is_engineering_role(r) and "devops" in r.lower() for r in query.roles):
             urls.append(_WWR_DEVOPS)
         if any(not _is_engineering_role(r) for r in query.roles):
             urls = [_WWR_ALL]
-        jobs: dict[str, Job] = {}
+        units=[]
         for url in urls:
-            for job in await self._feed(url):
-                jobs.setdefault(job.job_id, job)
-        return list(jobs.values())
+            cached=self._cache.get(url)
+            unit=ScanUnit(url,cached=bool(cached and time.monotonic()-cached[0]<self.ttl_seconds))
+            units.append(unit)
+            try:unit.jobs=await self._feed(url)
+            except (HttpError,ValueError) as exc:
+                unit.complete=False;unit.error=type(exc).__name__;unit.blocked=isinstance(exc,BlockedError)
+                unit.retry_after=getattr(exc,'retry_after',None)
+        return SourceBatch(units)
 
 
 # ------------------------------------------------------------------------ Himalayas
 
-_HIMALAYAS_SENIORITY = {
-    "entry-level": (0.0, 2.0),
-    "mid-level": (2.0, 5.0),
-    "senior": (5.0, None),
-    "manager": (6.0, None),
-    "director": (10.0, None),
-    "executive": (12.0, None),
-}
 HIMALAYAS_SEARCH = "https://himalayas.app/jobs/api/search"
 
 
@@ -237,12 +234,7 @@ def parse_himalayas(payload: dict[str, Any]) -> list[Job]:
         title = clean(item.get("title"))
         if not guid or not title:
             continue
-        levels = [_HIMALAYAS_SENIORITY[s.lower()] for s in item.get("seniority") or [] if s.lower() in _HIMALAYAS_SENIORITY]
-        exp = parse_experience(f"{title} {strip_html(item.get('description'))}")
-        if exp is None and levels:
-            low = min(l[0] for l in levels)
-            highs = [l[1] for l in levels]
-            exp = (low, None if any(h is None for h in highs) else max(h for h in highs if h is not None))
+        exp = parse_experience(f"{title}\n{strip_html(item.get('description'))}")
         restrictions = item.get("locationRestrictions") or []
         jobs.append(
             Job(
@@ -251,10 +243,14 @@ def parse_himalayas(payload: dict[str, Any]) -> list[Job]:
                 job_id=guid,
                 title=title,
                 company=clean(item.get("companyName")),
-                location=", ".join(restrictions) if restrictions else "Worldwide",
+                location=", ".join(restrictions),
                 url=item.get("applicationLink") or guid,
                 posted_at=parse_datetime(item.get("pubDate")),
                 remote=True,
+                description=strip_html(item.get('description'))[:30000],
+                eligible_countries=tuple(str(c) for c in restrictions),
+                geographical_evidence=('Himalayas locationRestrictions explicitly supplied.',) if restrictions else (),
+                seniority_label=', '.join(item.get('seniority') or []) or None,
                 yoe_min=exp[0] if exp else None,
                 yoe_max=exp[1] if exp else None,
             )
@@ -272,16 +268,18 @@ class HimalayasSource(JobSource):
     def supports(self, query: SearchQuery) -> bool:
         return _wants_remote(query)
 
-    async def fetch(self, query: SearchQuery, window: timedelta) -> list[Job]:
-        countries = ["IN"] if is_india(query.locations) else list(query.locations[:2])
+    async def fetch(self, query, window):
+        return (await self.fetch_result(query, window)).jobs
+
+    async def fetch_result(self, query, window, *, board_due=None):
+        countries = ["IN"] if is_india(query.locations) else list(query.locations)
         seniority = seniority_for_range(query.yoe_min, query.yoe_max)
         found: dict[str, Job] = {}
-        for role in query.roles[:3]:
+        plan = []
+        for role in query.roles:
             for country in countries:
                 params: dict[str, Any] = {"q": role, "country": country, "sort": "recent", "page": 1}
                 if seniority and not (query.yoe_min <= 0 and query.yoe_max >= 50):
                     params["seniority"] = ",".join(seniority)
-                payload = await self.http.get_json(HIMALAYAS_SEARCH, params=params)
-                for job in parse_himalayas(payload):
-                    found.setdefault(job.job_id, job)
-        return list(found.values())
+                plan.append(params)
+        return await scan_json_requests(self, query.cache_key, plan, 6, HIMALAYAS_SEARCH, parse_himalayas)

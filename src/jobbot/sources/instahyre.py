@@ -10,8 +10,9 @@ from typing import Any
 from ..filters import is_india
 from ..http import HttpClient, HttpError
 from ..models import HYBRID, ONSITE, REMOTE, Job, SearchQuery
-from ..util import clean
+from ..util import clean, strip_html
 from .base import JobSource
+from .discovery import request_batch, scan_json_requests
 
 log = logging.getLogger(__name__)
 
@@ -86,14 +87,15 @@ class InstahyreSource(JobSource):
 
     def __init__(self, http: HttpClient) -> None:
         self.http = http
-        self._detail_cache: OrderedDict[str, tuple[float | None, float | None, bool]] = OrderedDict()
+        self._detail_cache: OrderedDict[str, dict[str, Any]] = OrderedDict()
 
     def supports(self, query: SearchQuery) -> bool:
         return is_india(query.locations)
 
-    async def fetch(self, query: SearchQuery, window: timedelta) -> list[Job]:
-        found: dict[str, Job] = {}
-        requests = 0
+    async def fetch(self, query, window):
+        return (await self.fetch_result(query, window)).jobs
+
+    async def fetch_result(self, query, window, *, board_due=None):
         city = city_for_instahyre(query)
         locations: list[str | None]
         wants_place = ONSITE in query.workplaces or HYBRID in query.workplaces
@@ -104,24 +106,15 @@ class InstahyreSource(JobSource):
         else:
             locations = [city] if city else [None]
             locations.append("Work From Home")
+        plan = []
         for role in query.roles:
             for location in locations:
                 for years in years_to_query(query):
-                    if requests >= MAX_REQUESTS_PER_FETCH:
-                        return list(found.values())
-                    params: dict[str, Any] = {
-                        "skills": role,
-                        "years": years,
-                        "offset": 0,
-                        "limit": PAGE_SIZE,
-                    }
+                    params: dict[str, Any] = {'skills':role,'years':years,'offset':0,'limit':PAGE_SIZE}
                     if location:
-                        params["location"] = location
-                    requests += 1
-                    payload = await self.http.get_json(SEARCH_URL, params=params, headers=HEADERS)
-                    for job in parse_search_json(payload):
-                        found.setdefault(job.job_id, job)
-        return list(found.values())
+                        params['location'] = location
+                    plan.append(params)
+        return await scan_json_requests(self, query.cache_key, plan, MAX_REQUESTS_PER_FETCH, SEARCH_URL, parse_search_json, headers=HEADERS)
 
     async def enrich(self, job: Job) -> Job | None:
         cached = self._detail_cache.get(job.job_id)
@@ -136,15 +129,17 @@ class InstahyreSource(JobSource):
                 raise
             low = detail.get("workex_min")
             high = detail.get("workex_max")
-            cached = (
-                float(low) if low is not None else None,
-                float(high) if high is not None else None,
-                bool(detail.get("is_active", True)),
-            )
+            cached = {
+                'yoe_min': float(low) if low is not None else None,
+                'yoe_max': float(high) if high is not None else None,
+                'active': bool(detail.get('is_active', True)),
+                'description': strip_html(detail.get('description') or detail.get('job_description'))[:30000],
+                'location': clean(detail.get('locations')) or job.location,
+            }
             self._detail_cache[job.job_id] = cached
             while len(self._detail_cache) > 3000:
                 self._detail_cache.popitem(last=False)
-        low, high, active = cached
-        if not active:
+        if not cached['active']:
             return None
-        return replace(job, yoe_min=low, yoe_max=high, needs_detail=False)
+        return replace(job, yoe_min=cached['yoe_min'], yoe_max=cached['yoe_max'],
+                       description=cached['description'], location=cached['location'], needs_detail=False)

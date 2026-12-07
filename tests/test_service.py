@@ -1,8 +1,12 @@
 from datetime import timedelta
 
-from conftest import NOW, make_job, run
+from conftest import test_registry, NOW, make_job, run
 from jobbot.filters import build_query
-from jobbot.service import JobService
+from jobbot.service import JobService as StrictJobService
+
+def JobService(sources):
+    return StrictJobService(sources, test_registry())
+
 from jobbot.sources.base import JobSource, SourceError
 
 QUERY = build_query("software engineer", 3, 10, "India or remote", "both")
@@ -24,11 +28,11 @@ def job(source, job_id, **kw):
     return make_job(source=source, job_id=job_id, posted_at=NOW - timedelta(minutes=20), **kw)
 
 
-def test_same_job_from_two_sources_is_listed_once():
+def test_uncertain_cross_source_identity_is_not_falsely_merged():
     a = StubSource("a", [job("a", "1", company="Zeta")])
     b = StubSource("b", [job("b", "9", company="Zeta"), job("b", "10", company="Other")])
     result = run(JobService([a, b]).collect(QUERY, timedelta(hours=1), now=NOW))
-    assert sorted(j.company for j in result.jobs) == ["Other", "Zeta"]
+    assert sorted(j.company for j in result.jobs) == ["Other", "Zeta", "Zeta"]
     assert result.ok_sources == {"a", "b"} and not result.errors
 
 

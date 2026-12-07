@@ -1,9 +1,13 @@
-from conftest import make_job, run
+from conftest import test_registry, make_job, run
 from jobbot.bot import JobBot
 from jobbot.config import Settings
 from jobbot.formatting import chunk_embeds, job_embed
 from jobbot.http import HttpClient
-from jobbot.service import JobService
+from jobbot.service import JobService as StrictJobService
+
+def JobService(sources):
+    return StrictJobService(sources, test_registry())
+
 from jobbot.store import MemoryBackend, Store
 
 
@@ -19,7 +23,7 @@ def test_commands_are_registered():
 
     async def check():
         names = {c.name for c in bot.tree.get_commands()}
-        assert names == {"watch", "jobs", "botstatus"}
+        assert names == {"watch", "jobs", "botstatus", "companies"}
         watch = next(c for c in bot.tree.get_commands() if c.name == "watch")
         assert {c.name for c in watch.commands} == {"add", "list", "remove", "pause", "resume"}
         add = next(c for c in watch.commands if c.name == "add")
