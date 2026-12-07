@@ -34,7 +34,7 @@ After successful setup, runtime configuration can be transferred to the existing
 
 ## Safe mapping migration
 
-`target_companies.json` is only a seed; PostgreSQL is authoritative. `scripts/migrate_verified_mappings.py` is read-only by default. Apply requires the reviewed revision and manifest SHA-256, locks the registry row, appends/updates only reviewed board mappings and audits before/after. It preserves company IDs, priorities, pauses, removals, watches, baselines and notification history, and is idempotent.
+`target_companies.json` is only a seed; PostgreSQL is authoritative. `scripts/migrate_verified_mappings.py` is read-only by default. Apply requires the reviewed revision and manifest SHA-256, locks the registry row, appends/updates only reviewed board mappings and independently verified employer aliases and audits before/after. It preserves company IDs, priorities, pauses, removals, watches, baselines and notification history, and is idempotent.
 
 An explicitly reviewed manifest flag can activate Airbnb's **untouched revision-one pending bootstrap candidate** after verification. This is not an administrative disable. Once any registry administration occurs, existing disabled candidates remain disabled. Verified disabled mappings are always preserved. Audit-recorded removed mappings/companies are never resurrected. New company cadence metadata is added only when absent.
 
@@ -52,4 +52,6 @@ The prior image can run with these additive board mappings and tables; it ignore
 
 Three verified feeds totaled about 3.9 MB / 345 postings. Their requests remain sequential inside the existing Greenhouse adapter; no per-listing requests. The Gmail engine shares one cache across sources/watches. History planning copies table indexes and replaces changed records instead of deep-copying every payload; email fingerprint indexing is lazy. Cooperative heartbeat yields and between-watch lease renewal are preserved. No additional cloud instance/database or paid plan is required.
 
-Final validation before release: **683 tests passed**, including all 16 disposable-local PostgreSQL checks. One final Linux/amd64 Docker build and network-disabled 256 MB smoke check passed. Secret scans and `git diff --check` passed. Genuine Gmail authorization/samples are still absent, so production Gmail must remain disabled.
+Final validation before release: **685 tests passed**, including all 16 disposable-local PostgreSQL checks. The initial release exposed two explicit provider-name aliases missing from runtime mapping; these were corrected and all three feeds passed actual adapter validation. A necessary corrective Linux/amd64 Docker build and network-disabled 256 MB smoke check passed. Secret scans and `git diff --check` passed. Genuine Gmail authorization/samples are still absent, so production Gmail must remain disabled.
+
+The alias correction adds only `IMC` → IMC Trading and `DoorDash India` → DoorDash. The same revision-locked migration appends these evidence-backed aliases, preserves existing namespace ownership and removed-alias tombstones, and is idempotent. No broader company filtering exception is introduced.

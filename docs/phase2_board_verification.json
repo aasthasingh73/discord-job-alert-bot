@@ -158,7 +158,9 @@
       ]
     },
     "complete": true,
-    "bytes": 1000809
+    "bytes": 1000809,
+    "runtime_adapter_verified": true,
+    "verified_feed_company_alias": "IMC"
   },
   {
     "company": "Stripe",
@@ -285,7 +287,8 @@
       ]
     },
     "complete": true,
-    "bytes": 2743606
+    "bytes": 2743606,
+    "runtime_adapter_verified": true
   },
   {
     "company": "Coupang",
@@ -482,7 +485,9 @@
       ]
     },
     "complete": true,
-    "bytes": 173330
+    "bytes": 173330,
+    "runtime_adapter_verified": true,
+    "verified_feed_company_alias": "DoorDash India"
   },
   {
     "company": "DoorDash",

@@ -119,5 +119,19 @@
         ]
       }
     }
+  ],
+  "aliases": [
+    {
+      "company_id": "bc0a04e9-4542-56c0-a921-43335e5b6810",
+      "name": "IMC",
+      "evidence": "Explicit company_name in the documented Greenhouse imc public feed, whose ownership is verified by the company careers page; live runtime validation 2026-12-07T20:28:00+00:00.",
+      "verified_at": "2026-12-07T20:28:00+00:00"
+    },
+    {
+      "company_id": "40738b99-c012-5251-bb15-4da8701a209f",
+      "name": "DoorDash India",
+      "evidence": "Explicit company_name in the documented Greenhouse doordashindia public feed, whose ownership is verified by the company careers page; live runtime validation 2026-12-07T20:28:00+00:00.",
+      "verified_at": "2026-12-07T20:28:00+00:00"
+    }
   ]
 }

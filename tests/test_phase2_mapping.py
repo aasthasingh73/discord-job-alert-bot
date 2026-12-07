@@ -25,6 +25,8 @@ def test_seed_preserves_all_company_identities_and_priorities():
 def original_records():
     # Reconstruct the relevant pre-migration state without depending on Git in CI.
     records=json.loads(Path('target_companies.json').read_text())
+    for c in records:
+        c['aliases']=[a for a in c['aliases'] if not any(a['name']==row['name'] and c['company_id']==row['company_id'] for row in MANIFEST.get('aliases',[]))]
     for row in MANIFEST['mappings']:
         c=next(c for c in records if c['company_id']==row['company_id'])
         if c['display_name']=='Airbnb':
@@ -91,4 +93,37 @@ def test_migration_dry_run_and_revision_guard():
         upsert=conn.writes[0][0].split('DO UPDATE SET')[1]
         assert 'enabled=CASE WHEN $10' in upsert and 'company_id=' not in upsert.split('WHERE')[0]
         assert all(args[-1] is False for sql,args in conn.writes if 'INSERT INTO jobbot_company_boards' in sql)
+    asyncio.run(check())
+
+
+def test_verified_alias_plan_preserves_namespace_and_removal_choices():
+    from jobbot.mapping_migration import plan_aliases
+    records=original_records();changes,skipped=plan_aliases(records,MANIFEST)
+    assert {a['name'] for a in changes}=={'IMC','DoorDash India'}
+    row=changes[0]
+    additions,skips=plan_aliases(records,MANIFEST,[(row['company_id'],row['normalized_name'])])
+    assert len(additions)==1 and any('never resurrected' in r['reason'] for r in skips)
+    for addition in changes:
+        company=next(c for c in records if c['company_id']==addition['company_id'])
+        company['aliases'].append({k:addition[k] for k in ['name','evidence','verified_at']})
+    assert not plan_aliases(records,MANIFEST)[0]
+
+
+def test_public_feed_names_pass_strict_runtime_mapping():
+    from datetime import timedelta
+    from jobbot.company_registry import CompanyRegistry
+    from jobbot.store import MemoryBackend
+    from jobbot.sources.company_boards import GreenhouseSource
+    class Http:
+        async def get_json(self,url,**kwargs):
+            slug=url.split('/boards/')[1].split('/')[0]
+            name={'imc':'IMC','doordashindia':'DoorDash India'}[slug]
+            return {'jobs':[dict(id=1234567,title='Backend Software Engineer II',company_name=name,
+                absolute_url=f'https://boards.greenhouse.io/{slug}/jobs/1234567',
+                location={'name':'Bengaluru, India'},content='Required experience: 3-5 years.')],'meta':{'total':1}}
+    async def check():
+        registry=CompanyRegistry(MemoryBackend());await registry.start('target_companies.json')
+        result=await GreenhouseSource(Http(),registry).fetch_result(None,timedelta(hours=1),board_due=lambda s,b:b in {'imc','doordashindia'})
+        assert len(result.units)==2 and all(u.complete and len(u.jobs)==1 for u in result.units)
+        assert {j.company for j in result.jobs}=={'IMC Trading','DoorDash'}
     asyncio.run(check())
