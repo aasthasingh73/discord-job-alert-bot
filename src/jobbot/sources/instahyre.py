@@ -31,6 +31,23 @@ _INSTAHYRE_CITIES = {
 }
 
 
+def published_locations(value):
+    if isinstance(value,str):return clean(value)
+    if isinstance(value,list):
+        parts=[]
+        for item in value:
+            name=item if isinstance(item,str) else item.get('name') if isinstance(item,dict) else None
+            if isinstance(name,str) and clean(name):parts.append(clean(name))
+        return '; '.join(dict.fromkeys(parts))
+    return ''
+
+
+def published_description(value):
+    if isinstance(value,str):return strip_html(value)[:30000]
+    if isinstance(value,list):return '\n'.join(strip_html(part) for part in value if isinstance(part,str))[:30000]
+    return ''
+
+
 def years_to_query(query: SearchQuery) -> list[int]:
     """Instahyre's `years` filter keeps jobs whose range contains that number, so ask for
     the ends (and middle) of the wanted range and let the experience filter do the rest."""
@@ -59,7 +76,7 @@ def parse_search_json(payload: dict[str, Any]) -> list[Job]:
         title = clean(obj.get("title") or obj.get("candidate_title"))
         if not job_id or not title:
             continue
-        location = clean(obj.get("locations"))
+        location = published_locations(obj.get("locations"))
         employer = obj.get("employer") or {}
         remote = "work from home" in location.lower()
         jobs.append(
@@ -133,8 +150,8 @@ class InstahyreSource(JobSource):
                 'yoe_min': float(low) if low is not None else None,
                 'yoe_max': float(high) if high is not None else None,
                 'active': bool(detail.get('is_active', True)),
-                'description': strip_html(detail.get('description') or detail.get('job_description'))[:30000],
-                'location': clean(detail.get('locations')) or job.location,
+                'description': published_description(detail.get('description') or detail.get('job_description')),
+                'location': published_locations(detail.get('locations')) or job.location,
             }
             self._detail_cache[job.job_id] = cached
             while len(self._detail_cache) > 3000:

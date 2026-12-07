@@ -1,0 +1,71 @@
+import asyncio
+from dataclasses import replace
+from datetime import timedelta
+from unittest.mock import AsyncMock,patch
+import pytest
+from conftest import make_job,run
+from jobbot.company_registry import CompanyRegistry
+from jobbot.company_exclusions import POLICY
+from jobbot.sources.base import FeedSource,ScanUnit,SourceBatch
+from jobbot.service import JobService
+from jobbot.store import MemoryBackend
+from jobbot.models import SearchQuery
+from jobbot.util import utcnow
+
+
+@pytest.mark.parametrize('source',['linkedin','instahyre','remoteok','himalayas','jobicy','weworkremotely'])
+def test_all_additions_and_exclusions_reuse_general_source_pipeline(source):
+    async def check():
+        r=CompanyRegistry(MemoryBackend());await r.start('target_companies.json')
+        jobs=[make_job(source=source,job_id=str(i),posted_at=utcnow(),company=c['display_name'],title='Backend Software Engineer II',description='Build backend APIs. Required 3-5 years of professional software engineering experience.') for i,c in enumerate(POLICY['additions']+POLICY['excluded'])]
+        class Source:
+            name=source;min_poll_interval_seconds=0;undated=False
+            def supports(self,q):return True
+            async def fetch_result(self,*a,**kw):return SourceBatch([ScanUnit('all',jobs)])
+        service=JobService([Source()],r)
+        query=SearchQuery(roles=('software engineer',),yoe_min=2,yoe_max=6,locations=('India',))
+        result=await service.collect(query,timedelta(days=1),now=utcnow())
+        assert {j.company for j in result.observed_jobs}=={c['display_name'] for c in POLICY['additions']}
+        assert len(result.jobs)==14 and len(next(iter(service._cache.values()))[1])==14
+    run(check())
+
+
+def test_feed_cache_drops_unapproved_descriptions_and_refreshes_after_company_change():
+    async def check():
+        r=CompanyRegistry(MemoryBackend());await r.start('target_companies.json')
+        class Feed(FeedSource):
+            async def load(self):return [make_job(company='Adyen'),make_job(company='Unapproved company')]
+        feed=Feed();feed.registry=r;feed.load=AsyncMock(side_effect=feed.load)
+        assert len(await feed.fetch(None,timedelta(hours=1)))==1
+        assert len(feed._cache[1])==1
+        await r.pause(r.lookup('Adyen').company_id)
+        assert not await feed.fetch(None,timedelta(hours=1))
+        assert feed.load.await_count==2
+    run(check())
+
+
+def test_background_lease_renews_during_long_source_wait_and_stops_after_cycle():
+    from test_reliable_polling import setup,cycle
+    async def check():
+        p,s,r,store,pub,w=await setup()
+        original=p.history.renew;p.history.renew=AsyncMock(side_effect=original)
+        async def slow(*args,**kwargs):
+            await asyncio.sleep(.05)
+            return SourceBatch([ScanUnit('all',[])])
+        s.fetch_result=slow
+        with patch('jobbot.poller.LEASE_SECONDS',.03):
+            result=await cycle(p,utcnow())
+        assert result.completed and p.history.renew.await_count>=3
+        count=p.history.renew.await_count;await asyncio.sleep(.03)
+        assert p.history.renew.await_count==count
+    run(check())
+
+
+def test_policy_caches_are_bounded_and_reuse_identical_published_requirements():
+    from jobbot.personal_policy import published_experience,role_suitability,_published_experience,_role_suitability
+    _published_experience.cache_clear();_role_suitability.cache_clear()
+    j=make_job(description='3-5 years of professional software engineering experience.')
+    assert published_experience(j)==published_experience(replace(j,source='other'))
+    assert role_suitability(j)==role_suitability(replace(j,source='other'))
+    assert _published_experience.cache_info().hits==1 and _role_suitability.cache_info().hits==1
+    assert _published_experience.cache_info().maxsize==4096

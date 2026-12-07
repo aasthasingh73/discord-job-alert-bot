@@ -16,9 +16,9 @@ def test_seed_preserves_all_company_identities_and_priorities():
     from jobbot.company_registry import load_approved
     approved=load_approved('approved_companies.json')
     after=load_bootstrap('target_companies.json')
-    assert len(after)==95
+    assert len(after)==106
     assert {(c.company_id,c.display_name,c.original_priority) for c in approved}=={(c.company_id,c.display_name,c.original_priority) for c in after}
-    assert sum(any(b.enabled and b.verification_status=='verified' for b in c.boards) for c in after)==28
+    assert sum(any(b.enabled and b.verification_status=='verified' for b in c.boards) for c in after)==34
     assert len(json.loads(Path('docs/phase2_official_research.json').read_text()))==70
 
 
@@ -127,3 +127,16 @@ def test_public_feed_names_pass_strict_runtime_mapping():
         assert len(result.units)==2 and all(u.complete and len(u.jobs)==1 for u in result.units)
         assert {j.company for j in result.jobs}=={'IMC Trading','DoorDash'}
     asyncio.run(check())
+
+
+def test_unrelated_runtime_changes_do_not_turn_unverified_candidates_into_user_pauses():
+    from jobbot.mapping_migration import untouched_bootstrap_candidates
+    import copy
+    before=original_records();after=copy.deepcopy(before)
+    after[0]['enabled']=False
+    audits=[dict(operation='pause',changes={'before':before,'after':after})]
+    keys=untouched_bootstrap_candidates(before,after,audits)
+    airbnb=next(c for c in before if c['display_name']=='Airbnb')
+    assert (airbnb['company_id'],'greenhouse','airbnb') in keys
+    audits.append(dict(operation='set_board',changes={'before':after,'after':after}))
+    assert not untouched_bootstrap_candidates(before,after,audits)

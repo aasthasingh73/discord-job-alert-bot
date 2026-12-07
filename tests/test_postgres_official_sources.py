@@ -26,12 +26,13 @@ def test_pg_verified_mapping_merge_preserves_pauses_removed_companies_priorities
         await r.pause(socure.company_id);await r.update_priority(socure.company_id,'Watch · custom retained')
         removed=r.lookup('AiPrise').company_id;await r.remove(removed);await r.add('Task Five Runtime Company','Tier 2')
         proposals=json.load(open('docs/task5_live_integration_results.json'))['verified_mapping_proposals']
-        changed=await apply_verified_proposals(r,proposals);assert changed==24
+        expected=sum(r.lookup(proposal['company'],enabled_only=False) is not None for proposal in proposals)
+        changed=await apply_verified_proposals(r,proposals);assert changed==expected
         reloaded=CompanyRegistry(backend);await reloaded.start('not-a-seed-file')
         current=reloaded.lookup('Socure',enabled_only=False)
         assert current.original_priority==original and current.effective_priority=='Watch · custom retained' and not current.enabled
         assert reloaded.lookup('AiPrise',enabled_only=False) is None and reloaded.lookup('Task Five Runtime Company')
-        assert len(reloaded.list_companies())==95
+        assert len(reloaded.list_companies())==106
         assert reloaded.verified_boards('smartrecruiters') and any(b.board_id=='AristaNetworks' for c,b in reloaded.verified_boards('smartrecruiters'))
         assert await backend._pool.fetchval("SELECT count(*) FROM jobbot_notifications WHERE record->>'state'='DELIVERED'")==1
         assert await backend._pool.fetchval("SELECT count(*) FROM jobbot_seen WHERE job_id='legacy-retained'")==1

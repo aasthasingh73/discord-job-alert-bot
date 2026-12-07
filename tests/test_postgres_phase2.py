@@ -86,5 +86,5 @@ def test_pg_untouched_bootstrap_can_activate_verified_candidate_only(monkeypatch
             again=await migrate_mappings(conn,MANIFEST)
             assert not again['changes'] and not again['alias_changes']
         registry=CompanyRegistry(backend);await registry.start('missing.json')
-        assert sum(any(b.enabled for b in c.boards) for c in registry.list_companies())==28
+        assert sum(any(b.enabled for b in c.boards) for c in registry.list_companies())==34
     run(isolated(check,monkeypatch))

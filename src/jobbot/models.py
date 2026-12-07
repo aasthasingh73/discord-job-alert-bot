@@ -99,6 +99,13 @@ class Job:
     notification_label: str | None = None
     salary_text: str | None = None
     ingestion_revision: int | None = None
+    fixed_comp_min_lpa: float | None = None
+    fixed_comp_max_lpa: float | None = None
+    total_comp_min_lpa: float | None = None
+    total_comp_max_lpa: float | None = None
+    compensation_evidence: str = ''
+    compensation_status: str = 'Unknown fixed compensation'
+    compensation_preference: str = 'Unknown / verify compensation'
 
     @property
     def uid(self) -> str:

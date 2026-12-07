@@ -44,7 +44,7 @@ def test_pg_actual_company_commands_confirmed_import_rollback_and_reload(monkeyp
         assert c.original_priority=='Watch' and c.current_priority=='Tier 1' and c.pending_careers_url
         assert loaded.lookup('PG Imported')
         exported=await company_command(bot,'export');data=exported.messages[-1]['file'].fp.getvalue()
-        assert len(json.loads(data))==97
+        assert len(json.loads(data))==108
         snapshot=await backend.load_registry();cache=r.export_data()
         await backend._pool.execute("""CREATE FUNCTION reject_task3() RETURNS trigger LANGUAGE plpgsql AS $$
             BEGIN RAISE EXCEPTION 'injected task3 audit failure'; END $$;

@@ -10,6 +10,7 @@ from .personal_policy import workplace_mode
 from .models import Job, SearchQuery, MatchClassification
 from .discord_safety import safe_text, safe_url
 from .util import truncate
+from .compensation import compensation_text
 
 SOURCE_COLORS = {
     "linkedin": 0x0A66C2,
@@ -79,6 +80,7 @@ def job_embed(job: Job) -> discord.Embed:
     embed.set_footer(text=safe_text(f'via {job.source_label}',120))
     if job.salary_text:
         embed.add_field(name='Salary (as published)',value=safe_text(job.salary_text,200),inline=False)
+    embed.add_field(name='Compensation evidence',value=safe_text(compensation_text(job),350),inline=False)
     return embed
 
 

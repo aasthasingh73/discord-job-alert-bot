@@ -171,10 +171,10 @@ def test_import_dry_run_merge_confirmation_export_round_trip_and_failure():
         result=await company_command(bot,'import',attachment=attachment)
         assert r.revision==before and 'Dry run' in result.text()
         view=result.messages[-1]['view'];await view.confirm.callback(Interaction())
-        assert r.lookup('Imported Employer') and len(r.list_companies())==96
+        assert r.lookup('Imported Employer') and len(r.list_companies())==107
         exported=await company_command(bot,'export');f=exported.messages[-1]['file']
         data=f.fp.getvalue();records=parse_import(data,r)
-        assert len(records)==96 and b'DATABASE_URL' not in data and b'"recruiter":' not in data and b'"recruiter_email":' not in data and b'private@test' not in data
+        assert len(records)==107 and b'DATABASE_URL' not in data and b'"recruiter":' not in data and b'"recruiter_email":' not in data and b'private@test' not in data
         await company_command(bot,'import',attachment=attachment)
         view=next(iter(bot.tree.get_command('companies').pending))
         snapshot=r.export_data();r.backend.save_registry=AsyncMock(side_effect=DatabaseError('simulated'))
@@ -268,7 +268,7 @@ def test_manual_paused_unknown_partial_and_status_no_secrets():
         result=Interaction(channel=10);await jobs.callback(result,region='All')
         assert 'unavailable' in result.text().lower() and 'private-error-token' not in result.text()
         status=Interaction();await bot.tree.get_command('botstatus').callback(status)
-        assert '95 total' in status.text() and '94 active' in status.text()
+        assert '106 total' in status.text() and '105 active' in status.text()
         assert 'Board health:' in status.text() and 'PostgreSQL://' not in status.text()
         assert 'mock' not in status.text() and 'Polling interval' in status.text()
         await bot.close()
@@ -348,9 +348,9 @@ def test_runtime_coverage_counts_pause_and_unknown_health():
     async def check():
         bot=await bot_fixture();r=bot.service.registry
         before=coverage_summary(r)
-        assert before==dict(total=95,active=95,paused=0,verified=28,general_source_only=0,pending=17,custom_required=50)
+        assert before==dict(total=106,active=106,paused=0,verified=34,general_source_only=7,pending=16,custom_required=49)
         await r.pause(r.lookup('Supabase').company_id)
-        assert coverage_summary(r)['verified']==28 and coverage_summary(r)['paused']==1
+        assert coverage_summary(r)['verified']==34 and coverage_summary(r)['paused']==1
         result=await company_command(bot,'coverage')
         assert 'not current board health' in result.text()
         assert bot.store.ops==r.backend.ops
@@ -403,7 +403,7 @@ def test_demo_uses_actual_handlers_and_publisher_without_live_sync():
     spec=importlib.util.spec_from_file_location('demo_discord',Path('scripts/demo_discord_interface.py'))
     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
     result=run(module.demonstrate())
-    assert result['runtime_company_count']==97 and result['export_record_count']==97
+    assert result['runtime_company_count']==108 and result['export_record_count']==108
     assert len(result['steps'])==16 and len(result['mock_channel_messages'])==3
     assert result['live_discord_messages']==0 and result['live_command_syncs']==0
 

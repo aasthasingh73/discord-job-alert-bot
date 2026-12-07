@@ -51,3 +51,22 @@ def test_cooldown_starts_only_after_retries_run_out():
     with pytest.raises(BlockedError):
         run(client.get_bytes("https://x.test/a", block_retries=2))
     assert len(calls) == 3
+
+
+def test_per_request_response_budget_fails_without_retry():
+    from jobbot.http import ResponseBudgetError
+    class Content:
+        async def iter_chunked(self,size):yield b'12345'
+    class Response:
+        status=200;headers={};content=Content()
+        async def __aenter__(self):return self
+        async def __aexit__(self,*args):pass
+    class Session:
+        closed=False
+        def __init__(self):self.calls=0
+        def get(self,*args,**kwargs):self.calls+=1;return Response()
+    async def check():
+        client=HttpClient(min_delay=0);session=Session();client._session=session
+        with pytest.raises(ResponseBudgetError):await client.get_bytes('https://example.test/feed',max_bytes=4,retries=2)
+        assert session.calls==1
+    run(check())

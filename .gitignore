@@ -4,7 +4,7 @@ venv/
 __pycache__/
 *.pyc
 .pytest_cache/
-data/
+/data/
 probe/
 
 # Secrets and isolated local test artifacts

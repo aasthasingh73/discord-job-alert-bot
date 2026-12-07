@@ -37,6 +37,10 @@ class BlockedError(HttpError):
     """The site refused us (403/429) or we are cooling down after that."""
 
 
+class ResponseBudgetError(HttpError):
+    """A bounded response cannot fit; retrying the same catalogue cannot help."""
+
+
 class HttpClient:
     def __init__(self, *, min_delay: float = 2.0, timeout: float = 30.0) -> None:
         self.min_delay = min_delay
@@ -70,6 +74,7 @@ class HttpClient:
         delay: float | None = None,
         retries: int = 2,
         block_retries: int = 0,
+        max_bytes: int | None = None,
     ) -> bytes:
         """`block_retries`: how many times to retry a 403/429 (with a growing pause) before
         treating the site as blocking us. Some sites answer a share of requests with 429 at random."""
@@ -87,6 +92,9 @@ class HttpClient:
                 if pause > 0:
                     await asyncio.sleep(pause)
                 try:
+                    if max_bytes is not None:
+                        if type(max_bytes) is not int or not 0<max_bytes<=MAX_BODY_BYTES:raise ValueError('invalid response budget')
+                        return await self._request(url,params,headers,max_bytes=max_bytes)
                     return await self._request(url, params, headers)
                 except BlockedError as blocked:
                     if blocked_count >= block_retries:
@@ -101,6 +109,7 @@ class HttpClient:
                     await asyncio.sleep(backoff)
                     continue
                 except (aiohttp.ClientError, asyncio.TimeoutError, HttpError) as exc:
+                    if isinstance(exc,ResponseBudgetError):raise
                     last_error = exc
                     if isinstance(exc, HttpError) and exc.status and exc.status < 500:
                         raise
@@ -112,7 +121,8 @@ class HttpClient:
             raise HttpError(url, None, f"giving up: {last_error}")
 
     async def _request(
-        self, url: str, params: dict[str, Any] | None, headers: dict[str, str] | None
+        self, url: str, params: dict[str, Any] | None, headers: dict[str, str] | None,
+        *,max_bytes: int = MAX_BODY_BYTES
     ) -> bytes:
         session = await self._get_session()
         async with session.get(url, params=params, headers=headers) as resp:
@@ -129,8 +139,8 @@ class HttpClient:
             size = 0
             async for chunk in resp.content.iter_chunked(64 * 1024):
                 size += len(chunk)
-                if size > MAX_BODY_BYTES:
-                    raise HttpError(url, None, "response too large")
+                if size > max_bytes:
+                    raise ResponseBudgetError(url, None, "response too large")
                 chunks.append(chunk)
             return b"".join(chunks)
 

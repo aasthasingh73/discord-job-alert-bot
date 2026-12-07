@@ -44,7 +44,7 @@ def test_pg_initialization_persistence_audit_and_existing_data(monkeypatch):
         await store.mark_seen(10,['linkedin:existing'])
         await store.add_baselines([(watch.id,'linkedin')])
         r = CompanyRegistry(backend); await r.start('target_companies.json')
-        assert len(r.list_companies()) == 95
+        assert len(r.list_companies()) == 106
         from jobbot.company_registry import Alias, CareerBoard
         from test_company_registry import STAMP
         amazon = r.lookup('Amazon')
@@ -58,7 +58,7 @@ def test_pg_initialization_persistence_audit_and_existing_data(monkeypatch):
         other_backend = PostgresBackend(DSN); await other_backend.connect()
         try:
             other = CompanyRegistry(other_backend); await other.start('missing-bootstrap')
-            assert len(other.list_companies()) == 95
+            assert len(other.list_companies()) == 106
             assert other.lookup('Amazon').effective_priority == 'Watch · persisted'
             assert other.lookup('Amazon').original_priority == amazon.original_priority
             assert other.lookup('Google') is None and other.lookup('Meta') is None
@@ -118,7 +118,7 @@ def test_pg_additive_migration_from_original_schema(monkeypatch):
             await second.connect()
             assert await second.load_registry() is None
             r = CompanyRegistry(second); await r.start('target_companies.json')
-            assert len(r.list_companies()) == 95
+            assert len(r.list_companies()) == 106
             assert await second._pool.fetchval("SELECT count(*) FROM jobbot_seen WHERE job_id='legacy'") == 1
         finally:
             await second.close()

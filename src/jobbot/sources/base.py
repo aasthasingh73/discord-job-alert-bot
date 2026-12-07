@@ -84,9 +84,19 @@ class FeedSource(JobSource):
 
     async def _jobs(self) -> list[Job]:
         async with self._lock:
+            registry=getattr(self,'registry',None)
+            if registry is not None and getattr(self,'_feed_registry_revision',None)!=registry.revision:
+                self._cache=None
+                self._feed_registry_revision=registry.revision
             if self._cache and time.monotonic() - self._cache[0] < self.ttl_seconds:
                 return self._cache[1]
             jobs = await self.load()
+            if registry is not None:
+                approved=[]
+                for job in jobs:
+                    await asyncio.sleep(0)
+                    if registry.accept(job) is not None:approved.append(job)
+                jobs=approved
             self._cache = (time.monotonic(), jobs)
             return jobs
 

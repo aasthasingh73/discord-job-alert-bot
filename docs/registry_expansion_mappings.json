@@ -1,0 +1,282 @@
+{
+  "version": 1,
+  "mappings": [
+    {
+      "company_id": "d24f10c3-ca49-501a-bd54-1b40e3990d00",
+      "board": {
+        "source": "greenhouse",
+        "board_id": "figma",
+        "careers_url": "https://www.figma.com/careers/",
+        "verification_status": "verified",
+        "evidence": "Official ownership: https://boards.greenhouse.io/figma/jobs/6276865004 at https://job-boards.greenhouse.io/figma/jobs/6276865004?gh_jid=6276865004. Complete documented feed verified; see docs/expanded_ats_verification.json.",
+        "verified_at": "2026-12-07T21:11:22.186919+00:00",
+        "enabled": true
+      },
+      "ownership_evidence": {
+        "source": "greenhouse",
+        "board_id": "figma",
+        "evidence_page": "https://job-boards.greenhouse.io/figma/jobs/6276865004?gh_jid=6276865004",
+        "evidence": "https://boards.greenhouse.io/figma/jobs/6276865004",
+        "kind": "official_link"
+      },
+      "live_verification": {
+        "url": "https://boards-api.greenhouse.io/v1/boards/figma/jobs?content=true",
+        "status": 200,
+        "checked_at": "2026-12-07T21:11:23.559289+00:00",
+        "content_type": "application/json",
+        "bytes": 1556370,
+        "outcome": "success",
+        "sha256": "9fd5efe92b474e9218e1a763de0b8afbe2c848c184da59c78b8c6e9f5401365f",
+        "trail": [
+          {
+            "url": "https://boards-api.greenhouse.io/v1/boards/figma/jobs?content=true",
+            "status": 200,
+            "checked_at": "2026-12-07T21:11:23.559289+00:00",
+            "content_type": "application/json",
+            "bytes": 1556370,
+            "outcome": "success",
+            "sha256": "9fd5efe92b474e9218e1a763de0b8afbe2c848c184da59c78b8c6e9f5401365f"
+          }
+        ]
+      },
+      "activate_bootstrap_candidate": true
+    },
+    {
+      "company_id": "7b28ffae-c87b-52fd-b269-9737d7060c8d",
+      "board": {
+        "source": "greenhouse",
+        "board_id": "fireblocks",
+        "careers_url": "https://www.fireblocks.com/careers/",
+        "verification_status": "verified",
+        "evidence": "Official ownership: https://boards.greenhouse.io/embed/job_board/js?for=fireblocks at https://www.fireblocks.com/careers/positions/4699994006. Complete documented feed verified; see docs/expanded_ats_verification.json.",
+        "verified_at": "2026-12-07T21:11:25.331090+00:00",
+        "enabled": true
+      },
+      "ownership_evidence": {
+        "source": "greenhouse",
+        "board_id": "fireblocks",
+        "evidence_page": "https://www.fireblocks.com/careers/positions/4699994006",
+        "evidence": "https://boards.greenhouse.io/embed/job_board/js?for=fireblocks",
+        "kind": "official_link"
+      },
+      "live_verification": {
+        "url": "https://boards-api.greenhouse.io/v1/boards/fireblocks/jobs?content=true",
+        "status": 200,
+        "checked_at": "2026-12-07T21:11:26.695137+00:00",
+        "content_type": "application/json",
+        "bytes": 298226,
+        "outcome": "success",
+        "sha256": "3a69a3244968bab11ccfc9529928702520d420f42fc38b3ecdaddee80f5091e7",
+        "trail": [
+          {
+            "url": "https://boards-api.greenhouse.io/v1/boards/fireblocks/jobs?content=true",
+            "status": 200,
+            "checked_at": "2026-12-07T21:11:26.695137+00:00",
+            "content_type": "application/json",
+            "bytes": 298226,
+            "outcome": "success",
+            "sha256": "3a69a3244968bab11ccfc9529928702520d420f42fc38b3ecdaddee80f5091e7"
+          }
+        ]
+      },
+      "activate_bootstrap_candidate": true
+    },
+    {
+      "company_id": "25589780-2ae3-5bdd-97c6-8036eaeb0b22",
+      "board": {
+        "source": "greenhouse",
+        "board_id": "robinhood",
+        "careers_url": "https://careers.robinhood.com/",
+        "verification_status": "verified",
+        "evidence": "Official ownership: https://api.greenhouse.io/v1/boards/robinhood/offices at https://careers.robinhood.com/. Complete documented feed verified; see docs/expanded_ats_verification.json.",
+        "verified_at": "2026-12-07T21:11:55.296471+00:00",
+        "enabled": true
+      },
+      "ownership_evidence": {
+        "source": "greenhouse",
+        "board_id": "robinhood",
+        "evidence_page": "https://careers.robinhood.com/",
+        "evidence": "https://api.greenhouse.io/v1/boards/robinhood/offices",
+        "kind": "published_public_api_reference"
+      },
+      "live_verification": {
+        "url": "https://boards-api.greenhouse.io/v1/boards/robinhood/jobs?content=true",
+        "status": 200,
+        "checked_at": "2026-12-07T21:11:56.635131+00:00",
+        "content_type": "application/json",
+        "bytes": 2309321,
+        "outcome": "success",
+        "sha256": "4ba9628e71a39af8539a32e4e2d432b395c263553ccaba215c4ec4922a49af87",
+        "trail": [
+          {
+            "url": "https://boards-api.greenhouse.io/v1/boards/robinhood/jobs?content=true",
+            "status": 200,
+            "checked_at": "2026-12-07T21:11:56.635131+00:00",
+            "content_type": "application/json",
+            "bytes": 2309321,
+            "outcome": "success",
+            "sha256": "4ba9628e71a39af8539a32e4e2d432b395c263553ccaba215c4ec4922a49af87"
+          }
+        ]
+      },
+      "activate_bootstrap_candidate": true
+    },
+    {
+      "company_id": "2ddc8676-2968-5cd8-aa3e-97f5700fc44d",
+      "board": {
+        "source": "lever",
+        "board_id": "zeta",
+        "careers_url": "https://www.zeta.tech/us/careers/",
+        "verification_status": "verified",
+        "evidence": "Official ownership: https://api.lever.co/v0/postings/zeta?group=team&mode=json at https://www.zeta.tech/us/wp-content/themes/beta_zeta/js/us-careers.js. Complete documented feed verified; see docs/expanded_ats_verification.json.",
+        "verified_at": "2026-12-07T21:12:08.323422+00:00",
+        "enabled": true
+      },
+      "ownership_evidence": {
+        "source": "lever",
+        "board_id": "zeta",
+        "evidence_page": "https://www.zeta.tech/us/wp-content/themes/beta_zeta/js/us-careers.js",
+        "evidence": "https://api.lever.co/v0/postings/zeta?group=team&mode=json",
+        "kind": "published_public_api_reference"
+      },
+      "live_verification": {
+        "url": "https://api.lever.co/v0/postings/zeta?mode=json&limit=100&skip=0",
+        "status": 200,
+        "checked_at": "2026-12-07T21:12:08.323422+00:00",
+        "content_type": "application/json; charset=utf-8",
+        "bytes": 1137057,
+        "outcome": "success",
+        "sha256": "a4b1c71ee6a1fe30719f92fe5cc1b7e16dc3e0774b0223a4b341cd143ff60ad3",
+        "trail": [
+          {
+            "url": "https://api.lever.co/v0/postings/zeta?mode=json&limit=100&skip=0",
+            "status": 200,
+            "checked_at": "2026-12-07T21:12:08.323422+00:00",
+            "content_type": "application/json; charset=utf-8",
+            "bytes": 1137057,
+            "outcome": "success",
+            "sha256": "a4b1c71ee6a1fe30719f92fe5cc1b7e16dc3e0774b0223a4b341cd143ff60ad3"
+          }
+        ]
+      },
+      "activate_bootstrap_candidate": true
+    },
+    {
+      "company_id": "c7107c60-987c-5621-aecf-7599bdfd59d5",
+      "board": {
+        "source": "ashby",
+        "board_id": "render",
+        "careers_url": "https://render.com/careers",
+        "verification_status": "verified",
+        "evidence": "Official ownership: https://jobs.ashbyhq.com/render/daf35ac8-551d-48ec-95f4-e692bdb73892/application at https://render.com/careers. Complete documented feed verified; see docs/expanded_ats_verification.json.",
+        "verified_at": "2026-12-07T21:14:05.514418+00:00",
+        "enabled": true
+      },
+      "ownership_evidence": {
+        "source": "ashby",
+        "board_id": "render",
+        "evidence_page": "https://render.com/careers",
+        "evidence": "https://jobs.ashbyhq.com/render/daf35ac8-551d-48ec-95f4-e692bdb73892/application",
+        "kind": "official_link"
+      },
+      "live_verification": {
+        "url": "https://api.ashbyhq.com/posting-api/job-board/render",
+        "status": 200,
+        "checked_at": "2026-12-07T21:14:05.514418+00:00",
+        "content_type": "application/json; charset=utf-8",
+        "bytes": 791267,
+        "outcome": "success",
+        "sha256": "fcac2939c7d1ddf7aabee3d8d584b7f0b6a150a6060e2a0e425d3ae44ee736d2"
+      },
+      "activate_bootstrap_candidate": true
+    },
+    {
+      "company_id": "dfb91b8a-a655-5bed-bcfa-d340236d1fcc",
+      "board": {
+        "source": "ashby",
+        "board_id": "temporal",
+        "careers_url": "https://temporal.io/careers",
+        "verification_status": "verified",
+        "evidence": "Official ownership: https://jobs.ashbyhq.com/temporal/d8ce9e41-bd0f-498f-b81b-20d6dcc2d9e1/application at https://temporal.io/careers/d8ce9e41-bd0f-498f-b81b-20d6dcc2d9e1. Complete documented feed verified; see docs/expanded_ats_verification.json.",
+        "verified_at": "2026-12-07T21:14:08.113046+00:00",
+        "enabled": true
+      },
+      "ownership_evidence": {
+        "source": "ashby",
+        "board_id": "temporal",
+        "evidence_page": "https://temporal.io/careers/d8ce9e41-bd0f-498f-b81b-20d6dcc2d9e1",
+        "evidence": "https://jobs.ashbyhq.com/temporal/d8ce9e41-bd0f-498f-b81b-20d6dcc2d9e1/application",
+        "kind": "official_link"
+      },
+      "live_verification": {
+        "url": "https://api.ashbyhq.com/posting-api/job-board/temporal",
+        "status": 200,
+        "checked_at": "2026-12-07T21:14:08.113046+00:00",
+        "content_type": "application/json; charset=utf-8",
+        "bytes": 1116842,
+        "outcome": "success",
+        "sha256": "cb91c7d708abad71de9b042caafd24bd00fa089613652816e4c527578efb9ed2"
+      },
+      "activate_bootstrap_candidate": true
+    },
+    {
+      "company_id": "066f3e7d-2c94-5c98-a4b3-548f4fcda78e",
+      "board": {
+        "source": "ashby",
+        "board_id": "workos",
+        "careers_url": "https://workos.com/careers",
+        "verification_status": "verified",
+        "evidence": "Official ownership: https://jobs.ashbyhq.com/workos/6b10b885-395d-458f-9739-ff04f7a0d15e at https://workos.com/careers. Complete documented feed verified; see docs/expanded_ats_verification.json.",
+        "verified_at": "2026-12-07T21:14:09.499807+00:00",
+        "enabled": true
+      },
+      "ownership_evidence": {
+        "source": "ashby",
+        "board_id": "workos",
+        "evidence_page": "https://workos.com/careers",
+        "evidence": "https://jobs.ashbyhq.com/workos/6b10b885-395d-458f-9739-ff04f7a0d15e",
+        "kind": "official_link"
+      },
+      "live_verification": {
+        "url": "https://api.ashbyhq.com/posting-api/job-board/workos",
+        "status": 200,
+        "checked_at": "2026-12-07T21:14:09.499807+00:00",
+        "content_type": "application/json; charset=utf-8",
+        "bytes": 376772,
+        "outcome": "success",
+        "sha256": "d36b7a935cbc69857328ca070ce786fbd6ab1a95f3618d2d408747bbb80b9218"
+      },
+      "activate_bootstrap_candidate": true
+    },
+    {
+      "company_id": "6de4c528-f60e-5a64-9b53-536f498a28b1",
+      "board": {
+        "source": "ashby",
+        "board_id": "plaid",
+        "careers_url": "https://plaid.com/careers/",
+        "verification_status": "verified",
+        "evidence": "Official ownership: https://jobs.ashbyhq.com/plaid/7c712529-b9dd-4208-8030-46d7cac383a6/application at https://plaid.com/careers/openings/legal/commercial-counsel/. Complete documented feed verified; see docs/expanded_ats_verification.json.",
+        "verified_at": "2026-12-07T21:41:14.963380+00:00",
+        "enabled": true
+      },
+      "ownership_evidence": {
+        "source": "ashby",
+        "board_id": "plaid",
+        "evidence_page": "https://plaid.com/careers/openings/legal/commercial-counsel/",
+        "evidence": "https://jobs.ashbyhq.com/plaid/7c712529-b9dd-4208-8030-46d7cac383a6/application",
+        "kind": "official_link"
+      },
+      "live_verification": {
+        "url": "https://api.ashbyhq.com/posting-api/job-board/plaid",
+        "status": 200,
+        "checked_at": "2026-12-07T21:41:14.963380+00:00",
+        "content_type": "application/json; charset=utf-8",
+        "bytes": 1960633,
+        "outcome": "success",
+        "sha256": "9278c449a697de9d309aa11e010c728e1a457120ee18bea513ad5f11e967c65e"
+      },
+      "activate_bootstrap_candidate": true
+    }
+  ],
+  "aliases": []
+}

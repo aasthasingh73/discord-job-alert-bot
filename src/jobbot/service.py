@@ -55,6 +55,11 @@ class JobService:
         self._cache: dict[tuple[str, str, int], tuple[float, list[Job] | None, SourceError | None]] = {}
         self._locks: dict[tuple[str, str, int], asyncio.Lock] = defaultdict(asyncio.Lock)
 
+    def clear_policy_cache(self):
+        from .personal_policy import _role_suitability,_published_experience
+        from .compensation import extract_pay
+        _role_suitability.cache_clear();_published_experience.cache_clear();extract_pay.cache_clear()
+
     def assess(self, job: Job, query: SearchQuery | None = None, *, now=None, window=None) -> Job:
         approved = self.registry.accept(job)
         if approved is None:
@@ -100,6 +105,14 @@ class JobService:
                 return SourceBatch([replace(unit,cached=True) for unit in self._scan_cache.get(key,[ScanUnit('all',cached[1] or [])])])
             try:
                 batch = await source.fetch_result(query, window, board_due=board_due)
+                # Broad-source caches must not retain thousands of unrelated full
+                # descriptions on the free host. Policy still runs on every survivor.
+                for unit in batch.units:
+                    approved=[]
+                    for job in unit.jobs:
+                        await asyncio.sleep(0)
+                        if self.registry.accept(job) is not None:approved.append(job)
+                    unit.jobs=approved
                 jobs = batch.jobs
             except SourceError as exc:
                 self._remember(key, None, exc, ERROR_TTL)

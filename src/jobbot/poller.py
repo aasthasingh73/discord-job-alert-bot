@@ -70,16 +70,27 @@ class Poller:
         rows=[h for h in self.history.state['health'].values() if h['scope'].startswith(prefix) and (unit is None or h['unit']==unit)]
         return not rows or any(datetime.fromisoformat(h['next_eligible_at'])<=now for h in rows)
 
+    async def _maintain_cycle_lease(self,errors):
+        while True:
+            await asyncio.sleep(LEASE_SECONDS/3)
+            try:await self.history.renew(utcnow())
+            except Exception as exc:
+                errors.append(type(exc).__name__)
+                log.error('poll lease renewal unavailable (%s); unpersisted delivery will stop',type(exc).__name__)
+                return
+
     async def run_once(self):
         report=RunReport();before=self.store.ops
         if self._lock.locked():report.skipped=True;return report
         if not self.store.all_watches() and self.history.memory:return report
         async with self._lock:
             now=utcnow();self.last_run_at=now
-            acquired=False
+            acquired=False;lease_task=None;lease_errors=[]
             try:
                 acquired=await self.history.acquire_cycle(now)
                 if not acquired:report.skipped=True;return report
+                self.service.clear_policy_cache()
+                lease_task=asyncio.create_task(self._maintain_cycle_lease(lease_errors))
                 if not self.history.memory:
                     await self.service.registry.reload()
                     await self.store.refresh_watches()
@@ -95,6 +106,7 @@ class Poller:
                 attempted=set();failed={};source_units=defaultdict(list)
                 lease_refreshed_at = now
                 for watch in watches:
+                    if lease_errors:raise HistoryConflict('background lease renewal failed')
                     checkpoint = utcnow()
                     if (checkpoint - lease_refreshed_at).total_seconds() >= LEASE_SECONDS / 3:
                         await self.history.renew(checkpoint)
@@ -216,6 +228,7 @@ class Poller:
                 active=sorted((h for h in plan.state['health'].values() if h not in inactive),key=lambda h:h.get('last_attempt_at') or '',reverse=True)
                 for h in [*inactive,*active[2000:]]:
                     plan.state['health'].pop(h['id'],None);plan.changes['health'][h['id']]=None
+                if lease_errors:raise HistoryConflict('background lease renewal failed')
                 await self.history.renew(utcnow())
                 await self.history.flush(plan.changes,utcnow())
                 for source in self.service.sources:
@@ -237,6 +250,11 @@ class Poller:
                 log.error('poll failed (%s); durable outbox retained',type(exc).__name__)
                 report.errors['poll']='unexpected failure; outbox retained'
             finally:
+                if lease_task is not None:
+                    lease_task.cancel()
+                    try:await lease_task
+                    except asyncio.CancelledError:pass
+                self.service.clear_policy_cache()
                 if acquired:
                     try:await asyncio.shield(self.history.release_cycle(self.last_completed_at if report.completed else None))
                     except Exception:log.error('cycle lease release failed; expiry will recover it')

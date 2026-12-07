@@ -28,7 +28,7 @@ def test_all_95_and_exact_priorities():
     async def count():
         r = await registry()
         approved = load_approved('approved_companies.json')
-        assert len(r.list_companies()) == 95
+        assert len(r.list_companies()) == 106
         assert {c.display_name: c.original_priority for c in r.list_companies()} == {
             c.display_name: c.original_priority for c in approved}
         validate_records(json.loads(json.dumps(r.export_data())))
@@ -159,7 +159,7 @@ def test_import_export_and_board_management():
         await r.import_data([incoming])
         assert r.lookup('Imported Employer')
         await r.import_data(r.export_data())
-        assert len(r.list_companies()) == 96 and len(r.coverage()) == 96
+        assert len(r.list_companies()) == 107 and len(r.coverage()) == 107
     run(check())
 
 
@@ -186,7 +186,7 @@ def test_entirely_disabled_registry_stays_disabled():
         for company in r.list_companies():
             await r.pause(company.company_id)
         other = CompanyRegistry(r.backend); await other.start(BOOTSTRAP)
-        assert len(other.list_companies()) == 95
+        assert len(other.list_companies()) == 106
         assert not any(c.enabled for c in other.list_companies())
         assert not other.filter_jobs([make_job(company='Amazon')])
     run(check())
@@ -203,7 +203,7 @@ def test_failed_first_write_never_marks_bootstrap_complete():
         assert not r.ready and await backend.load_registry() is None
         backend.save_registry = original
         await r.start(BOOTSTRAP)
-        assert len(r.list_companies()) == 95
+        assert len(r.list_companies()) == 106
         assert len(backend.registry_audit) == 1
     run(check())
 
@@ -216,10 +216,12 @@ def test_coverage_accounts_for_exact_membership():
     report = unescape(Path('docs/company_coverage.md').read_text())
     rows = [line for line in report.splitlines() if line.startswith('| ')][2:]
     assert len(rows) == 95
-    for company in approved:
-        assert any(row.startswith('| ' + company.display_name + ' |') for row in rows)
-    # The Task 5 report is a historical 25-company snapshot; Phase 2 adds three.
-    assert len([c for c in bootstrap if any(b.enabled for b in c.boards)]) == 28
+    # This report is the archived Task 5 snapshot; current coverage is separate.
+    current=json.loads(Path('docs/current_company_coverage.json').read_text())
+    assert current['companies']==len(approved)
+    assert set(current['verified_companies'])|set(current['pending_companies'])=={c.display_name for c in approved}
+    # Task 5 remains a historical 25-company snapshot; current verified seed coverage is 34.
+    assert len([c for c in bootstrap if any(b.enabled for b in c.boards)]) == 34
     assert len([row for row in rows if '| PENDING_RESEARCH |' in row]) == 8
     assert len([row for row in rows if '| IMPLEMENTED_UNVERIFIED |' in row]) == 10
     assert len([row for row in rows if '| CUSTOM_INTEGRATION_REQUIRED |' in row]) == 36

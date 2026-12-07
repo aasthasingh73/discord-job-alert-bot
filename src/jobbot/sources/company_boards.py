@@ -210,6 +210,8 @@ class _BoardSource(FeedSource):
                     items=payload if self.name in {'lever','lever_eu'} else payload.get('jobs') if isinstance(payload,dict) else None
                     if not isinstance(items,list) or any(not isinstance(item,dict) for item in items):
                         raise ValueError('invalid public board schema')
+                    if unit.min_poll_interval_seconds>=10800 and len(items)>450:
+                        raise ValueError('additional-board catalogue budget exceeded')
                     explicit=[payload['company_name']] if isinstance(payload,dict) and payload.get('company_name') else []
                     explicit.extend(item['company_name'] for item in items if item.get('company_name'))
                     if any(self.registry.lookup(name)!=company for name in explicit):raise ValueError('board company identity conflict')
@@ -249,16 +251,18 @@ class _BoardSource(FeedSource):
 
     async def board_payload(self,slug,unit):
         url=self.url_template.format(slug=slug)
+        budget={'max_bytes':4*1024*1024} if unit.min_poll_interval_seconds>=10800 else {}
         if self.name not in {'lever','lever_eu'}:
-            return await self.http.get_json(url,params=self.params,delay=BOARD_DELAY_SECONDS,retries=1)
+            return await self.http.get_json(url,params=self.params,delay=BOARD_DELAY_SECONDS,retries=1,**budget)
         jobs=[];seen=set()
         for page in range(20):
             try:
-                payload=await self.http.get_json(url,params=dict(self.params or {},limit=100,skip=100*page),delay=BOARD_DELAY_SECONDS,retries=1)
+                payload=await self.http.get_json(url,params=dict(self.params or {},limit=100,skip=100*page),delay=BOARD_DELAY_SECONDS,retries=1,**budget)
                 if not isinstance(payload,list) or any(not isinstance(item,dict) for item in payload):raise ValueError('invalid paginated response')
                 identifiers=[str(item.get('id') or item.get('hostedUrl') or '') for item in payload]
                 if len(set(identifiers))!=len(identifiers) or seen.intersection(identifiers):raise ValueError('repeating pagination')
                 seen.update(identifiers);jobs.extend(payload)
+                if budget and len(jobs)>450:raise ValueError('additional-board catalogue budget exceeded')
                 if len(payload)<100:return jobs
             except Exception as exc:
                 unit.complete=False;unit.error='pagination '+type(exc).__name__;unit.health_kind=scan_failure_kind(exc)
