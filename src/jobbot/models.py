@@ -97,6 +97,8 @@ class Job:
     last_seen_at: datetime | None = None
     delivery_evidence_uncertain: bool = False
     notification_label: str | None = None
+    salary_text: str | None = None
+    ingestion_revision: int | None = None
 
     @property
     def uid(self) -> str:

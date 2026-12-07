@@ -1,3 +1,5 @@
+Task 5 historical snapshot. See [Phase 2 results](phase2_official_coverage.md) for the three additional verified mappings and current pending-company blockers.
+
 # Official career coverage — Task 5
 
 95/95 approved companies individually investigated. Verified official coverage: **4/95 (4.21%) → 25/95 (26.32%)**. ACCESS_RESTRICTED: 16, CUSTOM_INTEGRATION_REQUIRED: 36, IMPLEMENTED_UNVERIFIED: 10, PENDING_RESEARCH: 8, VERIFIED_OFFICIAL: 24, VERIFIED_OFFICIAL_EMPTY: 1.

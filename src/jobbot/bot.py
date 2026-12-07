@@ -116,4 +116,7 @@ class JobBot(discord.Client):
                     log.warning('poll shutdown timed out; durable leases recover on restart')
         await super().close()
         await self.web.close()
+        for source in self.service.sources:
+            if hasattr(source, 'close'):
+                await source.close()
         await self.store.close()

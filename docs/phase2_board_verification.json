@@ -1,0 +1,539 @@
+[
+  {
+    "company": "Databricks",
+    "company_id": "ede889ec-6e48-500a-9da9-875adfb68925",
+    "board_id": "databricks",
+    "source": "greenhouse",
+    "ownership": {
+      "source": "greenhouse",
+      "board_id": "databricks",
+      "kind": "existing_unverified_registry_candidate"
+    },
+    "enabled": false,
+    "metadata_check": {
+      "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs?content=false",
+      "status": 200,
+      "checked_at": "2026-12-07T18:59:18.311974+00:00",
+      "content_type": "application/json",
+      "bytes": 721423,
+      "outcome": "success",
+      "sha256": "5e5b137afd19fc9483d85e5f46d77a7162140946ea0a0b5e04c2d5255ee624fc",
+      "trail": [
+        {
+          "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs?content=false",
+          "status": 200,
+          "checked_at": "2026-12-07T18:59:18.311974+00:00",
+          "content_type": "application/json",
+          "bytes": 721423,
+          "outcome": "success",
+          "sha256": "5e5b137afd19fc9483d85e5f46d77a7162140946ea0a0b5e04c2d5255ee624fc"
+        }
+      ]
+    },
+    "jobs": 838,
+    "application_check": {
+      "url": "https://www.databricks.com/company/careers/delivery-solutions-architects/-8805655002?gh_jid=8805655002",
+      "status": 200,
+      "checked_at": "2026-12-07T18:59:25.771622+00:00",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 729987,
+      "outcome": "success",
+      "sha256": "907db70def5680bdcbbb205571c0586ed4cbde6c1a7d98ef8949e5f140746090",
+      "trail": [
+        {
+          "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8805655002",
+          "status": 301,
+          "checked_at": "2026-12-07T18:59:21.923059+00:00",
+          "content_type": "",
+          "outcome": "redirect",
+          "redirect": "https://www.databricks.com/company/careers/open-positions/job?gh_jid=8805655002"
+        },
+        {
+          "url": "https://www.databricks.com/company/careers/open-positions/job?gh_jid=8805655002",
+          "status": 301,
+          "checked_at": "2026-12-07T18:59:24.454149+00:00",
+          "content_type": "",
+          "outcome": "redirect",
+          "redirect": "https://www.databricks.com/company/careers/delivery-solutions-architects/-8805655002?gh_jid=8805655002"
+        },
+        {
+          "url": "https://www.databricks.com/company/careers/delivery-solutions-architects/-8805655002?gh_jid=8805655002",
+          "status": 200,
+          "checked_at": "2026-12-07T18:59:25.771622+00:00",
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 729987,
+          "outcome": "success",
+          "sha256": "907db70def5680bdcbbb205571c0586ed4cbde6c1a7d98ef8949e5f140746090"
+        }
+      ]
+    },
+    "blocker": "No explicit current official ownership reference verified"
+  },
+  {
+    "company": "Cloudflare",
+    "company_id": "b4135bb9-61cb-5f89-8a84-8939a490111b",
+    "board_id": "cloudflare",
+    "source": "greenhouse",
+    "ownership": {
+      "source": "greenhouse",
+      "board_id": "cloudflare",
+      "kind": "existing_unverified_registry_candidate"
+    },
+    "enabled": false,
+    "metadata_check": {
+      "url": "https://boards-api.greenhouse.io/v1/boards/cloudflare/jobs?content=false",
+      "status": 200,
+      "checked_at": "2026-12-07T18:59:28.958984+00:00",
+      "content_type": "application/json",
+      "bytes": 493623,
+      "outcome": "success",
+      "sha256": "4b36383e5df0bcaf07092c9a84cfc2ed4965b950eaeb8ef9fa45e108f919fbd3",
+      "trail": [
+        {
+          "url": "https://boards-api.greenhouse.io/v1/boards/cloudflare/jobs?content=false",
+          "status": 200,
+          "checked_at": "2026-12-07T18:59:28.958984+00:00",
+          "content_type": "application/json",
+          "bytes": 493623,
+          "outcome": "success",
+          "sha256": "4b36383e5df0bcaf07092c9a84cfc2ed4965b950eaeb8ef9fa45e108f919fbd3"
+        }
+      ]
+    },
+    "jobs": 539,
+    "blocker": "No explicit current official ownership reference verified"
+  },
+  {
+    "company": "IMC Trading",
+    "company_id": "bc0a04e9-4542-56c0-a921-43335e5b6810",
+    "board_id": "imc",
+    "source": "greenhouse",
+    "ownership": {
+      "source": "greenhouse",
+      "board_id": "imc",
+      "evidence_page": "https://www.imc.com/us/careers/jobs/4962456101",
+      "evidence": "https://job-boards.eu.greenhouse.io/imc/jobs/4962456101",
+      "kind": "official_link"
+    },
+    "enabled": true,
+    "metadata_check": {
+      "url": "https://boards-api.greenhouse.io/v1/boards/imc/jobs?content=false",
+      "status": 200,
+      "checked_at": "2026-12-07T18:59:30.281968+00:00",
+      "content_type": "application/json",
+      "bytes": 196750,
+      "outcome": "success",
+      "sha256": "40f774aa65706c4f2001e5f3ec781251fec063d33a9fd5de83f2193f6d4bcd47",
+      "trail": [
+        {
+          "url": "https://boards-api.greenhouse.io/v1/boards/imc/jobs?content=false",
+          "status": 200,
+          "checked_at": "2026-12-07T18:59:30.281968+00:00",
+          "content_type": "application/json",
+          "bytes": 196750,
+          "outcome": "success",
+          "sha256": "40f774aa65706c4f2001e5f3ec781251fec063d33a9fd5de83f2193f6d4bcd47"
+        }
+      ]
+    },
+    "jobs": 139,
+    "full_check": {
+      "url": "https://boards-api.greenhouse.io/v1/boards/imc/jobs?content=true",
+      "status": 200,
+      "checked_at": "2026-12-07T18:59:31.834792+00:00",
+      "content_type": "application/json",
+      "bytes": 1000809,
+      "outcome": "success",
+      "sha256": "d6d5aaa4e5920e6098ea95f64cf214812a7be9b318c2c16e7489909ba1bbc50a",
+      "trail": [
+        {
+          "url": "https://boards-api.greenhouse.io/v1/boards/imc/jobs?content=true",
+          "status": 200,
+          "checked_at": "2026-12-07T18:59:31.834792+00:00",
+          "content_type": "application/json",
+          "bytes": 1000809,
+          "outcome": "success",
+          "sha256": "d6d5aaa4e5920e6098ea95f64cf214812a7be9b318c2c16e7489909ba1bbc50a"
+        }
+      ]
+    },
+    "complete": true,
+    "bytes": 1000809
+  },
+  {
+    "company": "Stripe",
+    "company_id": "be596357-81f3-59b8-9a23-937f7e09fc20",
+    "board_id": "stripe",
+    "source": "greenhouse",
+    "ownership": {
+      "source": "greenhouse",
+      "board_id": "stripe",
+      "kind": "existing_unverified_registry_candidate"
+    },
+    "enabled": false,
+    "metadata_check": {
+      "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=false",
+      "status": 200,
+      "checked_at": "2026-12-07T18:59:33.387797+00:00",
+      "content_type": "application/json",
+      "bytes": 463960,
+      "outcome": "success",
+      "sha256": "924d9a520ae0f9ffecbc9b9acd87454cab9a7336e12c6befc9afbecb939dbb0c",
+      "trail": [
+        {
+          "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=false",
+          "status": 200,
+          "checked_at": "2026-12-07T18:59:33.387797+00:00",
+          "content_type": "application/json",
+          "bytes": 463960,
+          "outcome": "success",
+          "sha256": "924d9a520ae0f9ffecbc9b9acd87454cab9a7336e12c6befc9afbecb939dbb0c"
+        }
+      ]
+    },
+    "jobs": 743,
+    "application_check": {
+      "url": "https://stripe.com/careers/listing/account-executive-ai-sales/8332467?gh_jid=8332467",
+      "status": 200,
+      "checked_at": "2026-12-07T18:59:39.810214+00:00",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 172173,
+      "outcome": "success",
+      "sha256": "3fa077be005db701cab75a4f0356ac056848818a754a91c48d32799e1da2e5a4",
+      "trail": [
+        {
+          "url": "https://stripe.com/jobs/search?gh_jid=8332467",
+          "status": 307,
+          "checked_at": "2026-12-07T18:59:36.664298+00:00",
+          "content_type": "text/html; charset=utf-8",
+          "outcome": "redirect",
+          "redirect": "https://stripe.com/careers/search/redirect?gh_jid=8332467"
+        },
+        {
+          "url": "https://stripe.com/careers/search/redirect?gh_jid=8332467",
+          "status": 307,
+          "checked_at": "2026-12-07T18:59:38.237239+00:00",
+          "content_type": "text/html; charset=utf-8",
+          "outcome": "redirect",
+          "redirect": "https://stripe.com/careers/listing/account-executive-ai-sales/8332467?gh_jid=8332467"
+        },
+        {
+          "url": "https://stripe.com/careers/listing/account-executive-ai-sales/8332467?gh_jid=8332467",
+          "status": 200,
+          "checked_at": "2026-12-07T18:59:39.810214+00:00",
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 172173,
+          "outcome": "success",
+          "sha256": "3fa077be005db701cab75a4f0356ac056848818a754a91c48d32799e1da2e5a4"
+        }
+      ]
+    },
+    "blocker": "No explicit current official ownership reference verified"
+  },
+  {
+    "company": "Airbnb",
+    "company_id": "7c6b2a6b-b5aa-56c4-b96a-680fec91fba0",
+    "board_id": "airbnb",
+    "source": "greenhouse",
+    "ownership": {
+      "source": "greenhouse",
+      "board_id": "airbnb",
+      "evidence_page": "https://careers.airbnb.com/positions/8365363/",
+      "evidence": "https://boards.greenhouse.io/embed/job_board/js?for=airbnb",
+      "kind": "official_link"
+    },
+    "enabled": true,
+    "metadata_check": {
+      "url": "https://boards-api.greenhouse.io/v1/boards/airbnb/jobs?content=false",
+      "status": 200,
+      "checked_at": "2026-12-07T18:59:42.598820+00:00",
+      "content_type": "application/json",
+      "bytes": 147455,
+      "outcome": "success",
+      "sha256": "cef962b561a25f89d9777534293703760f99b0babf88404d2f456b5f6503d177",
+      "trail": [
+        {
+          "url": "https://boards-api.greenhouse.io/v1/boards/airbnb/jobs?content=false",
+          "status": 200,
+          "checked_at": "2026-12-07T18:59:42.598820+00:00",
+          "content_type": "application/json",
+          "bytes": 147455,
+          "outcome": "success",
+          "sha256": "cef962b561a25f89d9777534293703760f99b0babf88404d2f456b5f6503d177"
+        }
+      ]
+    },
+    "jobs": 191,
+    "full_check": {
+      "url": "https://boards-api.greenhouse.io/v1/boards/airbnb/jobs?content=true",
+      "status": 200,
+      "checked_at": "2026-12-07T18:59:44.004664+00:00",
+      "content_type": "application/json",
+      "bytes": 2743606,
+      "outcome": "success",
+      "sha256": "93169f1d4c3da813ddfa19c62ede0717464ef420693f86c76460ac858ddb87bf",
+      "trail": [
+        {
+          "url": "https://boards-api.greenhouse.io/v1/boards/airbnb/jobs?content=true",
+          "status": 200,
+          "checked_at": "2026-12-07T18:59:44.004664+00:00",
+          "content_type": "application/json",
+          "bytes": 2743606,
+          "outcome": "success",
+          "sha256": "93169f1d4c3da813ddfa19c62ede0717464ef420693f86c76460ac858ddb87bf"
+        }
+      ]
+    },
+    "complete": true,
+    "bytes": 2743606
+  },
+  {
+    "company": "Coupang",
+    "company_id": "31c2c7fb-0f19-585c-8c41-fdfda47d02f3",
+    "board_id": "coupang",
+    "source": "greenhouse",
+    "ownership": {
+      "source": "greenhouse",
+      "board_id": "coupang",
+      "evidence_page": "https://www.coupang.jobs/en/jobs/7774291/senior-staff-machine-learning-engineer-coupang-ai-foundations/?gh_jid=7774291",
+      "evidence": "https://boards.greenhouse.io/embed/job_board/js?for=coupang",
+      "kind": "official_link"
+    },
+    "enabled": false,
+    "metadata_check": {
+      "url": "https://boards-api.greenhouse.io/v1/boards/coupang/jobs?content=false",
+      "status": 200,
+      "checked_at": "2026-12-07T18:59:45.680667+00:00",
+      "content_type": "application/json",
+      "bytes": 507809,
+      "outcome": "success",
+      "sha256": "56bc97fce6308ccabbe0577a8cbb845b9e8df1e7f56c495b75ff8129e022d25e",
+      "trail": [
+        {
+          "url": "https://boards-api.greenhouse.io/v1/boards/coupang/jobs?content=false",
+          "status": 200,
+          "checked_at": "2026-12-07T18:59:45.680667+00:00",
+          "content_type": "application/json",
+          "bytes": 507809,
+          "outcome": "success",
+          "sha256": "56bc97fce6308ccabbe0577a8cbb845b9e8df1e7f56c495b75ff8129e022d25e"
+        }
+      ]
+    },
+    "jobs": 654,
+    "full_check": {
+      "url": "https://boards-api.greenhouse.io/v1/boards/coupang/jobs?content=true",
+      "status": 200,
+      "checked_at": "2026-12-07T18:59:47.189564+00:00",
+      "content_type": "application/json",
+      "outcome": "body_budget_exceeded",
+      "trail": [
+        {
+          "url": "https://boards-api.greenhouse.io/v1/boards/coupang/jobs?content=true",
+          "status": 200,
+          "checked_at": "2026-12-07T18:59:47.189564+00:00",
+          "content_type": "application/json",
+          "outcome": "body_budget_exceeded"
+        }
+      ]
+    },
+    "blocker": "Public feed or complete catalogue validation failed/budget exceeded"
+  },
+  {
+    "company": "MongoDB",
+    "company_id": "2d4b776b-11bb-5925-b4ee-90023ab3d106",
+    "board_id": "mongodb",
+    "source": "greenhouse",
+    "ownership": {
+      "source": "greenhouse",
+      "board_id": "mongodb",
+      "evidence_page": "https://www.mongodb.com/careers/jobs/8346138",
+      "evidence": "https://boards.greenhouse.io/embed/job_board/js?for=mongodb",
+      "kind": "official_link"
+    },
+    "enabled": false,
+    "metadata_check": {
+      "url": "https://boards-api.greenhouse.io/v1/boards/mongodb/jobs?content=false",
+      "status": 200,
+      "checked_at": "2026-12-07T18:59:49.128877+00:00",
+      "content_type": "application/json",
+      "bytes": 916772,
+      "outcome": "success",
+      "sha256": "c2ecfd40d995600a4eec34187da3099f42254e64cc493144a653684d98303698",
+      "trail": [
+        {
+          "url": "https://boards-api.greenhouse.io/v1/boards/mongodb/jobs?content=false",
+          "status": 200,
+          "checked_at": "2026-12-07T18:59:49.128877+00:00",
+          "content_type": "application/json",
+          "bytes": 916772,
+          "outcome": "success",
+          "sha256": "c2ecfd40d995600a4eec34187da3099f42254e64cc493144a653684d98303698"
+        }
+      ]
+    },
+    "jobs": 430,
+    "application_check": {
+      "url": "https://www.mongodb.com/careers/jobs/8346138",
+      "status": 200,
+      "checked_at": "2026-12-07T18:59:55.235739+00:00",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 73130,
+      "outcome": "success",
+      "sha256": "7fbca5cf68acc84c277ac3027768a21efa730b9a619f4cff93b88a0b27b03155",
+      "trail": [
+        {
+          "url": "https://www.mongodb.com/careers/job/?gh_jid=8346138",
+          "status": 302,
+          "checked_at": "2026-12-07T18:59:52.526216+00:00",
+          "content_type": "text/plain; charset=utf-8",
+          "outcome": "redirect",
+          "redirect": "https://www.mongodb.com/careers/job?gh_jid=8346138"
+        },
+        {
+          "url": "https://www.mongodb.com/careers/job?gh_jid=8346138",
+          "status": 302,
+          "checked_at": "2026-12-07T18:59:53.778553+00:00",
+          "content_type": "text/plain; charset=utf-8",
+          "outcome": "redirect",
+          "redirect": "https://www.mongodb.com/careers/jobs/8346138"
+        },
+        {
+          "url": "https://www.mongodb.com/careers/jobs/8346138",
+          "status": 200,
+          "checked_at": "2026-12-07T18:59:55.235739+00:00",
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 73130,
+          "outcome": "success",
+          "sha256": "7fbca5cf68acc84c277ac3027768a21efa730b9a619f4cff93b88a0b27b03155"
+        }
+      ]
+    },
+    "full_check": {
+      "url": "https://boards-api.greenhouse.io/v1/boards/mongodb/jobs?content=true",
+      "status": 200,
+      "checked_at": "2026-12-07T18:59:56.787290+00:00",
+      "content_type": "application/json",
+      "outcome": "body_budget_exceeded",
+      "trail": [
+        {
+          "url": "https://boards-api.greenhouse.io/v1/boards/mongodb/jobs?content=true",
+          "status": 200,
+          "checked_at": "2026-12-07T18:59:56.787290+00:00",
+          "content_type": "application/json",
+          "outcome": "body_budget_exceeded"
+        }
+      ]
+    },
+    "blocker": "Public feed or complete catalogue validation failed/budget exceeded"
+  },
+  {
+    "company": "DoorDash",
+    "company_id": "40738b99-c012-5251-bb15-4da8701a209f",
+    "board_id": "doordashindia",
+    "source": "greenhouse",
+    "ownership": {
+      "source": "greenhouse",
+      "board_id": "doordashindia",
+      "evidence_page": "https://careersatdoordash.com/jobs/software-engineer-backend/8430119/",
+      "evidence": "https://job-boards.greenhouse.io/doordashindia/jobs/8430119#app",
+      "kind": "official_link"
+    },
+    "enabled": true,
+    "metadata_check": {
+      "url": "https://boards-api.greenhouse.io/v1/boards/doordashindia/jobs?content=false",
+      "status": 200,
+      "checked_at": "2026-12-07T18:59:58.522133+00:00",
+      "content_type": "application/json",
+      "bytes": 39276,
+      "outcome": "success",
+      "sha256": "04f6a1c880c4c0ece583553b25d207c66917be906ff2d296540c25182ec4c63c",
+      "trail": [
+        {
+          "url": "https://boards-api.greenhouse.io/v1/boards/doordashindia/jobs?content=false",
+          "status": 200,
+          "checked_at": "2026-12-07T18:59:58.522133+00:00",
+          "content_type": "application/json",
+          "bytes": 39276,
+          "outcome": "success",
+          "sha256": "04f6a1c880c4c0ece583553b25d207c66917be906ff2d296540c25182ec4c63c"
+        }
+      ]
+    },
+    "jobs": 15,
+    "full_check": {
+      "url": "https://boards-api.greenhouse.io/v1/boards/doordashindia/jobs?content=true",
+      "status": 200,
+      "checked_at": "2026-12-07T18:59:59.888191+00:00",
+      "content_type": "application/json",
+      "bytes": 173330,
+      "outcome": "success",
+      "sha256": "27b7ed126ddc50694c30d2d3f93a95b65a422824c92d7c7600d2ae05b9191aa9",
+      "trail": [
+        {
+          "url": "https://boards-api.greenhouse.io/v1/boards/doordashindia/jobs?content=true",
+          "status": 200,
+          "checked_at": "2026-12-07T18:59:59.888191+00:00",
+          "content_type": "application/json",
+          "bytes": 173330,
+          "outcome": "success",
+          "sha256": "27b7ed126ddc50694c30d2d3f93a95b65a422824c92d7c7600d2ae05b9191aa9"
+        }
+      ]
+    },
+    "complete": true,
+    "bytes": 173330
+  },
+  {
+    "company": "DoorDash",
+    "company_id": "40738b99-c012-5251-bb15-4da8701a209f",
+    "board_id": "doordashusa",
+    "source": "greenhouse",
+    "ownership": {
+      "source": "greenhouse",
+      "board_id": "doordashusa",
+      "evidence_page": "https://careersatdoordash.com/jobs/operations-research-scientist/8430275/",
+      "evidence": "https://job-boards.greenhouse.io/doordashusa/jobs/8430275#app",
+      "kind": "official_link"
+    },
+    "enabled": false,
+    "metadata_check": {
+      "url": "https://boards-api.greenhouse.io/v1/boards/doordashusa/jobs?content=false",
+      "status": 200,
+      "checked_at": "2026-12-07T19:00:01.320939+00:00",
+      "content_type": "application/json",
+      "bytes": 1117916,
+      "outcome": "success",
+      "sha256": "49c3ea8189adf329ca5078001f3e4d37c771100fd5ca7211a1e241edb18ed70b",
+      "trail": [
+        {
+          "url": "https://boards-api.greenhouse.io/v1/boards/doordashusa/jobs?content=false",
+          "status": 200,
+          "checked_at": "2026-12-07T19:00:01.320939+00:00",
+          "content_type": "application/json",
+          "bytes": 1117916,
+          "outcome": "success",
+          "sha256": "49c3ea8189adf329ca5078001f3e4d37c771100fd5ca7211a1e241edb18ed70b"
+        }
+      ]
+    },
+    "jobs": 404,
+    "full_check": {
+      "url": "https://boards-api.greenhouse.io/v1/boards/doordashusa/jobs?content=true",
+      "status": 200,
+      "checked_at": "2026-12-07T19:00:02.777091+00:00",
+      "content_type": "application/json",
+      "outcome": "body_budget_exceeded",
+      "trail": [
+        {
+          "url": "https://boards-api.greenhouse.io/v1/boards/doordashusa/jobs?content=true",
+          "status": 200,
+          "checked_at": "2026-12-07T19:00:02.777091+00:00",
+          "content_type": "application/json",
+          "outcome": "body_budget_exceeded"
+        }
+      ]
+    },
+    "blocker": "Public feed or complete catalogue validation failed/budget exceeded"
+  }
+]

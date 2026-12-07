@@ -31,6 +31,8 @@ class ScanUnit:
     retry_after: float | None = None
     cached: bool = False
     health_kind: str | None = None
+    new_items_only: bool = False
+    min_poll_interval_seconds: float = 0
 
 
 @dataclass

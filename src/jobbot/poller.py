@@ -144,6 +144,7 @@ class Poller:
                         provider=self.service.source(source)
                         interval=max(provider.min_poll_interval_seconds,getattr(self.settings,'source_poll_intervals',{}).get(source,0)*60 if self.settings else 0)
                         for unit in units:
+                            unit_interval=max(interval,unit.min_poll_interval_seconds)
                             # Board baselines concern their verified company; broad searches concern every active approved company.
                             companies=[unit.company_id] if unit.company_id else [c.company_id for c in self.service.registry.list_companies() if c.enabled]
                             for company_id in companies:
@@ -157,7 +158,7 @@ class Poller:
                                 canonical=plan.index.get(source_key(approved))
                                 if canonical:
                                     key=scope_key(watch,source,unit.scope,approved.company_id)
-                                    provenance[plan.root(canonical)].append(key in previous_baselines)
+                                    provenance[plan.root(canonical)].append(key in previous_baselines or unit.new_items_only)
                             health_scope=self._health_prefix(watch,source)+unit.scope
                             hid=hashlib.sha256(health_scope.encode()).hexdigest()
                             old=plan.state['health'].get(hid,{})
@@ -170,13 +171,13 @@ class Poller:
                                         last_attempt_at=origin.get('last_attempt_at'),last_success_at=origin.get('last_success_at'),
                                         last_complete_at=origin.get('last_complete_at'),last_failure_at=origin.get('last_failure_at'),
                                         consecutive_failures=origin.get('consecutive_failures',0),rate_limited=origin.get('rate_limited',False),
-                                        next_eligible_at=origin.get('next_eligible_at',(now+timedelta(seconds=interval)).isoformat()),
+                                        next_eligible_at=origin.get('next_eligible_at',(now+timedelta(seconds=unit_interval)).isoformat()),
                                         fetched=len(unit.jobs),accepted=sum(source_key(j) in accepted_keys for j in unit.jobs),
                                         status=origin.get('status','cached')))
                                 continue
                             failure=not unit.complete or bool(unit.error)
                             count=old.get('consecutive_failures',0)+1 if failure else 0
-                            delay=max(interval,min(3600,60*2**min(count-1,6)) if failure else 0,unit.retry_after or 0)
+                            delay=max(unit_interval,min(3600,60*2**min(count-1,6)) if failure else 0,unit.retry_after or 0)
                             plan.put('health',dict(id=hid,scope=health_scope,source=source,unit=unit.scope,board=unit.board,
                                 company_id=unit.company_id,last_attempt_at=now.isoformat(),
                                 last_success_at=old.get('last_success_at') if failure else now.isoformat(),
@@ -187,9 +188,13 @@ class Poller:
                                 status='partial' if failure and unit.jobs else 'failed' if failure else 'complete',
                                 health_kind=unit.health_kind or ('partial' if failure and unit.jobs else 'failed' if failure else 'empty' if not unit.jobs else 'complete')))
                     for job in accepted:
+                        if getattr(self.service.source(job.source), 'requires_validated_alert', False) and job.delivery_evidence_uncertain:
+                            continue
                         canonical=plan.index.get(source_key(job))
                         if canonical is None:continue
                         root=plan.root(canonical)
+                        if plan.email_duplicate_uncertain(root,watch.channel_id):
+                            continue
                         # Any established, successful provenance can authorize a genuinely new discovery.
                         baseline=not any(provenance.get(root,[]))
                         legacy=(watch.channel_id,job.uid) in self.history.legacy
@@ -213,6 +218,9 @@ class Poller:
                     plan.state['health'].pop(h['id'],None);plan.changes['health'][h['id']]=None
                 await self.history.renew(utcnow())
                 await self.history.flush(plan.changes,utcnow())
+                for source in self.service.sources:
+                    if hasattr(source, 'acknowledge_observed'):
+                        await source.acknowledge_observed(self.history.state)
                 report.discovered=plan.new_jobs;report.observed=len(self.history.state['observations'])
                 await self._deliver(report)
                 await self._update_status(attempted,failed,now,watches,source_units)

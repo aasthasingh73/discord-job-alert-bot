@@ -6,12 +6,26 @@ import json
 import re
 from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
 from uuid import uuid5, NAMESPACE_URL
+import unicodedata
+from datetime import timedelta
 
 from .discord_safety import safe_url
 from .models import Job, JobLocation, MatchClassification, TargetRegion
 from .company_registry import ATS_SOURCES
 
 TRACKING = {'fbclid','gclid','msclkid','gh_src','lever-source','trackingid','refid','trk','trkinfo'}
+
+EMAIL_SOURCES = {'gmail_naukri','gmail_cutshort'}
+
+
+def alert_fingerprint(job):
+    """Candidate duplicate signal only; never a canonical identity or proof of equality."""
+    def norm(value):
+        text=unicodedata.normalize('NFKC',value or '').casefold()
+        text=re.sub(r'\bbangalore\b','bengaluru',text)
+        return ' '.join(re.findall(r'\w+',text))
+    if not job.company_id or not job.title or not job.location:return None
+    return (job.company_id,norm(job.title),norm(job.location))
 
 
 def canonical_url(value):
@@ -107,9 +121,10 @@ def empty_history():
 
 class HistoryPlan:
     def __init__(self,state,now):
-        import copy
         self.original=state
-        self.state=copy.deepcopy(state)
+        # Records are replaced through put(), never edited in place. Copy table
+        # indexes rather than duplicating every compact payload on the 256 MB host.
+        self.state={name:dict(records) for name,records in state.items()}
         self.now=now.isoformat()
         self.changes=empty_history()
         self.new_jobs=0
@@ -118,6 +133,43 @@ class HistoryPlan:
         for record in self.state['jobs'].values():
             for key in record['keys']:self.aliases.setdefault(key,set()).add(self.root(record['id']))
         self.index={key:next(iter(roots)) for key,roots in self.aliases.items() if len(roots)==1}
+        self.fingerprints={}
+        self.email_roots=set()
+        self.fingerprint_cutoff=(now-timedelta(days=30)).isoformat()
+        self.fingerprints_ready=False
+        if any(o['source'] in EMAIL_SOURCES for o in self.state['observations'].values()):
+            self._index_fingerprints()
+
+    def _index_fingerprints(self):
+        self.fingerprints_ready=True
+        for observation in self.state['observations'].values():
+            if observation['last_seen_at'] < self.fingerprint_cutoff:continue
+            job=restore_job(observation['payload'])
+            fingerprint=alert_fingerprint(job)
+            if fingerprint:self.fingerprints.setdefault(fingerprint,set()).add(self.root(observation['job_id']))
+            if job.source in EMAIL_SOURCES:self.email_roots.add(self.root(observation['job_id']))
+
+    def email_duplicate_uncertain(self,job_id,channel_id):
+        """Hold ambiguous email/official pairs without merging distinct vacancies.
+
+        An unopposed stable portal ID can notify. Official sources retain precedence
+        unless a possibly equivalent email already has a durable notification claim.
+        """
+        root=self.root(job_id);record=self.state['jobs'][root]
+        job=restore_job(record['payload']);fingerprint=alert_fingerprint(job)
+        if not self.email_roots and job.source not in EMAIL_SOURCES:return False
+        if not fingerprint:return job.source in EMAIL_SOURCES
+        email_roots={self.root(i) for i in self.email_roots}
+        own_reqs={k for k in record['keys'] if k.startswith('req:')}
+        for other in {self.root(i) for i in self.fingerprints.get(fingerprint,set())}-{root}:
+            other_record=self.state['jobs'][other]
+            other_reqs={k for k in other_record['keys'] if k.startswith('req:')}
+            if own_reqs and other_reqs and own_reqs.isdisjoint(other_reqs):continue
+            if job.source in EMAIL_SOURCES:return True
+            if other in email_roots and any(self.root(n['job_id'])==other and n['channel_id']==channel_id
+                    and n['state'] in {'DELIVERED','DELIVERY_UNKNOWN','PENDING','RETRYABLE','PROCESSING'}
+                    for n in self.state['notifications'].values()):return True
+        return False
 
     def root(self,job_id):
         visited=set()
@@ -186,6 +238,11 @@ class HistoryPlan:
             first_seen_at=old['first_seen_at'] if old else self.now,last_seen_at=self.now,
             posted_at=job.posted_at.isoformat() if job.posted_at else None,
             updated_at=job.updated_at.isoformat() if job.updated_at else None,payload=compact_job(job)))
+        if job.source in EMAIL_SOURCES and not self.fingerprints_ready:self._index_fingerprints()
+        if self.fingerprints_ready:
+            fingerprint=alert_fingerprint(job)
+            if fingerprint:self.fingerprints.setdefault(fingerprint,set()).add(chosen)
+            if job.source in EMAIL_SOURCES:self.email_roots.add(chosen)
         return chosen
 
     def queue(self,job_id,watch,baseline=False,legacy=False):

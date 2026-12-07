@@ -202,7 +202,8 @@ class _BoardSource(FeedSource):
             for company,board in self.registry.verified_boards(self.name):
                 slug=board.board_id
                 if board_due is not None and not board_due(self.name,slug):continue
-                unit=ScanUnit(slug,board=slug,company_id=company.company_id)
+                unit=ScanUnit(slug,board=slug,company_id=company.company_id,
+                    min_poll_interval_seconds=company.official_poll_interval_minutes*60 if company.official_poll_interval_minutes>60 else 0)
                 units.append(unit)
                 try:
                     payload=await self.board_payload(slug,unit)

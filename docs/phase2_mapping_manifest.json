@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "mappings": [
+    {
+      "company_id": "bc0a04e9-4542-56c0-a921-43335e5b6810",
+      "board": {
+        "source": "greenhouse",
+        "board_id": "imc",
+        "careers_url": "https://www.imc.com/us/careers/jobs/4962456101",
+        "verification_status": "verified",
+        "evidence": "Official published reference https://job-boards.eu.greenhouse.io/imc/jobs/4962456101 at https://www.imc.com/us/careers/jobs/4962456101. Complete documented Greenhouse feed verified (139 postings); see docs/phase2_board_verification.json.",
+        "verified_at": "2026-12-07T18:59:31.834792+00:00",
+        "enabled": true
+      },
+      "ownership_evidence": {
+        "source": "greenhouse",
+        "board_id": "imc",
+        "evidence_page": "https://www.imc.com/us/careers/jobs/4962456101",
+        "evidence": "https://job-boards.eu.greenhouse.io/imc/jobs/4962456101",
+        "kind": "official_link"
+      },
+      "live_verification": {
+        "url": "https://boards-api.greenhouse.io/v1/boards/imc/jobs?content=true",
+        "status": 200,
+        "checked_at": "2026-12-07T18:59:31.834792+00:00",
+        "content_type": "application/json",
+        "bytes": 1000809,
+        "outcome": "success",
+        "sha256": "d6d5aaa4e5920e6098ea95f64cf214812a7be9b318c2c16e7489909ba1bbc50a",
+        "trail": [
+          {
+            "url": "https://boards-api.greenhouse.io/v1/boards/imc/jobs?content=true",
+            "status": 200,
+            "checked_at": "2026-12-07T18:59:31.834792+00:00",
+            "content_type": "application/json",
+            "bytes": 1000809,
+            "outcome": "success",
+            "sha256": "d6d5aaa4e5920e6098ea95f64cf214812a7be9b318c2c16e7489909ba1bbc50a"
+          }
+        ]
+      }
+    },
+    {
+      "company_id": "7c6b2a6b-b5aa-56c4-b96a-680fec91fba0",
+      "board": {
+        "source": "greenhouse",
+        "board_id": "airbnb",
+        "careers_url": "https://careers.airbnb.com/positions/8365363/",
+        "verification_status": "verified",
+        "evidence": "Official published reference https://boards.greenhouse.io/embed/job_board/js?for=airbnb at https://careers.airbnb.com/positions/8365363/. Complete documented Greenhouse feed verified (191 postings); see docs/phase2_board_verification.json.",
+        "verified_at": "2026-12-07T18:59:44.004664+00:00",
+        "enabled": true
+      },
+      "ownership_evidence": {
+        "source": "greenhouse",
+        "board_id": "airbnb",
+        "evidence_page": "https://careers.airbnb.com/positions/8365363/",
+        "evidence": "https://boards.greenhouse.io/embed/job_board/js?for=airbnb",
+        "kind": "official_link"
+      },
+      "live_verification": {
+        "url": "https://boards-api.greenhouse.io/v1/boards/airbnb/jobs?content=true",
+        "status": 200,
+        "checked_at": "2026-12-07T18:59:44.004664+00:00",
+        "content_type": "application/json",
+        "bytes": 2743606,
+        "outcome": "success",
+        "sha256": "93169f1d4c3da813ddfa19c62ede0717464ef420693f86c76460ac858ddb87bf",
+        "trail": [
+          {
+            "url": "https://boards-api.greenhouse.io/v1/boards/airbnb/jobs?content=true",
+            "status": 200,
+            "checked_at": "2026-12-07T18:59:44.004664+00:00",
+            "content_type": "application/json",
+            "bytes": 2743606,
+            "outcome": "success",
+            "sha256": "93169f1d4c3da813ddfa19c62ede0717464ef420693f86c76460ac858ddb87bf"
+          }
+        ]
+      },
+      "activate_bootstrap_candidate": true
+    },
+    {
+      "company_id": "40738b99-c012-5251-bb15-4da8701a209f",
+      "board": {
+        "source": "greenhouse",
+        "board_id": "doordashindia",
+        "careers_url": "https://careersatdoordash.com/jobs/software-engineer-backend/8430119/",
+        "verification_status": "verified",
+        "evidence": "Official published reference https://job-boards.greenhouse.io/doordashindia/jobs/8430119#app at https://careersatdoordash.com/jobs/software-engineer-backend/8430119/. Complete documented Greenhouse feed verified (15 postings); see docs/phase2_board_verification.json.",
+        "verified_at": "2026-12-07T18:59:59.888191+00:00",
+        "enabled": true
+      },
+      "ownership_evidence": {
+        "source": "greenhouse",
+        "board_id": "doordashindia",
+        "evidence_page": "https://careersatdoordash.com/jobs/software-engineer-backend/8430119/",
+        "evidence": "https://job-boards.greenhouse.io/doordashindia/jobs/8430119#app",
+        "kind": "official_link"
+      },
+      "live_verification": {
+        "url": "https://boards-api.greenhouse.io/v1/boards/doordashindia/jobs?content=true",
+        "status": 200,
+        "checked_at": "2026-12-07T18:59:59.888191+00:00",
+        "content_type": "application/json",
+        "bytes": 173330,
+        "outcome": "success",
+        "sha256": "27b7ed126ddc50694c30d2d3f93a95b65a422824c92d7c7600d2ae05b9191aa9",
+        "trail": [
+          {
+            "url": "https://boards-api.greenhouse.io/v1/boards/doordashindia/jobs?content=true",
+            "status": 200,
+            "checked_at": "2026-12-07T18:59:59.888191+00:00",
+            "content_type": "application/json",
+            "bytes": 173330,
+            "outcome": "success",
+            "sha256": "27b7ed126ddc50694c30d2d3f93a95b65a422824c92d7c7600d2ae05b9191aa9"
+          }
+        ]
+      }
+    }
+  ]
+}

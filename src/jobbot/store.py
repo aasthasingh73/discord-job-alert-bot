@@ -520,7 +520,7 @@ class PostgresBackend(Backend):
                     self.ops += 1
                     for c in companies:
                         metadata = {k: v for k, v in asdict(c).items() if k in
-                                    ('careers_url', 'verification_status', 'verification_evidence', 'verified_at', 'current_priority', 'pending_careers_url', 'coverage_status', 'coverage_evidence')}
+                                    ('careers_url', 'verification_status', 'verification_evidence', 'verified_at', 'current_priority', 'pending_careers_url', 'coverage_status', 'coverage_evidence', 'official_poll_interval_minutes')}
                         await conn.execute("""INSERT INTO jobbot_target_companies
                             (company_id,display_name,normalized_name,original_priority,priority_category,enabled,metadata)
                             VALUES ($1,$2,$3,$4,$5,$6,$7::jsonb) ON CONFLICT(company_id) DO UPDATE SET

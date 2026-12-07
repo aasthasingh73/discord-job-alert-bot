@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass, field
+from .gmail_config import GmailConfig
 
 DEFAULT_SOURCES = (
     "linkedin,instahyre,remoteok,himalayas,jobicy,weworkremotely,ashby,greenhouse,lever,smartrecruiters"
@@ -72,6 +73,7 @@ class Settings:
     discord_status_channel_id: int | None = None
     discord_admin_user_ids: tuple[int, ...] = ()
     source_poll_intervals: dict[str, int] = field(default_factory=dict)
+    gmail: GmailConfig = field(default_factory=GmailConfig)
 
     def regional_channels(self):
         return {'INDIA': self.discord_india_channel_id,
@@ -112,7 +114,8 @@ class Settings:
             if not entry.strip():continue
             try:
                 name,minutes=entry.strip().split(':')
-                if name not in DEFAULT_SOURCES.split(',') or not 1<=int(minutes)<=10080:raise ValueError
+                if name not in (DEFAULT_SOURCES+',gmail_naukri,gmail_cutshort').split(',') or not 1<=int(minutes)<=10080:raise ValueError
+                if name.startswith('gmail_') and not 60<=int(minutes)<=180:raise ValueError
                 intervals[name]=int(minutes)
             except ValueError:
                 raise SystemExit('SOURCE_POLL_INTERVAL_MINUTES must use known_source:positive_minutes entries') from None
@@ -130,6 +133,7 @@ class Settings:
             port=_int("PORT", 8080),
             log_level=os.environ.get("LOG_LEVEL", "INFO").strip().upper(),
             source_poll_intervals=intervals,
+            gmail=GmailConfig.from_env(),
             discord_guild_id=_discord_id('DISCORD_GUILD_ID'),
             discord_india_channel_id=_discord_id('DISCORD_INDIA_CHANNEL_ID'),
             discord_london_dublin_channel_id=_discord_id('DISCORD_LONDON_DUBLIN_CHANNEL_ID'),
