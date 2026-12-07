@@ -112,6 +112,7 @@ class Company:
     pending_careers_url: str = ''
     coverage_status: str = 'pending'
     coverage_evidence: str = ''
+    official_poll_interval_minutes: int = 60
 
     @property
     def effective_priority(self):
@@ -119,6 +120,8 @@ class Company:
 
     def __post_init__(self):
         from .discord_safety import safe_url
+        if type(self.official_poll_interval_minutes) is not int or not 60 <= self.official_poll_interval_minutes <= 180:
+            raise RegistryError('Official board interval must be 60–180 minutes')
         if any(not isinstance(value,str) for value in (self.careers_url,self.pending_careers_url,self.verification_evidence,self.coverage_evidence)):
             raise RegistryError('career metadata must contain strings')
         if self.verified_at is not None:

@@ -77,6 +77,8 @@ def job_embed(job: Job) -> discord.Embed:
     if 'REMOTE_INDIA' in job.target_regions:
         embed.add_field(name='India remote eligibility',value=safe_text(job.remote_eligibility_status+' · '+' '.join(job.geographical_evidence),800),inline=False)
     embed.set_footer(text=safe_text(f'via {job.source_label}',120))
+    if job.salary_text:
+        embed.add_field(name='Salary (as published)',value=safe_text(job.salary_text,200),inline=False)
     return embed
 
 

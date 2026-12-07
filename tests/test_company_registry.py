@@ -218,7 +218,8 @@ def test_coverage_accounts_for_exact_membership():
     assert len(rows) == 95
     for company in approved:
         assert any(row.startswith('| ' + company.display_name + ' |') for row in rows)
-    assert len([c for c in bootstrap if any(b.enabled for b in c.boards)]) == 25
+    # The Task 5 report is a historical 25-company snapshot; Phase 2 adds three.
+    assert len([c for c in bootstrap if any(b.enabled for b in c.boards)]) == 28
     assert len([row for row in rows if '| PENDING_RESEARCH |' in row]) == 8
     assert len([row for row in rows if '| IMPLEMENTED_UNVERIFIED |' in row]) == 10
     assert len([row for row in rows if '| CUSTOM_INTEGRATION_REQUIRED |' in row]) == 36

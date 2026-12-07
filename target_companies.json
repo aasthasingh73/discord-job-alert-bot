@@ -85,21 +85,22 @@
       {
         "source": "greenhouse",
         "board_id": "airbnb",
-        "careers_url": "",
-        "verification_status": "pending",
-        "evidence": "https://careers.airbnb.com/: official page fetched; exact board link not found. https://boards-api.greenhouse.io/v1/boards/airbnb/jobs?content=true: public endpoint schema valid. Checked 2026-12-06T23:35:59.707756+00:00.",
-        "verified_at": null,
-        "enabled": false
+        "careers_url": "https://careers.airbnb.com/positions/8365363/",
+        "verification_status": "verified",
+        "evidence": "Official published reference https://boards.greenhouse.io/embed/job_board/js?for=airbnb at https://careers.airbnb.com/positions/8365363/. Complete documented Greenhouse feed verified (191 postings); see docs/phase2_board_verification.json.",
+        "verified_at": "2026-12-07T18:59:44.004664+00:00",
+        "enabled": true
       }
     ],
-    "careers_url": "https://careers.airbnb.com/positions/",
+    "careers_url": "https://careers.airbnb.com/positions/8365363/",
     "verification_status": "verified",
-    "verification_evidence": "Official career-page read-only research: https://careers.airbnb.com/positions/",
-    "verified_at": "2026-12-07T09:15:39.387568+00:00",
+    "verification_evidence": "Official published reference https://boards.greenhouse.io/embed/job_board/js?for=airbnb at https://careers.airbnb.com/positions/8365363/. Complete documented Greenhouse feed verified (191 postings); see docs/phase2_board_verification.json.",
+    "verified_at": "2026-12-07T18:59:44.004664+00:00",
     "current_priority": null,
     "pending_careers_url": "",
-    "coverage_status": "IMPLEMENTED_UNVERIFIED",
-    "coverage_evidence": "Task 5 evidence-backed audit: A supported adapter/candidate exists, but complete current official ownership and live validation are not established."
+    "coverage_status": "VERIFIED_OFFICIAL",
+    "coverage_evidence": "Official published reference https://boards.greenhouse.io/embed/job_board/js?for=airbnb at https://careers.airbnb.com/positions/8365363/. Complete documented Greenhouse feed verified (191 postings); see docs/phase2_board_verification.json.",
+    "official_poll_interval_minutes": 180
   },
   {
     "company_id": "71b564d5-086a-57ab-8db0-414b725fc8be",
@@ -437,15 +438,26 @@
     "priority_category": "Opportunistic",
     "enabled": true,
     "aliases": [],
-    "boards": [],
-    "careers_url": "",
-    "verification_status": "pending",
-    "verification_evidence": "",
-    "verified_at": null,
+    "boards": [
+      {
+        "source": "greenhouse",
+        "board_id": "doordashindia",
+        "careers_url": "https://careersatdoordash.com/jobs/software-engineer-backend/8430119/",
+        "verification_status": "verified",
+        "evidence": "Official published reference https://job-boards.greenhouse.io/doordashindia/jobs/8430119#app at https://careersatdoordash.com/jobs/software-engineer-backend/8430119/. Complete documented Greenhouse feed verified (15 postings); see docs/phase2_board_verification.json.",
+        "verified_at": "2026-12-07T18:59:59.888191+00:00",
+        "enabled": true
+      }
+    ],
+    "careers_url": "https://careersatdoordash.com/jobs/software-engineer-backend/8430119/",
+    "verification_status": "verified",
+    "verification_evidence": "Official published reference https://job-boards.greenhouse.io/doordashindia/jobs/8430119#app at https://careersatdoordash.com/jobs/software-engineer-backend/8430119/. Complete documented Greenhouse feed verified (15 postings); see docs/phase2_board_verification.json.",
+    "verified_at": "2026-12-07T18:59:59.888191+00:00",
     "current_priority": null,
     "pending_careers_url": "",
-    "coverage_status": "ACCESS_RESTRICTED",
-    "coverage_evidence": "Task 5 evidence-backed audit: Public retrieval stopped on robots/access restriction. No authentication, CAPTCHA or bot controls bypassed."
+    "coverage_status": "VERIFIED_OFFICIAL",
+    "coverage_evidence": "Official published reference https://job-boards.greenhouse.io/doordashindia/jobs/8430119#app at https://careersatdoordash.com/jobs/software-engineer-backend/8430119/. Complete documented Greenhouse feed verified (15 postings); see docs/phase2_board_verification.json.",
+    "official_poll_interval_minutes": 180
   },
   {
     "company_id": "507f5bc1-5613-53e2-9082-4d7e0d3d77b3",
@@ -1769,15 +1781,26 @@
     "priority_category": "Tier 2",
     "enabled": true,
     "aliases": [],
-    "boards": [],
-    "careers_url": "https://www.imc.com/us/careers",
+    "boards": [
+      {
+        "source": "greenhouse",
+        "board_id": "imc",
+        "careers_url": "https://www.imc.com/us/careers/jobs/4962456101",
+        "verification_status": "verified",
+        "evidence": "Official published reference https://job-boards.eu.greenhouse.io/imc/jobs/4962456101 at https://www.imc.com/us/careers/jobs/4962456101. Complete documented Greenhouse feed verified (139 postings); see docs/phase2_board_verification.json.",
+        "verified_at": "2026-12-07T18:59:31.834792+00:00",
+        "enabled": true
+      }
+    ],
+    "careers_url": "https://www.imc.com/us/careers/jobs/4962456101",
     "verification_status": "verified",
-    "verification_evidence": "Official career-page read-only research: https://www.imc.com/us/careers",
-    "verified_at": "2026-12-07T13:01:07.411340+00:00",
+    "verification_evidence": "Official published reference https://job-boards.eu.greenhouse.io/imc/jobs/4962456101 at https://www.imc.com/us/careers/jobs/4962456101. Complete documented Greenhouse feed verified (139 postings); see docs/phase2_board_verification.json.",
+    "verified_at": "2026-12-07T18:59:31.834792+00:00",
     "current_priority": null,
     "pending_careers_url": "",
-    "coverage_status": "CUSTOM_INTEGRATION_REQUIRED",
-    "coverage_evidence": "Task 5 evidence-backed audit: Official public careers page inspected; no implemented and permitted keyless catalogue integration verified in this audit."
+    "coverage_status": "VERIFIED_OFFICIAL",
+    "coverage_evidence": "Official published reference https://job-boards.eu.greenhouse.io/imc/jobs/4962456101 at https://www.imc.com/us/careers/jobs/4962456101. Complete documented Greenhouse feed verified (139 postings); see docs/phase2_board_verification.json.",
+    "official_poll_interval_minutes": 180
   },
   {
     "company_id": "ef8fcc74-52b7-5985-a19a-28f2b5a5d1ed",

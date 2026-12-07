@@ -348,9 +348,9 @@ def test_runtime_coverage_counts_pause_and_unknown_health():
     async def check():
         bot=await bot_fixture();r=bot.service.registry
         before=coverage_summary(r)
-        assert before==dict(total=95,active=95,paused=0,verified=25,general_source_only=0,pending=18,custom_required=52)
+        assert before==dict(total=95,active=95,paused=0,verified=28,general_source_only=0,pending=17,custom_required=50)
         await r.pause(r.lookup('Supabase').company_id)
-        assert coverage_summary(r)['verified']==25 and coverage_summary(r)['paused']==1
+        assert coverage_summary(r)['verified']==28 and coverage_summary(r)['paused']==1
         result=await company_command(bot,'coverage')
         assert 'not current board health' in result.text()
         assert bot.store.ops==r.backend.ops

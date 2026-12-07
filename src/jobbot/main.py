@@ -33,7 +33,7 @@ async def _main(settings: Settings) -> None:
         await store.close()
         raise SystemExit("Startup failed: company registry unavailable; notifications disabled") from None
     await store.configure_regions(settings)
-    sources = build_sources(http, settings.enabled_sources, registry)
+    sources = build_sources(http, settings.enabled_sources, registry, settings=settings)
     if not sources:
         await http.close()
         await store.close()

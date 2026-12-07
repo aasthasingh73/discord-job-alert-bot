@@ -17,7 +17,7 @@ __all__ = ["FeedSource", "JobSource", "SourceError", "build_sources"]
 
 
 def build_sources(
-    http: HttpClient, enabled: list[str], registry: CompanyRegistry
+    http: HttpClient, enabled: list[str], registry: CompanyRegistry, *, settings=None
 ) -> list[JobSource]:
     factories = {
         "linkedin": lambda: LinkedInSource(http),
@@ -38,4 +38,15 @@ def build_sources(
             log.warning("unknown source %r in ENABLED_SOURCES, ignoring", name)
             continue
         sources.append(factory())
+    config = getattr(settings, 'gmail', None)
+    if config and config.enabled:
+        try:
+            if not config.configured() or not config.authorization_verified():raise ValueError('Incomplete Gmail authorization')
+            from ..alert_parsers import load_manifest
+            from ..gmail_ingestion import GmailIngestion, GmailAlertSource
+            manifest = load_manifest(config.parser_manifest)
+            engine = GmailIngestion(config, manifest, registry)
+            sources.extend(GmailAlertSource(engine, provider) for provider in ('naukri','cutshort'))
+        except (ValueError, OSError, TypeError, KeyError, AttributeError):
+            log.warning('Gmail disabled: authorization configuration and validated real templates are required')
     return sources

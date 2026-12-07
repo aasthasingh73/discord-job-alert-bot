@@ -17,3 +17,6 @@ tests/
 .coverage
 htmlcov/
 .test-artifacts/
+.secrets/
+client_secret*.json
+gmail_token*.json
