@@ -32,6 +32,21 @@ CREATE TABLE IF NOT EXISTS jobbot_legacy_deliveries (
 INSERT INTO jobbot_legacy_deliveries(channel_id,uid)
  SELECT channel_id,source||':'||job_id FROM jobbot_seen ON CONFLICT DO NOTHING;
 '''
+SNAPSHOT_BATCH_SIZE=200
+
+# Share only a bounded vocabulary of normalized record field names, never values.
+_HISTORY_KEYS={}
+def _record_object(items):
+    result={}
+    for key,value in items:
+        if key in _HISTORY_KEYS:key=_HISTORY_KEYS[key]
+        elif len(_HISTORY_KEYS)<256:_HISTORY_KEYS[key]=key
+        result[key]=value
+    return result
+
+def _decode_record(raw):
+    return json.loads(raw,object_pairs_hook=_record_object) if isinstance(raw,str) else raw
+
 LEASE_SECONDS=1200
 CLAIM_SECONDS=300
 MAX_ATTEMPTS=5
@@ -74,9 +89,9 @@ class HistoryStore:
                             lower=-1 if name=='health' else self.version
                             cursor=''
                             while True:
-                                rows=await self._execute(conn,f'SELECT id,record FROM {table} WHERE version>$1 AND version<=$2 AND id>$3 ORDER BY id LIMIT 2000',lower,version,cursor,fetch=True)
-                                for row in rows:self.state[name][row['id']]=json.loads(row['record']) if isinstance(row['record'],str) else row['record']
-                                if len(rows)<2000:break
+                                rows=await self._execute(conn,f'SELECT id,record FROM {table} WHERE version>$1 AND version<=$2 AND id>$3 ORDER BY id LIMIT {SNAPSHOT_BATCH_SIZE}',lower,version,cursor,fetch=True)
+                                for row in rows:self.state[name][row['id']]=_decode_record(row['record'])
+                                if len(rows)<SNAPSHOT_BATCH_SIZE:break
                                 cursor=rows[-1]['id']
                     if not self.ready:
                         cursor=(-1,'')
@@ -165,9 +180,11 @@ class HistoryStore:
                         if deleted:await self._execute(conn,f'DELETE FROM {table} WHERE id=ANY($1::text[])',deleted)
                         records={key:value for key,value in records.items() if value is not None}
                         if not records:continue
-                        await self._execute(conn,f'''INSERT INTO {table}(id,record,version)
-                          SELECT value->>'id',value,$2 FROM jsonb_array_elements($1::jsonb)
-                          ON CONFLICT(id) DO UPDATE SET record=CASE WHEN EXCLUDED.record ? '_touch' THEN jsonb_set({table}.record,'{{last_seen_at}}',EXCLUDED.record->'last_seen_at') ELSE EXCLUDED.record END,version=EXCLUDED.version''',json.dumps(list(records.values())),version)
+                        batch=list(records.values())
+                        for offset in range(0,len(batch),SNAPSHOT_BATCH_SIZE):
+                            await self._execute(conn,f'''INSERT INTO {table}(id,record,version)
+                              SELECT value->>'id',value,$2 FROM jsonb_array_elements($1::jsonb)
+                              ON CONFLICT(id) DO UPDATE SET record=CASE WHEN EXCLUDED.record ? '_touch' THEN jsonb_set({table}.record,'{{last_seen_at}}',EXCLUDED.record->'last_seen_at') ELSE EXCLUDED.record END,version=EXCLUDED.version''',json.dumps(batch[offset:offset+SNAPSHOT_BATCH_SIZE]),version)
             for name,records in changes.items():
                 for key,record in records.items():
                     if record is None:self.state[name].pop(key,None)
@@ -216,7 +233,7 @@ class HistoryStore:
                         UPDATE jobbot_notifications n SET record=n.record||jsonb_build_object('state','PROCESSING',
                           'claim_token',$3::text,'lease_until',$6::text,'dispatch_started',false,'attempts',(n.record->>'attempts')::int+1),version=$7
                         FROM candidates c WHERE n.id=c.id RETURNING n.record""",now.isoformat(),limit,token,MAX_ATTEMPTS,channel_id,(now+timedelta(seconds=CLAIM_SECONDS)).isoformat(),version,fetch=True)
-            decode=lambda row:json.loads(row['record']) if isinstance(row['record'],str) else row['record']
+            decode=lambda row:_decode_record(row['record'])
             values=[decode(r) for r in rows]
             self.state['notifications'].update({n['id']:n for n in [*(decode(r) for r in recovered),*values]});self._claim_version(version)
             return values

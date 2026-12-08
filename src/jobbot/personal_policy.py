@@ -30,7 +30,7 @@ def role_suitability(job: Job):
     return _role_suitability(job.title,job.description)
 
 
-@lru_cache(maxsize=4096)
+@lru_cache(maxsize=256)
 def _role_suitability(raw_title,description):
     title = normalized(raw_title)
     text = normalized(description)
@@ -73,7 +73,7 @@ def published_experience(job: Job):
                                  job.preferred_qualifications,job.yoe_min,job.yoe_max)
 
 
-@lru_cache(maxsize=4096)
+@lru_cache(maxsize=256)
 def _published_experience(title,description,required,preferred,low,high):
     evidence = extract_experience(title + '\n' + description,required=required,preferred=preferred)
     # Adapter fields are explicit numeric source requirements; seniority labels never fill them.

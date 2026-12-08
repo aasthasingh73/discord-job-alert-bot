@@ -68,4 +68,35 @@ def test_policy_caches_are_bounded_and_reuse_identical_published_requirements():
     assert published_experience(j)==published_experience(replace(j,source='other'))
     assert role_suitability(j)==role_suitability(replace(j,source='other'))
     assert _published_experience.cache_info().hits==1 and _role_suitability.cache_info().hits==1
-    assert _published_experience.cache_info().maxsize==4096
+    assert _published_experience.cache_info().maxsize==256
+
+
+def test_history_decoder_shares_only_bounded_field_names():
+    from jobbot.history_store import _decode_record,_HISTORY_KEYS
+    first=_decode_record('{"payload":{"description":"first"},"job_id":"a"}')
+    second=_decode_record('{"payload":{"description":"second"},"job_id":"b"}')
+    assert first=={'payload':{'description':'first'},'job_id':'a'}
+    assert second['payload']['description']=='second'
+    assert next(iter(first)) is next(iter(second))
+    for n in range(300):_decode_record('{"distinct_field_'+str(n)+'":1}')
+    assert len(_HISTORY_KEYS)<=256
+
+
+def test_source_fetches_have_bounded_concurrency():
+    async def check():
+        r=CompanyRegistry(MemoryBackend());await r.start('target_companies.json')
+        running=peak=0
+        class Source:
+            min_poll_interval_seconds=0;undated=False
+            def __init__(self,n):self.name=str(n)
+            def supports(self,q):return True
+            async def fetch_result(self,*a,**kw):
+                nonlocal running,peak
+                running+=1;peak=max(peak,running)
+                await asyncio.sleep(.01)
+                running-=1
+                return SourceBatch([ScanUnit('all',[])])
+        service=JobService([Source(i) for i in range(10)],r)
+        await service.collect(SearchQuery(roles=("software engineer",)),timedelta(hours=1),now=utcnow())
+        assert peak==2
+    run(check())
