@@ -100,3 +100,18 @@ def test_source_fetches_have_bounded_concurrency():
         await service.collect(SearchQuery(roles=("software engineer",)),timedelta(hours=1),now=utcnow())
         assert peak==2
     run(check())
+
+
+def test_expired_scan_payloads_are_released_before_next_fetch():
+    import time,sys,gc
+    async def check():
+        r=CompanyRegistry(MemoryBackend());await r.start('target_companies.json')
+        service=JobService([],r)
+        job=make_job(company='Adyen',description='large published description '*1000)
+        key=('old','query',0)
+        service._cache[key]=(time.monotonic()-1,[job],None)
+        service._scan_cache[key]=[ScanUnit('all',[job])]
+        service._expire_fetch_cache()
+        gc.collect()
+        assert sys.getrefcount(job)==2 and not service._cache and not service._scan_cache
+    run(check())

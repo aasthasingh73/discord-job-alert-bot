@@ -62,3 +62,5 @@ Final local validation before production memory correction: **732 tests passed**
 Production memory correction: read-only profiling reduced history snapshot traced peak from 64.85 MB to 38.39 MB by sharing a bounded vocabulary of field names and reading 200 rows per batch. Writes use the same bounded batch size within the existing atomic transaction. At most two source fetches run concurrently, and description-based policy caches retain at most 256 entries each. Database records and payload semantics are unchanged.
 
 Correction validation: **734 tests passed**, including 18 PostgreSQL integration tests; four persistence checks additionally passed with a forced one-row batch to exercise pagination and atomic write boundaries. Corrected Docker build and isolated import/private-file smoke check passed.
+
+Final cache-retention correction: expired service results and their scan payloads are evicted before each new fetch, rather than waiting for 400 cache entries. A reference-count check verifies old descriptions are released. Final regression: **735 passed**, including 18 PostgreSQL checks.
