@@ -51,6 +51,7 @@ class JobService:
         self.registry = registry
         self.sources = sources
         self._scan_cache = {}
+        self._source_slots = asyncio.Semaphore(2)
         self._by_name = {s.name: s for s in sources}
         self._cache: dict[tuple[str, str, int], tuple[float, list[Job] | None, SourceError | None]] = {}
         self._locks: dict[tuple[str, str, int], asyncio.Lock] = defaultdict(asyncio.Lock)
@@ -104,7 +105,8 @@ class JobService:
                     raise cached[2]
                 return SourceBatch([replace(unit,cached=True) for unit in self._scan_cache.get(key,[ScanUnit('all',cached[1] or [])])])
             try:
-                batch = await source.fetch_result(query, window, board_due=board_due)
+                async with self._source_slots:
+                    batch = await source.fetch_result(query, window, board_due=board_due)
                 # Broad-source caches must not retain thousands of unrelated full
                 # descriptions on the free host. Policy still runs on every survivor.
                 for unit in batch.units:
