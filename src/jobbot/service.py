@@ -97,6 +97,7 @@ class JobService:
         return self._by_name.get(name)
 
     async def _fetch(self, source: JobSource, query: SearchQuery, window: timedelta, *, scheduled=False, board_due=None) -> SourceBatch:
+        self._expire_fetch_cache()
         key = (source.name, query.cache_key + f"|registry:{self.registry.revision}", int(window.total_seconds() // 900))
         async with self._locks[key]:
             cached = self._cache.get(key)
@@ -147,13 +148,14 @@ class JobService:
         ttl: float,
     ) -> None:
         now = time.monotonic()
-        if len(self._cache) > 400:
-            self._cache = {k: v for k, v in self._cache.items() if v[0] > now}
-            self._locks = defaultdict(
-                asyncio.Lock, {k: lock for k, lock in self._locks.items() if lock.locked()}
-            )
-        self._scan_cache = {k:v for k,v in self._scan_cache.items() if k in self._cache}
+        self._expire_fetch_cache(now)
         self._cache[key] = (now + ttl, jobs, error)
+
+    def _expire_fetch_cache(self,now=None):
+        now=time.monotonic() if now is None else now
+        self._cache={k:v for k,v in self._cache.items() if v[0]>now}
+        self._scan_cache={k:v for k,v in self._scan_cache.items() if k in self._cache}
+        self._locks=defaultdict(asyncio.Lock,{k:v for k,v in self._locks.items() if v.locked() or k in self._cache})
 
     async def collect(
         self,
