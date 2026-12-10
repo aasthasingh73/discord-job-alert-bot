@@ -80,6 +80,9 @@ class Job:
     published_experience_max: float | None = None
     experience_evidence_type: str = "unknown"
     remote_eligibility_status: str = "Unverified"
+    remote_classification: str = "Unverified remote geography"
+    employment_classification: str = "Not disclosed"
+    relocation_status: str = "Not disclosed"
     sponsorship_status: str = "Unverified"
     work_authorization_requirement: str = "Unverified"
     role_category: str | None = None
@@ -103,6 +106,8 @@ class Job:
     fixed_comp_max_lpa: float | None = None
     total_comp_min_lpa: float | None = None
     total_comp_max_lpa: float | None = None
+    annual_usd_min: float | None = None
+    annual_usd_max: float | None = None
     compensation_evidence: str = ''
     compensation_status: str = 'Unknown fixed compensation'
     compensation_preference: str = 'Unknown / verify compensation'

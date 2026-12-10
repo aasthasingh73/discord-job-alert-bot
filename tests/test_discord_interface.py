@@ -226,8 +226,9 @@ def test_managed_watches_idempotent_preserve_pause_users_and_multiregion():
         bot.service.sources[0].jobs=initial
         await poller.run_once()
         channels={call.args[0].channel_id for call in publisher.post_jobs.call_args_list}
-        assert {10,20}<=channels and 30 not in channels
-        assert bot.store.is_seen(10,job.uid) and bot.store.is_seen(20,job.uid)
+        assert 10 in channels and 20 not in channels and 30 not in channels
+        assert bot.store.is_seen(10,job.uid)
+        assert any(n['channel_id']==20 and n['state']=='SUPPRESSED' for n in poller.history.state['notifications'].values())
         before=publisher.post_jobs.call_count;await poller.run_once();assert publisher.post_jobs.call_count==before
         missing=replace(bot.settings,discord_india_channel_id=None)
         assert route_jobs([bot.service.assess(job)],india,missing)==[]

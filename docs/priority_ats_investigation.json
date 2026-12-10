@@ -1,0 +1,114 @@
+[
+  {
+    "url": "https://boards-api.greenhouse.io/v1/boards/6sense",
+    "status": 200,
+    "checked_at": "2026-12-10T07:15:04.759940+00:00",
+    "content_type": "application/json",
+    "bytes": 237,
+    "outcome": "success",
+    "sha256": "da43346ebcf633cbc3556a7267913db3e3071a8f0e8ee4869f4fc7df64ba8ce7"
+  },
+  {
+    "url": "https://boards-api.greenhouse.io/v1/boards/6sense/jobs?content=true",
+    "status": 200,
+    "checked_at": "2026-12-10T07:15:06.082974+00:00",
+    "content_type": "application/json",
+    "bytes": 885182,
+    "outcome": "success",
+    "sha256": "25d76b91c25e58f15bea0910a186790ea88feab4aa0de7f9cb67a95b47ccccb6"
+  },
+  {
+    "url": "https://job-boards.greenhouse.io/6sense",
+    "status": 302,
+    "checked_at": "2026-12-10T07:15:10.034932+00:00",
+    "content_type": "",
+    "outcome": "redirect",
+    "redirect": "https://6sense.com/about-us/careers/join-us/"
+  },
+  {
+    "url": "https://6sense.com/about-us/careers/",
+    "status": 301,
+    "checked_at": "2026-12-10T07:15:12.432325+00:00",
+    "content_type": "text/html",
+    "outcome": "redirect",
+    "redirect": "https://6sense.com/about-us/careers"
+  },
+  {
+    "url": "https://6sense.com/about-us/careers/join-us/",
+    "status": 301,
+    "checked_at": "2026-12-10T07:15:13.894241+00:00",
+    "content_type": "text/html",
+    "outcome": "redirect",
+    "redirect": "https://6sense.com/about-us/careers/join-us"
+  },
+  {
+    "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/siteMap.xml",
+    "status": 200,
+    "checked_at": "2026-12-10T07:15:17.652642+00:00",
+    "content_type": "application/xml",
+    "bytes": 75732,
+    "outcome": "success",
+    "sha256": "fdb8dc43a36c75d587c86cbe0ef576fff3de783c67b28235354f10a0586b02e1",
+    "sitemap_urls": 100,
+    "samples": [
+      "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Singapore---Singapore/Named-Account-Executive--Enterprise---Retail---Consumer-Goods--Singapore-_JR370618-1",
+      "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Taiwan---Remote/Customer-Success-Manager--Senior-Manager_JR369057-1",
+      "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Philippines---Metro-Manila/New-Markets-Account-Executive--Enterprise---Philippines_JR370626"
+    ]
+  },
+  {
+    "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Singapore---Singapore/Named-Account-Executive--Enterprise---Retail---Consumer-Goods--Singapore-_JR370618-1",
+    "status": 200,
+    "checked_at": "2026-12-10T07:15:19.172576+00:00",
+    "content_type": "text/html",
+    "bytes": 19679,
+    "outcome": "success",
+    "sha256": "b56d3d457b8f6903a5c7b2940924a66fb2096706727cf49e1898c5c0ead10ace",
+    "trail": [
+      {
+        "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Singapore---Singapore/Named-Account-Executive--Enterprise---Retail---Consumer-Goods--Singapore-_JR370618-1",
+        "status": 200,
+        "checked_at": "2026-12-10T07:15:19.172576+00:00",
+        "content_type": "text/html",
+        "bytes": 19679,
+        "outcome": "success",
+        "sha256": "b56d3d457b8f6903a5c7b2940924a66fb2096706727cf49e1898c5c0ead10ace"
+      }
+    ]
+  },
+  {
+    "url": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/siteMap.xml",
+    "status": 200,
+    "checked_at": "2026-12-10T07:15:24.700116+00:00",
+    "content_type": "application/xml",
+    "bytes": 74808,
+    "outcome": "success",
+    "sha256": "61fba71955fbaa08a21c3c1716753e4947ef657502fa0b0c309ed1b0b737d99d",
+    "sitemap_urls": 100,
+    "samples": [
+      "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/Watertown-NY/XMLNAME--USA--Senior-Technician--Facility-Services--HVAC-Refrigeration_R-2680267",
+      "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/CAN-ON-THUNDER-BAY-01166-WM-SUPERCENTER/XMLNAME--CAN--Pharmacy-Assistant-Part-Time_R-2731676",
+      "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/CAN-BC-PENTICTON-03070-WM-SUPERCENTER/XMLNAME--CAN--Pharmacy-Manager_R-2677506"
+    ]
+  },
+  {
+    "url": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/Watertown-NY/XMLNAME--USA--Senior-Technician--Facility-Services--HVAC-Refrigeration_R-2680267",
+    "status": 200,
+    "checked_at": "2026-12-10T07:15:26.583911+00:00",
+    "content_type": "text/html",
+    "bytes": 21530,
+    "outcome": "success",
+    "sha256": "b3dcd478de60b5b3c375f8b8a2c20d9e12eab7d00a0e6ffc12e51af3c2d47a48",
+    "trail": [
+      {
+        "url": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/Watertown-NY/XMLNAME--USA--Senior-Technician--Facility-Services--HVAC-Refrigeration_R-2680267",
+        "status": 200,
+        "checked_at": "2026-12-10T07:15:26.583911+00:00",
+        "content_type": "text/html",
+        "bytes": 21530,
+        "outcome": "success",
+        "sha256": "b3dcd478de60b5b3c375f8b8a2c20d9e12eab7d00a0e6ffc12e51af3c2d47a48"
+      }
+    ]
+  }
+]

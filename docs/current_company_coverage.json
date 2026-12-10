@@ -1,8 +1,10 @@
 {
   "companies": 106,
-  "verified": 34,
+  "verified": 35,
+  "verified_portal_urls": 79,
   "verified_companies": [
     "1mind",
+    "6sense",
     "AiPrise",
     "Airbnb",
     "Apollo.io",
@@ -38,7 +40,6 @@
     "Zeta"
   ],
   "pending_companies": [
-    "6sense",
     "Adobe",
     "Adyen",
     "Amazon",
@@ -52,13 +53,13 @@
     "Broadcom",
     "BrowserStack",
     "Buffer",
+    "CRED",
     "Citadel Securities",
     "ClickHouse",
     "Cloudflare",
     "Cohesity",
     "Confluent",
     "Coupang",
-    "CRED",
     "CrowdStrike",
     "D. E. Shaw",
     "Da Vinci",
@@ -83,9 +84,9 @@
     "Microsoft",
     "Millennium Management",
     "MongoDB",
+    "NVIDIA",
     "Navi",
     "Nutanix",
-    "NVIDIA",
     "Optiver",
     "Oracle",
     "Palo Alto Networks",
@@ -110,5 +111,8 @@
     "Walmart Global Tech",
     "Zepto",
     "Zomato"
-  ]
+  ],
+  "scope": "Production PostgreSQL registry revision 8, applied 2026-12-10; all 106 canonical companies retained. Enabled mappings do not imply current operational health.",
+  "audit": "career_portal_audit.json",
+  "live_discovery": "open_discovery_live_validation.json"
 }

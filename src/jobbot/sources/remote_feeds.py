@@ -95,6 +95,9 @@ def parse_jobicy(payload: dict[str, Any]) -> list[Job]:
                 posted_at=parse_datetime(item.get("pubDate")),
                 remote=True,
                 description=strip_html(item.get('jobDescription'))[:30000],
+                salary_text=_published_salary(item,'salaryMin','salaryMax','salaryCurrency','salaryPeriod'),
+                employment_classification='Contractor' if 'contract' in (item.get('jobTypeSlugs') or []) else 'Employee' if 'full-time' in (item.get('jobTypeSlugs') or []) else 'Not disclosed',
+                worldwide_eligible=location.casefold() in {'anywhere','worldwide','anywhere in the world'},
                 seniority_label=clean(item.get('jobLevel')) or None,
                 yoe_min=exp[0] if exp else None,
                 yoe_max=exp[1] if exp else None,
@@ -115,7 +118,7 @@ class JobicySource(FeedSource):
         return _wants_remote(query)
 
     async def load(self) -> list[Job]:
-        payload = await self.http.get_json("https://jobicy.com/api/v2/remote-jobs", params={"count": 100})
+        payload = await self.http.get_json("https://jobicy.com/api/jobs", params={"count": 100, "industry": "engineering"})
         if not isinstance(payload,dict) or not isinstance(payload.get("jobs"),list):raise ValueError("invalid job feed response")
         return parse_jobicy(payload)
 
@@ -227,6 +230,38 @@ def seniority_for_range(low: float, high: float) -> list[str]:
     return wanted
 
 
+def _himalayas_geography(item):
+    """Published API contract, including India's UTC+05:30 requirement.
+
+    Missing fields remain unknown; an explicit empty restriction array has documented meaning.
+    """
+    restrictions=item.get('locationRestrictions') or []
+    zones=item.get('timezoneRestrictions')
+    if not isinstance(zones,list):return tuple(str(c) for c in restrictions),(),None
+    def offset(value):
+        try:
+            text=str(value).upper().replace('UTC','').strip()
+            if ':' in text:
+                hour,minute=text.split(':',1)
+                return float(hour)+(float(minute)/60 if not text.startswith('-') else -float(minute)/60)
+            return float(text)
+        except (ValueError,TypeError):return None
+    compatible=not zones or 5.5 in {offset(z) for z in zones}
+    if not compatible:return tuple(str(c) for c in restrictions),('IN',),False
+    if 'locationRestrictions' in item and not restrictions:
+        return ('IN',),(),not zones
+    return tuple(str(c) for c in restrictions),(),None
+
+
+def _published_salary(item,minimum,maximum,currency,period):
+    low=item.get(minimum);high=item.get(maximum)
+    if not isinstance(low,(float,int)) or low<=0:return None
+    code=str(item.get(currency) or '').upper()
+    interval=str(item.get(period) or 'annual')
+    if not code:return None
+    return f'{code} {low:g}'+(f'–{high:g}' if isinstance(high,(float,int)) and high>=low else '')+f' {interval}'
+
+
 def parse_himalayas(payload: dict[str, Any]) -> list[Job]:
     jobs: list[Job] = []
     for item in payload.get("jobs") or []:
@@ -236,6 +271,7 @@ def parse_himalayas(payload: dict[str, Any]) -> list[Job]:
             continue
         exp = parse_experience(f"{title}\n{strip_html(item.get('description'))}")
         restrictions = item.get("locationRestrictions") or []
+        countries,excluded,worldwide=_himalayas_geography(item)
         jobs.append(
             Job(
                 source="himalayas",
@@ -248,8 +284,10 @@ def parse_himalayas(payload: dict[str, Any]) -> list[Job]:
                 posted_at=parse_datetime(item.get("pubDate")),
                 remote=True,
                 description=strip_html(item.get('description'))[:30000],
-                eligible_countries=tuple(str(c) for c in restrictions),
-                geographical_evidence=('Himalayas locationRestrictions explicitly supplied.',) if restrictions else (),
+                eligible_countries=countries, excluded_countries=excluded, worldwide_eligible=worldwide,
+                salary_text=_published_salary(item,'minSalary','maxSalary','currency','salaryPeriod'),
+                employment_classification='Contractor' if item.get('employmentType')=='Contractor' else 'Employee' if item.get('employmentType')=='Full Time' else 'Not disclosed',
+                geographical_evidence=('Himalayas published country/timezone eligibility contract; India UTC+05:30 checked.',) if 'timezoneRestrictions' in item else (),
                 seniority_label=', '.join(item.get('seniority') or []) or None,
                 yoe_min=exp[0] if exp else None,
                 yoe_max=exp[1] if exp else None,
@@ -272,13 +310,15 @@ class HimalayasSource(JobSource):
         return (await self.fetch_result(query, window)).jobs
 
     async def fetch_result(self, query, window, *, board_due=None):
-        countries = ["IN"] if is_india(query.locations) else list(query.locations)
+        countries = ["IN", None] if is_india(query.locations) and query.workplaces == (REMOTE,) else ["IN"] if is_india(query.locations) else list(query.locations)
         seniority = seniority_for_range(query.yoe_min, query.yoe_max)
         found: dict[str, Job] = {}
         plan = []
         for role in query.roles:
             for country in countries:
-                params: dict[str, Any] = {"q": role, "country": country, "sort": "recent", "page": 1}
+                params: dict[str, Any] = {"q": role, "sort": "recent", "page": 1}
+                if country: params["country"] = country
+                else: params["worldwide"] = "true"
                 if seniority and not (query.yoe_min <= 0 and query.yoe_max >= 50):
                     params["seniority"] = ",".join(seniority)
                 plan.append(params)

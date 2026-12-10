@@ -223,6 +223,7 @@ class CompanyRegistry:
         self._names: dict[str, Company] = {}
         self.revision: int | None = None
         self.ready = False
+        self._removed_names = set()
         self._lock = asyncio.Lock()
 
     def _install(self, revision, companies):
@@ -233,6 +234,7 @@ class CompanyRegistry:
 
     async def start(self, bootstrap: str | Path):
         async with self._lock:
+            self._removed_names = await self.backend.removed_company_names()
             state = await self.backend.load_registry()
             if state is None:
                 companies = tuple(c for c in load_bootstrap(bootstrap) if permits_company(c))
@@ -251,6 +253,7 @@ class CompanyRegistry:
     async def reload(self):
         async with self._lock:
             try:
+                self._removed_names = await self.backend.removed_company_names()
                 state = await self.backend.load_registry()
                 if state is None:
                     raise RegistryError('runtime registry has not been initialized')
@@ -284,8 +287,30 @@ class CompanyRegistry:
                        company_id=company.company_id, company_priority=company.effective_priority,
                        company_priority_category=company.priority_category)
 
+    def accept_discovery(self, job: Job) -> Job | None:
+        """Open international discovery; India and direct boards retain approval gates."""
+        approved = self.accept(job)
+        if approved is not None:
+            return approved
+        identity = job.company_identity if job.company_identity is not None else job.company
+        name = normalize_company(identity)
+        discovery_id = str(uuid5(NAMESPACE_URL, 'jobbot:company:' + name))
+        if (not self.ready or not name or is_excluded(job.company_id, identity)
+                or name in self._names or name in self._removed_names
+                or job.company_id not in {None, discovery_id}
+                or job.source not in {'linkedin','instahyre','remoteok','himalayas','jobicy','weworkremotely'}):
+            return None
+        from .personal_policy import evaluate_job
+        from .models import TargetRegion, MatchClassification
+        assessed = evaluate_job(job)
+        regions = tuple(r for r in assessed.target_regions if r != TargetRegion.INDIA)
+        if not regions or assessed.match_classification == MatchClassification.REJECTED:
+            return None
+        return replace(assessed, target_regions=regions, company_identity=identity, company_id=discovery_id,
+                       company_priority_category='Opportunistic')
+
     def filter_jobs(self, jobs):
-        return [accepted for job in jobs if (accepted := self.accept(job)) is not None]
+        return [accepted for job in jobs if (accepted := self.accept_discovery(job)) is not None]
 
     @asynccontextmanager
     async def output(self, jobs):
@@ -301,13 +326,20 @@ class CompanyRegistry:
             companies = validate_records(transform(self._companies))
             if any(not permits_company(c) for c in companies):
                 raise RegistryError('A company identity is permanently excluded by owner policy')
+            if companies == self._companies:
+                return
+            removed = {normalize_company(n) for c in self._companies if c.company_id not in {v.company_id for v in companies}
+                       for n in (c.display_name, *(a.name for a in c.aliases))}
             revision = await self.backend.save_registry([asdict(c) for c in companies], self.revision, operation)
+            self._removed_names.update(removed)
             self._install(revision, companies)
 
     async def add(self, name, priority, careers_url=''):
         company = replace(new_company(name, priority), pending_careers_url=careers_url)
-        await self._mutate('add', lambda cs: (*cs, company))
-        return company
+        def add_if_missing(cs):
+            return cs if any(normalize_company(name) in {c.normalized_name, *(normalize_company(a.name) for a in c.aliases)} for c in cs) else (*cs, company)
+        await self._mutate('add', add_if_missing)
+        return self.lookup(name, enabled_only=False)
 
     async def remove(self, company_id, *, expected_revision=None):
         await self._change(company_id, 'remove', lambda c: None, expected_revision)

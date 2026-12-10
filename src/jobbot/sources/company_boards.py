@@ -7,6 +7,7 @@ only historical verification input; its slugs grant no company approval."""
 from __future__ import annotations
 
 import json
+import asyncio
 import logging
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -198,6 +199,8 @@ class _BoardSource(FeedSource):
         async with self._lock:
             if self._cache and time.monotonic()-self._cache[0] < getattr(self,'_batch_ttl',self.ttl_seconds):
                 return SourceBatch([replace(u,cached=True) for u in self._scan_units])
+            self._cache=None
+            self._scan_units=[]
             units=[]
             for company,board in self.registry.verified_boards(self.name):
                 slug=board.board_id
@@ -223,6 +226,7 @@ class _BoardSource(FeedSource):
                     if declared is not None and declared!=len(items):
                         unit.complete=False;unit.error='truncated catalogue'
                     for job in parsed:
+                        await asyncio.sleep(0)
                         mapped=replace(job,source=self.name,source_label=self.label,company=company.display_name,company_id=company.company_id,
                             company_identity=company.display_name,board_identifier=slug,
                             employer_requisition_verified=bool(job.employer_requisition_id))
@@ -237,7 +241,8 @@ class _BoardSource(FeedSource):
                         application=job.official_application_url or job.url
                         if owned(job.url) and owned(application):
                             mapped=replace(mapped,canonical_posting_url=job.url,official_application_url=application,official_application_verified=True)
-                        if self.registry.accept(mapped) is not None:unit.jobs.append(mapped)
+                        from ..personal_policy import cache_candidate
+                        if self.registry.accept(mapped) is not None:unit.jobs.append(cache_candidate(mapped))
                 except Exception as exc:
                     # Cancellation remains BaseException and propagates. Each board is isolated.
                     unit.complete=False;unit.error='board '+type(exc).__name__;unit.health_kind=scan_failure_kind(exc)

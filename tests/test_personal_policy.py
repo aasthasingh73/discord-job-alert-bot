@@ -189,7 +189,7 @@ def test_local_number_context(text):
 def test_independent_london_remote_region_is_not_india_eligibility():
     job=assess(location='London, UK',remote=True)
     assert job.target_regions==(R.LONDON_DUBLIN,)
-    assert job.remote_eligibility_status=='Unverified'
+    assert job.remote_eligibility_status=='India excluded'
     assert job.match_classification==M.HIGH_MATCH
     india=build_query('software engineer',0,50,'India','remote')
     assert evaluate_job(job,india).match_classification==M.REJECTED

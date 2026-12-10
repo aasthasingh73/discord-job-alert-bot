@@ -100,6 +100,8 @@ class Poller:
                     report.errors['registry']='registry unavailable; delivery deferred'
                     return report
                 plan=HistoryPlan(self.history.state,now)
+                def baseline_company(job):
+                    return job.company_id if self.service.registry.lookup(job.company_identity or job.company) else '__open_international__'
                 previous_baselines=set(plan.state['baselines'])
                 prior_index=dict(plan.index)
                 accepted_by_watch=[];budget=ENRICH_BUDGET_PER_RUN
@@ -124,7 +126,7 @@ class Poller:
                     budget=max(0,budget-min(budget,sum(j.needs_detail for j in collected.jobs)))
                     for job in [*enriched.accepted,*enriched.rejected]:
                         await asyncio.sleep(0)
-                        if self.service.registry.accept(job):plan.observe(self.service.assess(job))
+                        if self.service.registry.accept_discovery(job):plan.observe(self.service.assess(job))
                     accepted=route_jobs(await self.service.final_jobs_async(enriched.accepted,watch.query,now=now),watch,self.settings)
                     # Baseline eligibility ignores publication age; otherwise an old initial
                     # listing could acquire a pending row on its second observation.
@@ -132,8 +134,8 @@ class Poller:
                     for source,units in collected.scans.items():
                         for unit in units:
                             for raw in unit.jobs:
-                                approved=self.service.registry.accept(raw)
-                                if approved and scope_key(watch,source,unit.scope,approved.company_id) not in previous_baselines:
+                                approved=self.service.registry.accept_discovery(raw)
+                                if approved and scope_key(watch,source,unit.scope,baseline_company(approved)) not in previous_baselines:
                                     initial_keys.add(source_key(approved))
                     initial=[j for j in collected.observed_jobs if source_key(j) in initial_keys]
                     changed=[]
@@ -158,18 +160,18 @@ class Poller:
                         for unit in units:
                             unit_interval=max(interval,unit.min_poll_interval_seconds)
                             # Board baselines concern their verified company; broad searches concern every active approved company.
-                            companies=[unit.company_id] if unit.company_id else [c.company_id for c in self.service.registry.list_companies() if c.enabled]
+                            companies=[unit.company_id] if unit.company_id else [c.company_id for c in self.service.registry.list_companies() if c.enabled] + ['__open_international__']
                             for company_id in companies:
                                 key=scope_key(watch,source,unit.scope,company_id)
                                 if unit.complete and key not in plan.state['baselines']:
                                     plan.put('baselines',dict(id=key,source=source,unit=unit.scope,board=unit.board,company_id=company_id,
                                         watch_scope=self._health_prefix(watch,source),completed_at=now.isoformat()))
                             for raw in unit.jobs:
-                                approved=self.service.registry.accept(raw)
+                                approved=self.service.registry.accept_discovery(raw)
                                 if approved is None:continue
                                 canonical=plan.index.get(source_key(approved))
                                 if canonical:
-                                    key=scope_key(watch,source,unit.scope,approved.company_id)
+                                    key=scope_key(watch,source,unit.scope,baseline_company(approved))
                                     provenance[plan.root(canonical)].append(key in previous_baselines or unit.new_items_only)
                             health_scope=self._health_prefix(watch,source)+unit.scope
                             hid=hashlib.sha256(health_scope.encode()).hexdigest()
@@ -269,6 +271,15 @@ class Poller:
     async def _deliver(self,report):
         now=utcnow()
         notifications=self.history.state['notifications']
+        managed_channels={w.channel_id for w in self.watches() if w.managed_region}
+        def canonical(job_id):
+            seen=set()
+            while job_id not in seen:
+                seen.add(job_id)
+                target=self.history.state['jobs'].get(job_id,{}).get('redirect_to')
+                if not target:return job_id
+                job_id=target
+            return job_id
         # Include expired claims in recovery even when nothing new was fetched.
         channels=sorted({n['channel_id'] for n in notifications.values() if n['state'] in {'PENDING','RETRYABLE','PROCESSING'}})
         for channel in channels:
@@ -279,6 +290,13 @@ class Poller:
             for n in rows:
                 record=self.history.state['jobs'][n['job_id']]
                 while record.get('redirect_to'):record=self.history.state['jobs'][record['redirect_to']]
+                if channel in managed_channels and any(
+                    other['channel_id'] in managed_channels and other['channel_id'] != channel
+                    and other['guild_id'] == n['guild_id'] and canonical(other['job_id']) == record['id']
+                    and (other['state'] in {'DELIVERED','DELIVERY_UNKNOWN'}
+                         or other['state']=='PROCESSING' and other.get('dispatch_started'))
+                    for other in notifications.values()):
+                    suppressed.append(n);continue
                 job=restore_job(record['payload'])
                 if job.delivery_evidence_uncertain:uncertain.append(n);continue
                 job=self.service.assess(job)

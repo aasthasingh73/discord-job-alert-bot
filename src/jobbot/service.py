@@ -13,7 +13,7 @@ from .company_registry import CompanyRegistry
 from .filters import matches
 from .http import BlockedError, HttpError
 from .models import Job, SearchQuery, MatchClassification
-from .personal_policy import evaluate_job, ranking_key, role_suitability, classify_experience, published_experience, query_role_matches
+from .personal_policy import evaluate_job, ranking_key, role_suitability, classify_experience, published_experience, query_role_matches, cache_candidate
 from .sources.base import JobSource, SourceError, ScanUnit, SourceBatch
 from .job_history import identity_keys, deduplicate_jobs
 from .util import utcnow
@@ -62,12 +62,17 @@ class JobService:
         _role_suitability.cache_clear();_published_experience.cache_clear();extract_pay.cache_clear()
 
     def assess(self, job: Job, query: SearchQuery | None = None, *, now=None, window=None) -> Job:
-        approved = self.registry.accept(job)
+        approved = self.registry.accept_discovery(job)
         if approved is None:
             assessed = evaluate_job(job, query, now=now, window=window)
             return replace(assessed, match_classification=MatchClassification.REJECTED,
                            match_reasons=('Employer is missing, paused, removed, ambiguous or unapproved; ATS mapping may be unverified.', *assessed.match_reasons), target_regions=())
-        return evaluate_job(approved, query, now=now, window=window)
+        assessed = evaluate_job(approved, query, now=now, window=window)
+        if self.registry.lookup(approved.company_identity or approved.company) is None:
+            assessed = replace(assessed, target_regions=tuple(r for r in assessed.target_regions if r != 'INDIA'))
+            if not assessed.target_regions:
+                assessed = replace(assessed, match_classification=MatchClassification.REJECTED)
+        return assessed
 
     def final_jobs(self, jobs, query=None, *, now=None):
         assessed = [self.assess(job, query, now=now) for job in jobs]
@@ -82,7 +87,7 @@ class JobService:
         return sort_jobs([job for job in assessed if job.match_classification != MatchClassification.REJECTED])
 
     def _may_enrich(self, job, query, now, window):
-        if not job.needs_detail or self.registry.accept(job) is None:
+        if not job.needs_detail or self.registry.accept_discovery(job) is None:
             return False
         category, uncertain, _ = role_suitability(job)
         if category is None and not uncertain:
@@ -114,7 +119,7 @@ class JobService:
                     approved=[]
                     for job in unit.jobs:
                         await asyncio.sleep(0)
-                        if self.registry.accept(job) is not None:approved.append(job)
+                        if self.registry.accept_discovery(job) is not None:approved.append(cache_candidate(job))
                     unit.jobs=approved
                 jobs = batch.jobs
             except SourceError as exc:
@@ -199,7 +204,7 @@ class JobService:
             window = window_for(source)
             for candidate in outcome.jobs:
                 await asyncio.sleep(0)
-                approved = self.registry.accept(candidate)
+                approved = self.registry.accept_discovery(candidate)
                 if approved is not None:result.observed_jobs.append(approved)
                 job = self.assess(candidate, query, now=now, window=window)
                 if job.match_classification != MatchClassification.REJECTED or self._may_enrich(candidate, query, now, window):
@@ -218,7 +223,7 @@ class JobService:
         stop = False
         for candidate in jobs:
             await asyncio.sleep(0)
-            job = self.registry.accept(candidate)
+            job = self.registry.accept_discovery(candidate)
             if job is None:
                 out.rejected.append(candidate)
                 continue
@@ -253,7 +258,7 @@ class JobService:
                 continue
             if enriched is not None:
                 # Enrichment may replace company; validate its returned identity, never a stale annotation.
-                enriched = self.registry.accept(replace(enriched, company_identity=None)
+                enriched = self.registry.accept_discovery(replace(enriched, company_identity=None)
                                                 if enriched.company != job.company else enriched)
             if enriched is None or enriched.needs_detail or not matches(enriched, query, now=now):
                 out.rejected.append(enriched if enriched is not None else replace(job,delivery_evidence_uncertain=True))

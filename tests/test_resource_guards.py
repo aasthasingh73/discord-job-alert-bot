@@ -115,3 +115,22 @@ def test_expired_scan_payloads_are_released_before_next_fetch():
         gc.collect()
         assert sys.getrefcount(job)==2 and not service._cache and not service._scan_cache
     run(check())
+
+
+def test_complete_catalogue_compacts_rejected_descriptions_in_board_cache():
+    from jobbot.sources.company_boards import AshbySource
+    async def check():
+        r=CompanyRegistry(MemoryBackend());await r.start('target_companies.json')
+        company,board=r.verified_boards('ashby')[0]
+        payload={'jobs':[dict(id=str(i),title='Software Engineer II' if i<10 else 'Sales Representative',
+          location='Bengaluru, India',jobUrl=f'https://jobs.ashbyhq.com/{board.board_id}/{i}',
+          descriptionPlain='3–5 years of professional experience. '+('Published responsibilities. '*1000)+str(i)) for i in range(300)]}
+        http=type('Http',(),{'get_json':AsyncMock(return_value=payload)})()
+        r.verified_boards=lambda source:((company,board),) if source=='ashby' else ()
+        source=AshbySource(http,r)
+        batch=await source.fetch_result(None,None)
+        assert batch.units[0].complete and len(batch.jobs)==300
+        assert len(source._cache[1])==300
+        assert all(len(j.description)>2400 for j in source._cache[1][:10])
+        assert all(len(j.description)<=2400 for j in source._cache[1][10:])
+    run(check())

@@ -1,0 +1,186 @@
+[
+  {
+    "tenant": "salesforce",
+    "url": "https://salesforce.wd12.myworkdayjobs.com/wday/cxs/salesforce/External_Career_Site/jobs",
+    "offset": 0,
+    "status": 200,
+    "checked_at": "2026-12-10T07:20:42.343975+00:00",
+    "bytes": 23255,
+    "total": 542,
+    "postings": 20,
+    "unique": true,
+    "overlap": 0,
+    "sample": [
+      {
+        "title": "Named Account Executive, Enterprise - Retail & Consumer Goods (Singapore)",
+        "externalPath": "/job/Singapore---Singapore/Named-Account-Executive--Enterprise---Retail---Consumer-Goods--Singapore-_JR370618-1",
+        "locationsText": "Singapore - Singapore",
+        "postedOn": "Posted Today",
+        "bulletFields": [
+          "JR370618"
+        ]
+      },
+      {
+        "title": "Senior Software Engineer - Management Plane Engineering",
+        "externalPath": "/job/California---San-Francisco/Senior-Software-Engineer---Management-Plane-Engineering_JR369964",
+        "locationsText": "2 Locations",
+        "postedOn": "Posted Today",
+        "bulletFields": [
+          "JR369964"
+        ]
+      }
+    ]
+  },
+  {
+    "tenant": "salesforce",
+    "url": "https://salesforce.wd12.myworkdayjobs.com/wday/cxs/salesforce/External_Career_Site/jobs",
+    "offset": 20,
+    "status": 200,
+    "checked_at": "2026-12-10T07:20:45.130553+00:00",
+    "bytes": 4980,
+    "total": 0,
+    "postings": 20,
+    "unique": true,
+    "overlap": 0,
+    "sample": [
+      {
+        "title": "Enterprise Service Cloud Account Executive - Public Sector (ITSM)",
+        "externalPath": "/job/United-Kingdom---London/Enterprise-Service-Cloud-Account-Executive---Public-Sector--ITSM-_JR370038",
+        "locationsText": "United Kingdom - London",
+        "postedOn": "Posted Today",
+        "bulletFields": [
+          "JR370038"
+        ]
+      },
+      {
+        "title": "Senior Manager - Mulesoft",
+        "externalPath": "/job/India---Bangalore/Senior-Manager---Mulesoft_JR363618",
+        "locationsText": "India - Bangalore",
+        "postedOn": "Posted Today",
+        "bulletFields": [
+          "JR363618"
+        ]
+      }
+    ]
+  },
+  {
+    "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Senior-Software-Engineer---Management-Plane-Engineering_JR369964",
+    "outcome": "robots_restricted_or_unavailable",
+    "robots_url": "https://salesforce.wd12.myworkdayjobs.com/robots.txt",
+    "robots_status": 406,
+    "trail": [
+      {
+        "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Senior-Software-Engineer---Management-Plane-Engineering_JR369964",
+        "outcome": "robots_restricted_or_unavailable",
+        "robots_url": "https://salesforce.wd12.myworkdayjobs.com/robots.txt",
+        "robots_status": 406
+      }
+    ]
+  },
+  {
+    "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Software-Engineer-Infrastructure-and-Distributed-Systems_JR368687",
+    "outcome": "robots_restricted_or_unavailable",
+    "robots_url": "https://salesforce.wd12.myworkdayjobs.com/robots.txt",
+    "robots_status": 406,
+    "trail": [
+      {
+        "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Software-Engineer-Infrastructure-and-Distributed-Systems_JR368687",
+        "outcome": "robots_restricted_or_unavailable",
+        "robots_url": "https://salesforce.wd12.myworkdayjobs.com/robots.txt",
+        "robots_status": 406
+      }
+    ]
+  },
+  {
+    "tenant": "walmart",
+    "url": "https://walmart.wd504.myworkdayjobs.com/wday/cxs/walmart/WalmartExternal/jobs",
+    "offset": 0,
+    "status": 200,
+    "checked_at": "2026-12-10T07:20:51.234240+00:00",
+    "bytes": 43015,
+    "total": 678,
+    "postings": 20,
+    "unique": true,
+    "overlap": 0,
+    "sample": [
+      {
+        "title": "Senior Software Engineer",
+        "externalPath": "/job/IN-KA-BANGALORE-Home-Office-PW-II/Senior-Software-Engineer---Java_R-1642453",
+        "locationsText": "IN KA BANGALORE Home Office PW II",
+        "postedOn": "Posted 30+ Days Ago",
+        "bulletFields": [
+          "R-1642453"
+        ]
+      },
+      {
+        "title": "Software Engineer III",
+        "externalPath": "/job/IN-KA-BANGALORE-Home-Office-PW-II/Software-Engineer---III---Java_R-1671744",
+        "locationsText": "IN KA BANGALORE Home Office PW II",
+        "postedOn": "Posted 30+ Days Ago",
+        "bulletFields": [
+          "R-1671744"
+        ]
+      }
+    ]
+  },
+  {
+    "tenant": "walmart",
+    "url": "https://walmart.wd504.myworkdayjobs.com/wday/cxs/walmart/WalmartExternal/jobs",
+    "offset": 20,
+    "status": 200,
+    "checked_at": "2026-12-10T07:20:55.409666+00:00",
+    "bytes": 5287,
+    "total": 0,
+    "postings": 20,
+    "unique": true,
+    "overlap": 0,
+    "sample": [
+      {
+        "title": "Distinguished, Software Engineer",
+        "externalPath": "/job/USA-Crossman-Excellence-Building-CA-SUNNYVALE-Home-Office/Distinguished--Software-Engineer_R-2537768",
+        "locationsText": "(USA) Crossman Excellence Building CA SUNNYVALE Home Office",
+        "postedOn": "Posted 30+ Days Ago",
+        "bulletFields": [
+          "R-2537768"
+        ]
+      },
+      {
+        "title": "STAFF, SOFTWARE ENGINEER",
+        "externalPath": "/job/IN-KA-BANGALORE-Home-Office-Building-11/STAFF--SOFTWARE-ENGINEER_R-2493947",
+        "locationsText": "IN KA BANGALORE Home Office Building 11",
+        "postedOn": "Posted 19 Days Ago",
+        "bulletFields": [
+          "R-2493947"
+        ]
+      }
+    ]
+  },
+  {
+    "url": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PW-II/Senior-Software-Engineer---Java_R-1642453",
+    "outcome": "robots_restricted_or_unavailable",
+    "robots_url": "https://walmart.wd504.myworkdayjobs.com/robots.txt",
+    "robots_status": 406,
+    "trail": [
+      {
+        "url": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PW-II/Senior-Software-Engineer---Java_R-1642453",
+        "outcome": "robots_restricted_or_unavailable",
+        "robots_url": "https://walmart.wd504.myworkdayjobs.com/robots.txt",
+        "robots_status": 406
+      }
+    ]
+  },
+  {
+    "url": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PW-II/Software-Engineer---III---Java_R-1671744",
+    "outcome": "robots_restricted_or_unavailable",
+    "robots_url": "https://walmart.wd504.myworkdayjobs.com/robots.txt",
+    "robots_status": 406,
+    "trail": [
+      {
+        "url": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PW-II/Software-Engineer---III---Java_R-1671744",
+        "outcome": "robots_restricted_or_unavailable",
+        "robots_url": "https://walmart.wd504.myworkdayjobs.com/robots.txt",
+        "robots_status": 406
+      }
+    ]
+  }
+]

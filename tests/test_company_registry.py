@@ -120,13 +120,15 @@ def test_mutation_failure_preserves_cache_and_audit():
 def test_duplicate_runtime_mutations_and_concurrency():
     async def check():
         r = await registry()
-        with pytest.raises(RegistryError):
-            await r.add('AMAZON', 'Watch')
+        before=r.revision
+        assert (await r.add('AMAZON', 'Watch')).display_name == 'Amazon'
+        assert r.revision == before
         amazon = r.lookup('Amazon')
         with pytest.raises(RegistryError):
             await r.add_alias(amazon.company_id, 'Google', 'proof', STAMP)
         outcomes = await asyncio.gather(r.add('Concurrent', 'Watch'), r.add('Concurrent', 'Watch'), return_exceptions=True)
-        assert sum(isinstance(x, RegistryError) for x in outcomes) == 1
+        assert all(x.company_id == outcomes[0].company_id for x in outcomes)
+        assert len([c for c in r.list_companies() if c.display_name=="Concurrent"]) == 1
         other = await registry(r.backend)
         await r.update_priority(amazon.company_id, 'Secondary')
         with pytest.raises(RegistryConflict):

@@ -57,6 +57,8 @@ def _role_suitability(raw_title,description):
             return None, True, 'Full-stack role lacks clear substantial backend responsibilities.'
         return 'backend', False, 'Full-stack role has explicit backend engineering responsibilities.'
     if _has(r'\b(?:platform|infrastructure|reliability|sre|devops)\b', title):
+        if _has(r'\b(?:sre|devops)\b', title) and not backend:
+            return None, False, 'Pure operations role lacks published software engineering scope.'
         if _has(r'(?:manual operations|manual deployments?|ticket handling|server administration|rotating passwords)', text) and not backend:
             return None, False, 'Infrastructure role is primarily manual operations.'
         return 'platform', not backend, 'Platform/infrastructure software scope confirmed.' if backend else 'Software scope of platform/infrastructure role needs review.'
@@ -169,6 +171,10 @@ def remote_eligibility(job):
     excluded = {country_code(c) for c in job.excluded_countries}
     india_excluded = 'IN' in excluded or _has(r'(?:excluding|except|not (?:available|eligible|open) (?:in|to)|cannot hire in)\s+india|india\s+(?:is )?(?:excluded|not eligible)', location + ' ' + text)
     restricted_other = _has(r'\b(?:us|usa|united states|europe|eu|uk|united kingdom|canada)[ -]only\b|\b(?:us|usa|europe|eu|uk) remote\b|remote\s*[-:,]\s*(?:us|usa|europe|uk)\b', location + ' ' + text)
+    restricted_other |= bool({country_code(loc.country_code) for loc in job.structured_locations if loc.country_code} - {'IN'}) and not ('IN' in eligible or any(country_code(loc.country_code)=='IN' for loc in job.structured_locations))
+    restricted_other |= bool(_has(r'\b(?:united states|usa|us|united kingdom|uk|ireland|canada|europe|european union|eu|australia|germany|france|netherlands|spain|portugal|poland|singapore|new zealand|emea|latin america|latam)\b', location)
+                             and not _has(r'\bindia\b|\bworldwide\b|anywhere in the world', location)
+                             and 'IN' not in eligible)
     restricted_other |= _has(r'(?:must (?:be|reside)|candidates? must be)\s+(?:based |located |resident )?in (?:the )?(?:us|usa|united states|europe|uk|canada)\b', text)
     if india_excluded or restricted_other or (eligible and 'IN' not in eligible):
         return 'India excluded', ('Published geographical restrictions exclude or do not include India.',)
@@ -179,6 +185,38 @@ def remote_eligibility(job):
     if explicit_india or worldwide:
         return 'India eligible', ('Explicit India eligibility.' if explicit_india else 'Explicit worldwide eligibility with no India exclusion.',)
     return 'Unverified', ('Fully remote, but India hiring eligibility is unverified.',)
+
+
+def employment_classification(job):
+    if job.employment_classification in {'Contractor','Employee'}:return job.employment_classification
+    text = normalized(job.title+' '+job.description)
+    if _has(r'\b(?:independent contractor|contractor|b2b contract|contract engagement|contract position)\b',text):
+        return 'Contractor'
+    if _has(r'\b(?:full.time|permanent employee|employment contract|employee role)\b',text):
+        return 'Employee'
+    return 'Not disclosed'
+
+
+def remote_classification(job):
+    status, _ = remote_eligibility(job)
+    if workplace_mode(job) != 'remote':
+        return 'Not fully remote'
+    text = normalized(job.location+' '+job.description+' '+job.required_qualifications)
+    if status == 'India eligible':
+        if employment_classification(job) == 'Contractor':
+            return 'International contractor accessible from India'
+        if job.worldwide_eligible is True or _has(r'\bworldwide\b|anywhere in the world|all countries',job.location) or 'worldwide' in ' '.join(remote_eligibility(job)[1]).lower():
+            return 'Worldwide remote'
+        return 'India-eligible remote'
+    eligible = {country_code(c) for c in job.eligible_countries}
+    for pattern, code, label in [(r'\b(?:us|usa|united states)\b','US','US-only remote'),
+                                 (r'\b(?:uk|united kingdom)\b','GB','UK-only remote'),
+                                 (r'\b(?:ireland)\b','IE','Ireland-only remote')]:
+        if eligible == {code} or _has(pattern,job.location) and status != 'India eligible':
+            return label
+    if status == 'India excluded':
+        return 'Other geographically restricted remote'
+    return 'Unverified remote geography'
 
 
 def sponsorship(job):
@@ -263,6 +301,8 @@ def evaluate_job(job: Job, query: SearchQuery | None = None, *, now: datetime | 
                    published_experience_min=experience.minimum, published_experience_max=experience.maximum,
                    experience_evidence_type=experience.kind, remote_eligibility_status=remote_status,
                    geographical_evidence=tuple(dict.fromkeys((*job.geographical_evidence, *geo))),
+                   remote_classification=remote_classification(job), employment_classification=employment_classification(job),
+                   relocation_status='Relocation support published' if _has(r'(?:offer|provide|available|support).{0,30}relocation|relocation (?:support|assistance|package)',normalized(job.description)) else 'Not disclosed',
                    sponsorship_status=sponsor, work_authorization_requirement=authorization)
 
 
@@ -275,3 +315,25 @@ def ranking_key(job):
             0 if bangalore else 1, job.posted_at is None,
             -job.posted_at.timestamp() if job.posted_at else 0,
             normalized(job.company), normalized(job.title), normalized(job.location), job.source, job.job_id)
+
+
+def retain_candidate(job):
+    """Bound description retention to mandatory policy candidates across all watches.
+
+    Provider pagination/health still completes. Rejected catalogue entries need no cache.
+    Detail-dependent cards retain their existing enrichment path.
+    """
+    category, uncertain, _ = role_suitability(job)
+    if category is None and not uncertain:
+        return False
+    return evaluate_job(job).match_classification != Match.REJECTED or (
+        job.needs_detail and (category is not None or uncertain)
+        and classify_experience(published_experience(job))[0] != Match.REJECTED)
+
+
+def cache_candidate(job):
+    """Keep rejected observations for eligibility changes, with compact policy proof."""
+    if retain_candidate(job) or len(job.description)+len(job.required_qualifications)+len(job.preferred_qualifications)<=2400:
+        return job
+    from .job_history import compact_job, restore_job
+    return restore_job(compact_job(job))

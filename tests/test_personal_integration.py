@@ -157,9 +157,9 @@ def test_deterministic_mock_workflow_uses_manual_and_hourly_policy():
     spec=importlib.util.spec_from_file_location('demo_personal',Path('scripts/demo_personal_matching.py'))
     demo=importlib.util.module_from_spec(spec);spec.loader.exec_module(demo)
     result=run(demo.demonstrate())
-    assert result['total']==40 and result['accepted']==18 and result['rejected']==22
-    assert result['manual_eligible']==result['hourly_eligible']==18
-    assert result['hourly_shown']==15 and result['hourly_more']==3
+    assert result['total']==40 and result['accepted']==19 and result['rejected']==21
+    assert result['manual_eligible']==result['hourly_eligible']==19
+    assert result['hourly_shown']==15 and result['hourly_more']==4
     assert result['real_messages_sent']==0
 
 

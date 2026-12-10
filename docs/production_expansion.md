@@ -1,3 +1,5 @@
+Latest production audit (10 December 2026): [106 employers, 35 verified direct mappings, portal status and Workday findings](career_portal_coverage.md). Historical report follows.
+
 # Production registry expansion
 
 Prepared clean-install catalog: **106 companies, 34 verified official integrations**. Production PostgreSQL is authoritative: migration reports actual before/after counts and preserves legitimate unrelated changes. [Current names and coverage](current_company_coverage.json).

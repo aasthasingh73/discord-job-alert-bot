@@ -208,8 +208,14 @@ class CompaniesGroup(app_commands.Group):
     async def add(self,interaction:discord.Interaction,name:app_commands.Range[str,1,100],priority:Priority,
                   careers_url:Optional[str]=None):
         if not await authorize(interaction,self.bot.settings,admin=True):return
-        await self._write(interaction,lambda:self.registry.add(name,priority,careers_url or ''),
-            'Company approved for general discovery without restart. Official coverage remains pending; no unverified boards enabled.')
+        await interaction.response.defer(ephemeral=True)
+        try:
+            company = await self.registry.add(name,priority,careers_url or '')
+        except (RegistryError,DatabaseError):
+            await respond(interaction,'Unable to add company: check the name, priority and HTTPS URL. Registry status/reload can resolve a concurrent update.')
+            return
+        await respond(interaction,f'{company.display_name} is registered | {"active" if company.enabled else "paused"} | {company.priority_category}. '
+                      'Changes persist in PostgreSQL without restart. Use /companies status for official coverage or /companies resume to reactivate.')
 
     @app_commands.command(name='remove',description='Permanently remove an approved employer after confirmation')
     async def remove(self,interaction:discord.Interaction,company:str):

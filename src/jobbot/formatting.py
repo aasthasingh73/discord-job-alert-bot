@@ -73,10 +73,14 @@ def job_embed(job: Job) -> discord.Embed:
         embed.add_field(name='Verified official application' if official else 'Listing link',value=link,inline=False)
     else:
         embed.add_field(name='Listing link',value='Unavailable or unsafe URL',inline=False)
+    if any(r in job.target_regions for r in ('LONDON_DUBLIN','REMOTE_INDIA')):
+        embed.add_field(name='Engagement / Relocation',value=safe_text(job.employment_classification+' · '+job.relocation_status,250),inline=False)
     if 'LONDON_DUBLIN' in job.target_regions:
         embed.add_field(name='Sponsorship / Work authorization',value=safe_text(job.sponsorship_status+' · '+job.work_authorization_requirement,600),inline=False)
     if 'REMOTE_INDIA' in job.target_regions:
-        embed.add_field(name='India remote eligibility',value=safe_text(job.remote_eligibility_status+' · '+' '.join(job.geographical_evidence),800),inline=False)
+        embed.add_field(name='India remote eligibility',value=safe_text(job.remote_classification+' · '+job.remote_eligibility_status+' · '+' '.join(job.geographical_evidence),800),inline=False)
+    if job.source in {'himalayas','jobicy'}:
+        embed.add_field(name='Source',value='https://himalayas.app' if job.source=='himalayas' else 'https://jobicy.com',inline=False)
     embed.set_footer(text=safe_text(f'via {job.source_label}',120))
     if job.salary_text:
         embed.add_field(name='Salary (as published)',value=safe_text(job.salary_text,200),inline=False)

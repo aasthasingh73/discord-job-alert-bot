@@ -1,5 +1,6 @@
 """Extract explicit published board ownership evidence, never guess a slug from a name."""
 import html
+import json
 import re
 from urllib.parse import urlsplit, parse_qs, unquote
 
@@ -39,4 +40,16 @@ def board_evidence(document, page_url):
             add('greenhouse',value,'Published Greenhouse public board configuration='+value,'published_widget_configuration')
     for value in re.findall(r'["\x27][A-Z_]*PUBLIC_GREENHOUSE_BOARD_ID["\x27]\s*:\s*["\x27]([A-Za-z0-9_.-]+)',text):
         add('greenhouse',value,'Published PUBLIC_GREENHOUSE_BOARD_ID='+value,'published_widget_configuration')
+    # Webflow code islands encode JSON props in HTML attributes (6sense OpenRoles).
+    from bs4 import BeautifulSoup
+    for island in BeautifulSoup(document, 'html.parser').find_all('code-island', attrs={'data-props': True}):
+        try:
+            props = json.loads(island['data-props'])
+        except (ValueError, TypeError):
+            continue
+        if isinstance(props, dict) and 'greenhouse' in str(props.get('errorText', '')).lower():
+            value = props.get('board')
+            if isinstance(value, str):
+                add('greenhouse', value, 'Published Greenhouse OpenRoles widget board='+value,
+                    'published_widget_configuration')
     return list(found.values())

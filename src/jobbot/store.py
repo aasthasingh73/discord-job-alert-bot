@@ -93,6 +93,9 @@ class Backend(ABC):
     async def load_registry(self):
         raise NotImplementedError
 
+    async def removed_company_names(self):
+        return set()
+
     async def save_registry(self, records, expected_revision, operation):
         raise NotImplementedError
 
@@ -181,6 +184,16 @@ class MemoryBackend(Backend):
         revision, records = copy.deepcopy(self._registry)
         bootstrap = next((a['after'] for a in self.registry_audit if a['operation']=='bootstrap'), [])
         return revision, _upgrade_priority_records(records,bootstrap)
+
+    async def removed_company_names(self):
+        from .company_registry import normalize_company
+        names=set()
+        for audit in self.registry_audit:
+            after={c['company_id'] for c in audit['after']}
+            for c in audit['before']:
+                if c['company_id'] not in after:
+                    names.update(normalize_company(n) for n in (c['display_name'], *(a['name'] for a in c.get('aliases',[]))))
+        return names
 
     async def save_registry(self, records, expected_revision, operation):
         from .company_registry import RegistryConflict, validate_records
@@ -492,6 +505,20 @@ class PostgresBackend(Backend):
           DO UPDATE SET channel_id=EXCLUDED.channel_id,role=EXCLUDED.role,yoe_min=EXCLUDED.yoe_min,
              yoe_max=EXCLUDED.yoe_max,location=EXCLUDED.location,workplace=EXCLUDED.workplace
           RETURNING *""", json.dumps(specs)))
+
+    async def removed_company_names(self):
+        rows = await self._run(lambda p: p.fetch("""
+            SELECT DISTINCT n.name FROM jobbot_registry_audit a
+            CROSS JOIN LATERAL jsonb_array_elements(COALESCE(a.changes->'before','[]'::jsonb)) b
+            CROSS JOIN LATERAL (
+                SELECT b->>'normalized_name' AS name
+                UNION SELECT lower(value->>'name') FROM jsonb_array_elements(COALESCE(b->'aliases','[]'::jsonb))
+            ) n
+            WHERE NOT EXISTS (SELECT 1 FROM jsonb_array_elements(COALESCE(a.changes->'after','[]'::jsonb)) c
+                              WHERE c->>'company_id'=b->>'company_id')
+        """))
+        from .company_registry import normalize_company
+        return {normalize_company(r['name']) for r in rows}
 
     async def load_registry(self):
         row = await self._run(lambda p: p.fetchrow(_REGISTRY_LOAD))

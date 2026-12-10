@@ -81,7 +81,7 @@ def compact_job(job):
     data=asdict(job)
     # Persist only bounded policy-relevant evidence, never HTML or the full raw description.
     clauses=re.split(r'(?<=[.!?])\s+|\n',job.description+'\n'+job.required_qualifications+'\n'+job.preferred_qualifications)
-    relevant=[c for c in clauses if re.search(r'experience|years|yrs|qualifications|prefer|backend|back.end|apis?\b|distributed|software|manual|manage|support|remote|hybrid|office|india|worldwide|eligible|sponsor|authori[sz]|only|excluded',c,re.I)]
+    relevant=[c for c in clauses if re.search(r'contract|employee|full.time|relocat|salary|compensation|USD|experience|years|yrs|qualifications|prefer|backend|back.end|apis?\b|distributed|software|manual|manage|support|remote|hybrid|office|india|worldwide|eligible|sponsor|authori[sz]|only|excluded',c,re.I)]
     excerpt='\n'.join(relevant)
     data['description']=''
     data['required_qualifications']=''

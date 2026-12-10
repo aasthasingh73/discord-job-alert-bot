@@ -1,0 +1,128 @@
+{
+  "checked_at": "2026-12-10T07:30:50.552480+00:00",
+  "sources": [
+    {
+      "source": "remoteok",
+      "units": 1,
+      "complete": 1,
+      "retained_candidates": 14,
+      "matches": 0,
+      "unregistered_employers": 0,
+      "eligibility": {},
+      "samples": []
+    },
+    {
+      "source": "weworkremotely",
+      "units": 1,
+      "complete": 1,
+      "retained_candidates": 0,
+      "matches": 0,
+      "unregistered_employers": 0,
+      "eligibility": {},
+      "samples": []
+    },
+    {
+      "source": "linkedin",
+      "units": 3,
+      "complete": 3,
+      "retained_candidates": 26,
+      "matches": 25,
+      "unregistered_employers": 22,
+      "eligibility": {
+        "Not fully remote": 25
+      },
+      "samples": [
+        {
+          "company": "Stripe",
+          "title": "Software Engineer, Differentiated Onboarding",
+          "location": "Dublin, County Dublin, Ireland",
+          "remote": "Not fully remote",
+          "experience": [
+            null,
+            null
+          ],
+          "url": "https://www.linkedin.com/jobs/view/4500087101"
+        },
+        {
+          "company": "MongoDB",
+          "title": "Senior Software Engineer, Atlas Clusters",
+          "location": "Dublin, County Dublin, Ireland",
+          "remote": "Not fully remote",
+          "experience": [
+            null,
+            null
+          ],
+          "url": "https://www.linkedin.com/jobs/view/4369661401"
+        },
+        {
+          "company": "Bloomberg",
+          "title": "Senior Software Engineer - Data License Plus",
+          "location": "Dublin, County Dublin, Ireland",
+          "remote": "Not fully remote",
+          "experience": [
+            null,
+            null
+          ],
+          "url": "https://www.linkedin.com/jobs/view/4433122862"
+        }
+      ]
+    },
+    {
+      "source": "himalayas",
+      "units": 2,
+      "complete": 2,
+      "retained_candidates": 10,
+      "matches": 10,
+      "unregistered_employers": 10,
+      "eligibility": {
+        "India-eligible remote": 5,
+        "International contractor accessible from India": 5
+      },
+      "samples": [
+        {
+          "company": "Description Ciklum",
+          "title": "Full Stack Engineer",
+          "location": "India",
+          "remote": "India-eligible remote",
+          "experience": [
+            3.0,
+            5.0
+          ],
+          "url": "https://himalayas.app/companies/description-ciklum/jobs/full-stack-engineer?utm_source=api"
+        },
+        {
+          "company": "\u0410rctic7",
+          "title": "Network Software Developer",
+          "location": "",
+          "remote": "International contractor accessible from India",
+          "experience": [
+            null,
+            null
+          ],
+          "url": "https://himalayas.app/companies/rctic7/jobs/network-software-developer?utm_source=api"
+        },
+        {
+          "company": "Xperteez Technology",
+          "title": "Senior Software Engineer, Remote - Contract",
+          "location": "",
+          "remote": "International contractor accessible from India",
+          "experience": [
+            null,
+            null
+          ],
+          "url": "https://himalayas.app/companies/xperteez-technology/jobs/senior-software-engineer-remote-contract-5064773955?utm_source=api"
+        }
+      ]
+    },
+    {
+      "source": "jobicy",
+      "units": 1,
+      "complete": 1,
+      "retained_candidates": 3,
+      "matches": 0,
+      "unregistered_employers": 0,
+      "eligibility": {},
+      "samples": []
+    }
+  ]
+}

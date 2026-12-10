@@ -1,0 +1,20 @@
+{
+  "revision": 8,
+  "before_count": 107,
+  "after_count": 106,
+  "merged_duplicate_id": "1a8c70d4-34d8-50dd-b256-4e677b033706",
+  "new_integrations": [
+    "greenhouse/6sense"
+  ],
+  "sha256": "a165df44b33ba3ff4d2c01fa8787f27b8c3305c763e4b063af6d1d29ec91b972",
+  "preserved_table_counts": {
+    "jobbot_watches": 3,
+    "jobbot_seen": 58,
+    "jobbot_jobs": 2844,
+    "jobbot_job_observations": 3128,
+    "jobbot_notifications": 147,
+    "jobbot_scan_baselines": 2088
+  },
+  "applied": true,
+  "preservation_verified": true
+}

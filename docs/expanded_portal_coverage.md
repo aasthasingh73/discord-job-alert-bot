@@ -1,3 +1,5 @@
+Latest production audit (10 December 2026): [106 employers, 35 verified direct mappings, portal status and Workday findings](career_portal_coverage.md). Historical report follows.
+
 # Phase 2 portal coverage
 
 Reviewed 7 December 2026 on `feature/expanded-portal-coverage`, created from main `439f1a63b8779d559ef2535fbeb6e2b58ca587a7`. Adzuna was skipped at the user's request; its draft implementation, tests and environment settings were removed. The final change is this research document only. No additional source is enabled. Application files, all ten adapters, the 95-company seed, 25 verified boards, matching policies, scheduler, commands and history behavior are unchanged. Production was not accessed or modified.

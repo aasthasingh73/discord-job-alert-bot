@@ -90,12 +90,14 @@ class FeedSource(JobSource):
                 self._feed_registry_revision=registry.revision
             if self._cache and time.monotonic() - self._cache[0] < self.ttl_seconds:
                 return self._cache[1]
+            self._cache=None
             jobs = await self.load()
             if registry is not None:
+                from ..personal_policy import cache_candidate
                 approved=[]
                 for job in jobs:
                     await asyncio.sleep(0)
-                    if registry.accept(job) is not None:approved.append(job)
+                    if registry.accept_discovery(job) is not None:approved.append(cache_candidate(job))
                 jobs=approved
             self._cache = (time.monotonic(), jobs)
             return jobs

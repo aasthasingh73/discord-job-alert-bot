@@ -1,3 +1,5 @@
+Latest production audit (10 December 2026): [106 employers, 35 verified direct mappings, portal status and Workday findings](career_portal_coverage.md). Historical report follows.
+
 Latest approved expansion: see [production registry and coverage](production_expansion.md). The table below is the historical Task 5 snapshot.
 
 Task 5 historical snapshot. See [Phase 2 results](phase2_official_coverage.md) for the three additional verified mappings and current pending-company blockers.
