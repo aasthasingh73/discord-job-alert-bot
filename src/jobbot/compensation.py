@@ -54,11 +54,12 @@ def assess_usd(job):
     from .personal_policy import remote_eligibility
     if remote_eligibility(job)[0]!='India eligible':return job
     adjusted=bool(re.search(r'location.adjust|geo(?:graphic)?.{0,15}(?:pay|salary)|compensation.{0,25}(?:location|geography)|salary.{0,25}(?:location|geography)',text,re.I))
+    foreign_band=bool(re.search(r'(?:US|USA|United States|UK|United Kingdom|Canada|California|New York).{0,60}(?:salary|pay|compensation|range)|(?:salary|pay|range).{0,60}(?:US.only|US.based|United States)',text,re.I))
     ranges=set()
     for clause in re.split(r'[\n;]',text):
         if re.search(r'(?:US|USA|United States|UK|United Kingdom|Canada|California|New York).{0,60}(?:salary|pay|compensation|range)|(?:salary|pay|range).{0,60}(?:US.only|US.based|United States)',clause,re.I):continue
         india_band=bool(re.search(r'\bIndia\b',clause,re.I))
-        if adjusted and not india_band:continue
+        if (adjusted or foreign_band) and not india_band:continue
         if re.search(r'(?:expected|expectations|per month|monthly|hourly|per hour)',clause,re.I):continue
         if not re.search(r'annual|annually|per year|/year|yearly|p\.a\.',clause,re.I):continue
         for amount in USD_PAY.finditer(clause):

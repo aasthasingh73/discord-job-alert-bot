@@ -100,6 +100,12 @@ def test_encoded_official_greenhouse_widget_evidence():
  assert not board_evidence(doc.replace('Greenhouse','other'),'https://example.com')
 
 
+def test_structured_salary_does_not_override_foreign_band_disclaimer():
+ j=assess_compensation(make_job(location='Worldwide',remote=True,salary_text='USD 120000–150000 annual',
+                               description='The US base salary range is USD 120,000–150,000 annually.'))
+ assert j.annual_usd_min is None
+
+
 def test_managed_cross_watch_delivery_is_durable_and_deduplicated():
  from test_reliable_polling import setup as polling_setup
  from jobbot.models import Watch
